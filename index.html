@@ -717,7 +717,9 @@ const CHIMES={order:[['sine',988,988,0,.16,.12],['sine',1319,1319,.11,.28,.12]],
 const chime=n=>{if(sound&&ac&&ac.state==='running')CHIMES[n].forEach(c=>note1(...c))};
 function beep(f,d=.06){if(!sound||!ac)return;f.forEach((v,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type='square';o.frequency.value=v;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0008,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7)})}
 /* effects from the Cookino jukebox, in sfx/ */
-const fx=new Map();const clip=async n=>{if(!fx.has(n))fx.set(n,fetch('sfx/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null));return fx.get(n)};
+/* sounds are in the music and sfx folders, or all beside this page if the folders were lost in an upload */
+let oneLevel=false;const getAudio=async p=>{const f=p.split('/').pop();if(oneLevel)return fetch(f);const a=await fetch(p);if(a.ok)return a;const b=await fetch(f);if(b.ok)oneLevel=true;return b};
+const fx=new Map();const clip=async n=>{if(!fx.has(n))fx.set(n,getAudio('sfx/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null));return fx.get(n)};
 async function sfx(n,v=.55){if(!sound||!ac)return;const b=await clip(n);if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(ac.destination);s.start()}
 let hum='',humS=null;async function hiss(n){if(n===hum)return;hum=n;if(humS){try{humS.stop()}catch{}humS=null}if(!n||!sound||!ac)return;const b=await clip(n);if(!b||hum!==n)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=.25;s.connect(g).connect(ac.destination);s.start();humS=s}
 addEventListener('click',e=>{if(e.target.closest?.('button')&&!e.target.closest('#game,#pads'))sfx('ui_tap',.4)});
@@ -729,7 +731,7 @@ async function song(){
  const id=musOn&&ac?wanted:'';if(id===playing)return;playing=id;
  if(voice){const{s,g}=voice;voice=null;try{g.gain.setTargetAtTime(0,ac.currentTime,.15);s.stop(ac.currentTime+.9)}catch{}}
  if(!id)return;
- try{let b=tracks.get(id);if(!b){b=await ac.decodeAudioData(await(await fetch('music/'+id+'.mp3')).arrayBuffer());tracks.set(id,b);if(tracks.size>3)tracks.delete(tracks.keys().next().value)}
+ try{let b=tracks.get(id);if(!b){b=await ac.decodeAudioData(await(await getAudio('music/'+id+'.mp3')).arrayBuffer());tracks.set(id,b);if(tracks.size>3)tracks.delete(tracks.keys().next().value)}
   if(playing!==id)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=!/^(winner|loser)/.test(id);g.gain.value=.7;s.connect(g).connect(ac.destination);s.start();voice={s,g};musBad=false;musBtn()}catch{if(playing===id){playing='';musBad=true;musBtn()}}}
 function conduct(){
  const tune=S?S.tu:1;let w='v2/menu_'+(S?S.mm:menuTune);
