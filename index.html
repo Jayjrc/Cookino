@@ -5,12 +5,12 @@
 <meta property="og:title" content="Cookino"><meta property="og:description" content="A free online cooking game in cozy pixel art. Chop, cook and serve Filipino, Korean and Japanese dishes with friends or NPCs, in 1v1, 2v2 or 3v3."><meta property="og:type" content="website"><meta property="og:image" content="cover.png">
 <link rel="icon" type="image/png" href="icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Fredoka:wght@400..700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--ink:#43230f;--paper:#fbe7b5;--paper2:#f1d08c;--wood:#b06d33;--dark:#6b3a1a;--gold:#f2b632;--blue:#4c78cf;--red:#c8442f}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0}
-body{background:#7fbf4d;color:var(--ink);font:17px/1.4 "Pixelify Sans","Trebuchet MS",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+body{background:#7fbf4d;color:var(--ink);font:17px/1.35 "Fredoka","Trebuchet MS",sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
 [hidden]{display:none!important}
 button,input{font:inherit;color:inherit}
 button{min-height:44px;padding:6px 16px;background:var(--gold);border:3px solid var(--dark);border-radius:4px;box-shadow:inset 0 -4px #d08a1c,inset 0 3px #ffe08a;cursor:pointer;font-weight:600}
@@ -189,6 +189,13 @@ li em{font-style:normal;color:#fff;font-size:11px;font-weight:700;border-radius:
 @media(max-width:640px){#pick #helpb{bottom:66px}}
 #orders .od{grid-template-columns:88px 1fr}#orders .od>img{width:88px;height:69px}#call img{image-rendering:auto;height:120px;width:152px}#tip .goal img,#smenu img,#pick img{image-rendering:auto}
 #orders img,#book img,#splash img,#res img{image-rendering:auto}
+#home h1{font-family:"Pixelify Sans","Fredoka",sans-serif}
+#tip{display:block!important;padding:8px 18px!important;max-width:min(720px,calc(100% - 24px))}#tip .now{display:flex;align-items:center;justify-content:center;gap:12px}#tip .now img{width:62px;height:48px;object-fit:contain;flex:none;margin:-4px 0;image-rendering:auto}#tip .now b{font-size:27px;line-height:1.08;font-weight:700;display:inline}
+#tip .ck{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:6px;padding-top:6px;border-top:3px solid #43230f33;flex-wrap:wrap}#tip .ck .nm{font-size:16px;font-weight:600;margin-right:5px;white-space:nowrap}#tip .ck i{position:relative;display:grid;place-items:center;min-width:50px;height:54px;padding:0 3px;background:#fff8e6;border:2px solid #43230f66;border-radius:5px;font-style:normal}#tip .ck img{width:42px;height:32px;object-fit:contain;image-rendering:auto}#tip .ck u{text-decoration:none;font-size:13px;line-height:1;font-weight:600}
+#tip .ck .ok{background:#cfeeb0;border-color:#3f8a2c}#tip .ck .ok img{opacity:.55}#tip .ck .ok::after{content:"✓";position:absolute;right:-5px;top:-9px;width:18px;height:18px;line-height:18px;border-radius:50%;background:#3f8a2c;color:#fff;font-size:13px;font-weight:700;text-align:center}#tip .ck .cur{border:3px solid var(--dark);background:#fff;box-shadow:0 0 0 3px #ffb52e}
+@media(min-width:1000px){#bot .row{display:grid!important;grid-template-columns:1fr 1fr}#tip{padding:5px 16px 7px!important}#tip .ck{margin-top:3px;padding-top:4px}}
+#hud:has(#orders .od:nth-of-type(3)) .keys,#hud:has(#side.post) .keys{display:none}@media(min-width:1000px){body #side{bottom:102px}}@media(max-height:480px){#tip .ck{display:none}}
+@media(max-width:999px){#tip .now b{font-size:19px}#tip .now img{width:42px;height:32px}#tip .ck .nm{display:none}#tip .ck i{min-width:30px;height:38px}#tip .ck img{width:28px;height:22px}#tip .ck u{font-size:10px}}
 </style>
 <div id="hud" hidden>
  <div id="top"><div id="tickets"></div><div class="panel" id="sign"><div id="clock"></div><div id="course"></div><div class="pts"><span>Sun</span><span id="h0"></span></div><div class="pts b" id="hb"><span>Blue</span><span id="h1"></span></div></div></div>
@@ -515,6 +522,7 @@ const face=lk=>{const[c,g]=mk(24,36);chef(g,12,34,0,0,lk,-1,'',false);return c.t
 
 
 /* a kitchen: building drawn once, then live things on top. Origin is the top-left floor tile, with OX/OY room for walls. */
+const FONT='"Fredoka","Trebuchet MS",sans-serif';
 const OX=8,OY=52,KW=MW*TS+16,KH=MH*TS+OY+8;
 const shells={},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function shell(tm){
@@ -1077,7 +1085,7 @@ function layout(){
  const k=[W,H,r.left|0,r.top|0,r.width|0,r.height|0,TH.id,mode==='play'].join();if(k===key)return;key=k;SIDE=innerWidth>=1000&&mode==='play';globalThis.dinersBelow=!SIDE;const exW=SIDE?66:0,exH=SIDE?-8:innerWidth<=820&&mode!=='play'?0:mode==='play'&&innerHeight<700?58:98;
  sc=Math.max(1,Math.min(r.width*d/(KW-4+exW),r.height*d/(KH-14+exH)));hi=Math.ceil(sc-.02);
  lo.width=Math.ceil(W/sc)+1;lo.height=Math.ceil(H/sc)+1;cv.width=lo.width*hi;cv.height=lo.height*hi;cv.style.width=lo.width*sc/d+'px';cv.style.height=lo.height*sc/d+'px';
- ox=Math.round((r.left+r.width/2)*d/sc-(KW-exW)/2);oy=Math.round((r.top+r.height/2)*d/sc-(KH+exH)/2);if(SIDE)oy=Math.min(oy,Math.round(H/sc)-KH+6);farm(lo.width,lo.height,ox,oy);tipKey='';$('tip').style.left=(ox+KW/2)*sc/d+'px'}
+ ox=Math.round((r.left+r.width/2)*d/sc-(KW-exW)/2);oy=Math.round((r.top+r.height/2)*d/sc-(KH+exH)/2);if(SIDE)oy=Math.min(oy,Math.round(H/sc)-KH+6);farm(lo.width,lo.height,ox,oy);topKey='';$('tip').style.left=(ox+KW/2)*sc/d+'px'}
 const DEMO=[{x:136,y:28,d:3,m:0,k:0,h:'',w:0},{x:72,y:122,d:0,m:0,k:1,h:'',w:0},{x:200,y:122,d:2,m:0,k:2,h:'',w:0}];
 /* the title screen tours the cuisines */
 const TOUR=[0,1,2,3,4,5,6,7,8].map(b=>{const i=b*8+[3,6,1][b%3],t=TH=THEMES[i];const D=newState(2,0,1,[i,i,i]),K=D.T[0].k,cutable=slots().filter(q=>t.ing[q].cut);let n=0,b1=0;t.map.forEach((r,y)=>[...r].forEach((_,x)=>{const c=at(x,y),st=y*MW+x;if(c==='O'||c==='N'){const o=combos(c);if(o.length)K[st]={i:o[n%o.length],g:[1.1,0,1.2][n++%3]}}if(c==='B'&&cutable.length&&b1<3)K[st]={i:cutable[b1++%cutable.length],g:0};if(c==='P')K[st]={i:PLATE+t.menu[x%3].k,g:0}}));D.T[0].o=[{n:0,w:1,t:100,m:120,r:0},{n:1,w:0,t:58,m:120,r:1},{n:2,w:1,t:30,m:120,r:2}];return{i,S:D,list:DEMO.map((c,j)=>({...c,h:j===0?slots()[0]:PLATE+t.menu[j].k}))}});TH=THEMES[0];
@@ -1159,7 +1167,7 @@ const picOf={};const orderPic=k=>k[0]===PLATE&&TH.menu.some(r=>r.k===k.slice(1))
 /* the order this chef is cooking for */
 const myOrder=()=>{const p=S?.P[meId];if(p&&S.gm===1){const m=crewMap(p.t).by;for(const o of S.T[p.t].o)if(m.get(o.n).some(q=>q.me))return o;return null}return p?S.T[p.t].o.find(o=>S.gm===2?o.n===jobN:!S.gm||o.r===pick):null};
 function orderCards(now,d){
- const dark=blind(),mineN=dark?-9:myOrder()?.n,crewN=!TALK()&&S.P[meId]&&S.gm===1&&mates(S.P[meId].t).length?crewMap(S.P[meId].t).by:null,side=besideKitchen(),W=(side?Math.min(86,ox-8):72)*hi,H=26*hi,z0=clamp(5.8*hi,10.5*d,17*d),font=z=>cx.font=`700 ${z}px "Pixelify Sans",sans-serif`,box=(c,x,y,w,h)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ const dark=blind(),mineN=dark?-9:myOrder()?.n,crewN=!TALK()&&S.P[meId]&&S.gm===1&&mates(S.P[meId].t).length?crewMap(S.P[meId].t).by:null,side=besideKitchen(),W=(side?Math.min(86,ox-8):72)*hi,H=26*hi,z0=clamp(5.8*hi,10.5*d,17*d),font=z=>cx.font=`700 ${z}px "Fredoka","Trebuchet MS",sans-serif`,box=(c,x,y,w,h)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
  /* beside the kitchen a table shows a big picture of its dish and the time left. The words are in the order list */
  if(side){cx.save();cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.textBaseline='middle';cx.textAlign='left';
   seats.forEach((s,i)=>{if(s.st!=='wait'||now-s.at<900)return;const[sx,sy]=seatAt(i),q=s.t,late=q<.25,beat=!calm&&late&&Math.floor(now/160)%2,own=s.n===mineN,w=Math.min(60*hi,(ox-5)*hi),h=27*hi,X=2*hi,Y=(sy-49)*hi+(beat?hi*.6:0),e=Math.round(.8*hi),bg=late?(beat?'#ff9c84':'#ffd0c2'):own?'#ffe27a':'#fffaf0';
@@ -1291,12 +1299,12 @@ function finale(now){
  /* confetti */
  if(won&&!calm)for(let i=0;i<130;i++){const t0=WIN+(i%4)*.55,u=T-t0;if(u<0)continue;const s=i%2,x=(s?w-6:6)+(s?-1:1)*(18+(i*37)%Math.max(40,w*.62))*(1-Math.exp(-u*1.9))+Math.sin(u*3+i)*3,y=fy-10-(50+(i*53)%70)*(1-Math.exp(-u*2.6))+Math.max(0,u-.45)*(17+i%9);if(y<h&&y>0)R(g,['#ffd84f','#e2452f','#6fb53a','#4c78cf','#ff9ac0','#ffffff'][i%6],x,y,Math.floor(now/90+i)%2?3:1,2)}
  cx.imageSmoothingEnabled=false;cx.drawImage(lo,0,0,w*h2,h*h2);
- const px=d0*h2/k,put=(t,x,y,s,c,a='center')=>{cx.textAlign=a;cx.lineJoin='round';cx.font=`700 ${s*px}px "Pixelify Sans",sans-serif`;cx.lineWidth=6*px;cx.strokeStyle='#2a1210';cx.strokeText(t,x*h2,y*h2);cx.fillStyle=c;cx.fillText(t,x*h2,y*h2)};
+ const px=d0*h2/k,put=(t,x,y,s,c,a='center')=>{cx.textAlign=a;cx.lineJoin='round';cx.font=`700 ${s*px}px "Fredoka","Trebuchet MS",sans-serif`;cx.lineWidth=6*px;cx.strokeStyle='#2a1210';cx.strokeText(t,x*h2,y*h2);cx.fillStyle=c;cx.fillText(t,x*h2,y*h2)};
  if(T>1)for(const[n,x,y,mine,i]of tags)if(!small||mine)put(n,x,y-(i%2)*(small?0:7),small?12:13,mine?'#fff':'#ffe9a8');
  /* the scores climb while the head chef counts */
  if(T>2.9){const u=ease((T-3.3)/1.75),big=small?28:44;for(const s of v.duo?[0,1]:[0]){const x=v.duo?(s?w-w*.17:w*.17):w*.17,hot=won&&(v.tie||s===v.w);put(TEAMS[s],x,30,small?15:22,s?'#b5cdf6':'#ffe07a');put(String(Math.round(S.T[s].s*u)),x,30+big*px/h2*.92,big+(hot&&!calm?Math.sin(now/160)*3:0),hot?'#ffe26a':'#fff')}}
  /* what the head chef says */
- if(mv)lines.push('And the MVP is…',mv.n+'! What a chef!');const n=mv&&T>=MVP?5:mv&&T>=WIN+3.1?4:T>=WIN?3:T>=5.1?2:T>=2.9?1:T>=1.9?0:-1;if(n>=0&&pull<.9){const from=[1.9,2.9,5.1,WIN,WIN+3.1,MVP][n],full=lines[n],t=full.slice(0,Math.ceil((T-from)*32)),z=(n===3||n===5?(small?19:30):small?15:21)*px;cx.font=`700 ${z}px "Pixelify Sans",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';
+ if(mv)lines.push('And the MVP is…',mv.n+'! What a chef!');const n=mv&&T>=MVP?5:mv&&T>=WIN+3.1?4:T>=WIN?3:T>=5.1?2:T>=2.9?1:T>=1.9?0:-1;if(n>=0&&pull<.9){const from=[1.9,2.9,5.1,WIN,WIN+3.1,MVP][n],full=lines[n],t=full.slice(0,Math.ceil((T-from)*32)),z=(n===3||n===5?(small?19:30):small?15:21)*px;cx.font=`700 ${z}px "Fredoka","Trebuchet MS",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';
   const bw=cx.measureText(full).width+z*1.4,bh=z*1.9,bx=cxm*h2-bw/2,by=(fy-58)*h2-bh,b=3*px;cx.fillStyle='#2a1210';cx.fillRect(bx-b,by-b,bw+b*2,bh+b*2);cx.fillRect(cxm*h2-9*px,by+bh,18*px,11*px);cx.fillStyle=n===3||n===5?'#ffe27a':'#fffaf0';cx.fillRect(bx,by,bw,bh);cx.fillRect(cxm*h2-6*px,by+bh-1,12*px,8*px);cx.fillStyle='#43230f';cx.fillText(t,cxm*h2,by+bh/2+z*.05);cx.textBaseline='alphabetic'}
  if(T<over-.2&&T>.8)put(coarse()?'Tap to skip':'Click to skip',w/2,h-6,15,'#e8d8c0')}
 let evSeen='',ft=performance.now(),lastTick=0,TRAIL=[];
@@ -1304,28 +1312,27 @@ function frame(now){
  if(mode==='end'&&S&&endAt){ft=now;TH=THEMES[S.th];CS=S.cs;GM=0;finale(now);requestAnimationFrame(frame);return}
  const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;const play=mode==='play'&&S,ti=S&&mode==='end'?Math.floor(S.th/8):Math.floor(now/7000)%TOUR.length;CS=play?S.cs:0;GM=play?S.gm:0;TH=THEMES[play?S.th:TOUR[ti].i];layout();
  const view=play?(S.P[meId]?.t??0):0;let list=TOUR[ti].list;
- if(play){if(evWas===4&&S.ev?.[0]!==4&&S.ph==='p'&&S.P[meId]&&SPLIT()){closeGame();swapSide(me);pickKey=recKey=tipKey='';auto=true;sfx('whoosh');flash(sideOf(me.x)?'You are cooking now. Call out the orders!':'You are prepping now. Call out what is coming!')}evWas=S.ev?.[0]??0;if(S.ph!=='e'&&S.P[meId])move(dt);else target=-1;urgent();if(S.gm===2){const c=S.ph==='p'&&S.P[meId]&&!G?crew():null;if(c){if(c.r){pick=TH.menu.indexOf(c.r);jobN=c.n??-1}else if(c.st<0||!S.P[meId].h)jobN=-1}hint=guideOn()&&!G?duty()||c:null}else hint=guideOn()&&!G?duty()||guideNow():null;if(!guideOn())helpR=-1;if(hint&&TALK()&&farSide(hint)&&!/^(Fire|Two)/.test(hint.txt))hint={st:-1,key:'',txt:blind()?'Nothing to prep for this. Ask what is next':'Call out what you need!'};game(dt);hiss(G?.kind==='pot'?'boil_loop':G?.kind==='pan'?'sizzle_loop':G?.skin==='whisk'?'whisk':'');{const q=S.ph==='p'?Math.ceil(S.t):0;if(q!==lastTick&&q>0&&q<=5)sfx('timer_tick',.35);lastTick=q}const ps=peers();list=chefs(view,ps,dt);
+ if(play){if(evWas===4&&S.ev?.[0]!==4&&S.ph==='p'&&S.P[meId]&&SPLIT()){closeGame();swapSide(me);pickKey=recKey=topKey='';auto=true;sfx('whoosh');flash(sideOf(me.x)?'You are cooking now. Call out the orders!':'You are prepping now. Call out what is coming!')}evWas=S.ev?.[0]??0;if(S.ph!=='e'&&S.P[meId])move(dt);else target=-1;urgent();if(S.gm===2){const c=S.ph==='p'&&S.P[meId]&&!G?crew():null;if(c){if(c.r){pick=TH.menu.indexOf(c.r);jobN=c.n??-1}else if(c.st<0||!S.P[meId].h)jobN=-1}hint=guideOn()&&!G?duty()||c:null}else hint=guideOn()&&!G?duty()||guideNow():null;if(!guideOn())helpR=-1;game(dt);hiss(G?.kind==='pot'?'boil_loop':G?.kind==='pan'?'sizzle_loop':G?.skin==='whisk'?'whisk':'');{const q=S.ph==='p'?Math.ceil(S.t):0;if(q!==lastTick&&q>0&&q<=5)sfx('timer_tick',.35);lastTick=q}const ps=peers();list=chefs(view,ps,dt);
   if(vs()&&mini.offsetParent){kitchen(mx,1-view,S,chefs(1-view,ps,dt),-1,now)}}
- TRAIL=play&&hint&&hint.st>=0&&(hint.st!==target||farSide(hint))?trail(hint.st,hint.side).slice(1):[];
+ TRAIL=[];
  kitchen(kx,view,play?S:TOUR[ti].S,list,play&&S.P[meId]?target:-1,now);if(play)flights(kx,S.T[view],view,now);
  lx.drawImage(bg,0,0);TH.ambient?.(R,lx,lo.width,lo.height,ox,oy,KW,KH,calm?4000:now);{const W=play?S:TOUR[ti].S,T=W.T[view];seatThem(T,play?view+'.'+S.sd+'.'+S.cs:'tour'+ti,play?S.ph:'p',now);if(play&&S.ph==='p'&&S.P[meId])nag(T,view+'.'+S.sd+'.'+S.cs,now);walkWaiter(now,dt);const hold=play&&S.P[meId]?.h||'',mk0=hold===DRINK||TH.menu.some(r=>hold===PLATE+r.k)?tableFor(T,hold):0;dine(lx,T,W.df,now,mk0);lx.drawImage(kb,ox,oy);drawWaiter(lx,now,mk0>0)}
  cx.imageSmoothingEnabled=false;cx.drawImage(lo,0,0,lo.width*hi,lo.height*hi);
  const d=(devicePixelRatio||1)*hi/sc;cx.textAlign='center';cx.lineJoin='round';
- const text=(t,x,y,s,c)=>{cx.font=`600 ${s*d}px "Pixelify Sans",sans-serif`;cx.lineWidth=5*d;cx.strokeStyle='#43230f';cx.strokeText(t,x,y);cx.fillStyle=c;cx.fillText(t,x,y)};
+ const text=(t,x,y,s,c)=>{cx.font=`600 ${s*d}px "Fredoka","Trebuchet MS",sans-serif`;cx.lineWidth=5*d;cx.strokeStyle='#43230f';cx.strokeText(t,x,y);cx.fillStyle=c;cx.fillText(t,x,y)};
  if(play&&(room||bots.length)){const crewN=S.P[meId]&&S.ph==='p'?crewMap(view).all:[],tagsAt=[];for(const c of list){const q=crewN.find(q=>q.id===c.id),x=(ox+OX+c.x)*hi;let y=(oy+OY+c.y-31)*hi;if(!q||c.me){text(c.n,x,y,14,c.me?'#fff':'#ffe9a8');if(c.me&&now<helpT)text('Help!',x,y-15*d,17,'#ff9a80');continue}
-  const t=TALK()?'':doing(q);cx.font=`600 ${12*d}px "Pixelify Sans",sans-serif`;const w=cx.measureText(t).width/2+4*d,X=clamp(x,w,cv.width-w);for(let k=0;k<3;k++)for(const o of tagsAt)if(Math.abs(o.X-X)<o.w+w+6*d&&Math.abs(o.y-y)<32*d)y=o.y-32*d;tagsAt.push({X,w,y});text(c.n,X,y-13*d,14,q.hue);cx.font=`600 ${12*d}px "Pixelify Sans",sans-serif`;if(t){const sos=t==='NEEDS A HAND!';cx.fillStyle=sos&&Math.floor(now/250)%2?'#e2452f':'#43230f';cx.fillRect(X-w,y-10*d,w*2,15*d);cx.fillStyle='#fff3cf';cx.fillText(t,X,y+1.5*d)}if(q.p.hp)text('Help!',x,y-28*d,19,Math.floor(now/250)%2?'#ff9a80':'#ffe26a')}}
+  const t=TALK()?'':doing(q);cx.font=`600 ${12*d}px "Fredoka","Trebuchet MS",sans-serif`;const w=cx.measureText(t).width/2+4*d,X=clamp(x,w,cv.width-w);for(let k=0;k<3;k++)for(const o of tagsAt)if(Math.abs(o.X-X)<o.w+w+6*d&&Math.abs(o.y-y)<32*d)y=o.y-32*d;tagsAt.push({X,w,y});text(c.n,X,y-13*d,14,q.hue);cx.font=`600 ${12*d}px "Fredoka","Trebuchet MS",sans-serif`;if(t){const sos=t==='NEEDS A HAND!';cx.fillStyle=sos&&Math.floor(now/250)%2?'#e2452f':'#43230f';cx.fillRect(X-w,y-10*d,w*2,15*d);cx.fillStyle='#fff3cf';cx.fillText(t,X,y+1.5*d)}if(q.p.hp)text('Help!',x,y-28*d,19,Math.floor(now/250)%2?'#ff9a80':'#ffe26a')}}
  if(play){const T=S.T[view];if(seen&&seen.v===view){for(const z of T.z){const id=z[0]+'.'+z[1];if(seen.z.has(id))continue;const[,q,b,c,f,k,w=0]=z;pops.push({t:'+'+(b+c+f+k+w),c:'#ffe26a',a:now,big:1},{t:(q===9?TH.drink.n:TH.menu[q]?.n)+' '+b,c:'#fff3cf',a:now,y:1},{t:'Good cooking +'+c,c:'#c8f0a0',a:now,y:2});if(q<9)pops.push({t:'Quick +'+f+(k?', streak +'+k:''),c:'#a8dcf8',a:now,y:3});if(z[6])pops.push({t:(z[7]?'Party served together! +':'Teamwork +')+z[6],c:'#ffc0e0',a:now,y:4});if(q<9&&T.cb>1)pops.push({t:'Team combo x'+T.cb,c:'#ffd0f0',a:now,y:5})}
    if(T.m>seen.m){pops.push({t:'A table left',c:'#ffb09a',a:now,big:1},{t:'−'+(S.gm?DIFF[S.df].lose:DIFF[S.df].miss)+' points',c:'#ffb09a',a:now,y:1});sfx('oops');chime('left')}}seen={v:view,m:T.m,z:new Set(T.z.map(z=>z[0]+'.'+z[1]))}}
-  if(play&&S.ph!=='e'){const z=clamp(sc/(devicePixelRatio||1)*5.6,10,17)*d;cx.textBaseline='middle';signs((t,x,y,lit,dim)=>{if(dim)cx.globalAlpha=.62;cx.font=`600 ${z}px "Pixelify Sans",sans-serif`;const w=cx.measureText(t).width+z*.8,H=z*1.4,X=clamp((ox+x)*hi,w/2+2*d,Math.min(cv.width,(ox+KW)*hi)-w/2-2*d),Y=(oy+y)*hi;cx.fillStyle='#43230f';cx.fillRect(X-w/2-2*d,Y-H/2-2*d,w+4*d,H+4*d);cx.fillStyle=lit?'#ffd84f':'#fff3cf';cx.fillRect(X-w/2,Y-H/2,w,H);cx.fillStyle='#43230f';cx.fillText(t,X,Y+z*.04);cx.globalAlpha=1});cx.textBaseline='alphabetic'}
- if(play&&hint&&hint.st>=0){const up=hint.st<MW,bob=calm?0:Math.sin(now/170)*2,u=hi;cx.save();cx.translate(Math.round((ox+OX+hint.st%MW*16+8)*hi),Math.round((oy+OY+Math.floor(hint.st/MW)*16+(up?18+bob:-9+bob))*hi));if(up)cx.scale(1,-1);
-  for(const[c,e]of[['#43230f',1],['#ffd84f',0]]){cx.fillStyle=c;cx.fillRect(-(2+e)*u,-(12+e)*u,(4+2*e)*u,(6+e)*u);for(let i=-e;i<6;i++)cx.fillRect(-(6-Math.max(0,i)+e)*u,-(6-i)*u,2*(6-Math.max(0,i)+e)*u,u)}cx.fillStyle='#43230f';cx.fillRect(-u,0,2*u,u);cx.restore()}
- if(play&&S.ph==='p')orderCards(now,d);if(play&&S.ph==='p')twoSigns(now,d);if(play){sosBar(view,now);lesson(dt,now)}
+  if(play&&S.ph!=='e'){const z=clamp(sc/(devicePixelRatio||1)*5.6,10,17)*d;cx.textBaseline='middle';signs((t,x,y,lit,dim)=>{if(dim)cx.globalAlpha=.62;cx.font=`600 ${z}px "Fredoka","Trebuchet MS",sans-serif`;const w=cx.measureText(t).width+z*.8,H=z*1.4,X=clamp((ox+x)*hi,w/2+2*d,Math.min(cv.width,(ox+KW)*hi)-w/2-2*d),Y=(oy+y)*hi;cx.fillStyle='#43230f';cx.fillRect(X-w/2-2*d,Y-H/2-2*d,w+4*d,H+4*d);cx.fillStyle=lit?'#ffd84f':'#fff3cf';cx.fillRect(X-w/2,Y-H/2,w,H);cx.fillStyle='#43230f';cx.fillText(t,X,Y+z*.04);cx.globalAlpha=1});cx.textBaseline='alphabetic'}
+ if(play)glowSpot(now);
+ if(play&&S.ph==='p')orderCards(now,d);if(play&&S.ph==='p'){twoSigns(now,d)}if(play){sosBar(view,now);lesson(dt,now)}
  if(play&&S.ph==='p'){const T=S.T[view],ev=S.ev,m=T.f?['Fire on the stove! Put it out with F','#ff9a5a']:ev?.[0]===2?['Rush hour! Dishes pay 25% more: '+Math.ceil(ev[1])+'s','#ffe26a']:ev?.[0]===3?['The counters are about to move!','#ffb09a']:ev?.[0]===4?['Trade sides in '+Math.ceil(ev[1])+'! Tell your team what is left','#ffb0dc']:null,k=ev?ev[0]+'.'+S.en:'';if(k!==evSeen){evSeen=k;if(ev)chime(ev[0]===2?'order':'alarm')}if(m&&(calm||Math.floor(now/350)%4))text(m[0],(ox+KW/2)*hi,(oy+OY+30)*hi,24,m[1])}
  /* the station names, painted on the floor */
  if(play&&(S.gm===2||SPLIT())&&S.ph!=='e'){cx.textBaseline='middle';(TWO()?[[S.gm===1?4.5:6,1],[13.5,0]]:[[2.5,2],[7.5,1],[13.5,0]]).forEach(([x,s])=>{const on=S.gm===2?s===role:s===sideOf(me.x);cx.globalAlpha=on?.95:.6;text(PO()[s][0].toUpperCase(),(ox+OX+x*16)*hi,(oy+OY+6.95*16)*hi,clamp(hi*6/d,12,24),on?'#ffe26a':'#fff3cf')});cx.globalAlpha=1;cx.textBaseline='alphabetic'}
  if(play&&TH.wow)seats.forEach((q,i)=>{const a=now-q.since;if(q.st==='eat'&&a>150&&a<2900){const[x,y]=seatAt(i);text(TH.wow[q.word],Math.max(52*d,x*hi),(y-46)*hi,16,'#fff3cf')}});
  for(let i=pops.length;i--;){const p=pops[i],q=(now-p.a)/2600;if(q>1||!play){pops.splice(i,1);continue}cx.globalAlpha=clamp((1-q)*4,0,1);text(p.t,(ox+OX+62)*hi,(oy+OY+(p.big?84:87)-Math.min(q*8,1)*10)*hi+(p.y||0)*19*d,p.big?30:16,p.c);cx.globalAlpha=1}
- if(play)hud();requestAnimationFrame(frame)}
+ if(play){keyBubble(now,d);hud()}requestAnimationFrame(frame)}
 
 const postPic=[];const postImg=s=>{const e=new Image;postPic[s]??=(()=>{const[c,g]=mk(16,22);const keep=GM;GM=2;stationArt(g,['B','O','P'][s],0,6,0,null);GM=keep;return c.toDataURL()})();e.src=postPic[s];e.alt='';return e};
 /* the three stations to choose from, with who is at each one */
@@ -1346,6 +1353,44 @@ const claims=new Map();
 function claimOf(q){
  const c=int(q.p.nx,-1,MW*MH-1),d=int(q.p.hl,-1,2);if(c<0||q.id>=meId||!SPLIT()&&(d>=0?d:int(q.p.dp,0,2))!==pick||S.P[q.id].h||q.p.w>=0||S.gm===2)return -1;
  const x=Math.round(num(q.p.x,0,999)/6)+'.'+Math.round(num(q.p.y,0,999)/6),o=claims.get(q.id),now=performance.now();if(!o||o.x!==x){claims.set(q.id,{x,at:now});return c}return now-o.at<4000?c:-1}
+/* ───────── one thing at a time: a single instruction at the top, a checklist in pictures, a glow on the thing to use, and the key beside the chef ───────── */
+/* how long to wait for a teammate before the guide says to do their part yourself */
+const PATIENT=9;let waitTxt='',waitT=0;
+/* nothing left to do for this dish in this half: point to another table with work for this half, or say who we are waiting for */
+let probing=false;
+const waitingFor=(j,who)=>{const v=S.P[meId].t,cook=sideOf(me.x)===1,r=TH.menu[pick],k=S.T[v].k[j.st],t=at(j.st%MW,Math.floor(j.st/MW)),pic=crate(t)||(k?TH.cook[t]?.[k.i]||k.i:''),food=pic&&pic!==BURNT?plain(pic[0]===PLATE?pic.slice(1,2):pic[0]):'food';
+ if(probing)return{st:-1,key:'',txt:''};if(S.tut)return null;
+ const by=crewMap(v).by,L=[...S.T[v].o].filter(o=>o.r!==pick&&tableOf(o)).sort((a,b)=>(by.get(a.n).length>0)-(by.get(b.n).length>0)||a.t-b.t);
+ for(const o of L){const keep=[pick,aim];pick=o.r;probing=true;let g;try{g=crew()}finally{[pick,aim]=keep;probing=false}if(g&&g.st>=0&&g.r===TH.menu[o.r]&&!farSide(g))return{st:-1,key:'',press:o.r,pic:PLATE+TH.menu[o.r].k,txt:(cook?'While you wait, press ':'Your part is done! Press ')+tableOf(o)+' for table '+tableOf(o)}}
+ if(waitTxt!==j.txt){waitTxt=j.txt;waitT=S.t}if(waitT-S.t>PATIENT)return null;
+ return{st:-1,key:'',pic:cook?pic:PLATE+r.k,txt:TALK()?cook?'Ask your team for the '+food:'Your part is done! Tell your team it is there':'Waiting for '+who+' to '+(cook?/^(Chop|Shave|Whisk|Shape|Marinate|Bread)/.test(j.txt)?j.txt.replace(/^./,c=>c.toLowerCase()):'send over the '+food:'cook the '+r.n[0].toLowerCase()+r.n.slice(1))}};
+function hintPic(h){const p=S.P[meId],T=S.T[p.t];let k=h.pic;if(k==null){if(h.st<0)return'';const ty=at(h.st%MW,Math.floor(h.st/MW)),s=T.k[h.st];if(h.kd)return'';k=p.h||(ty==='D'?DRINK:crate(ty)||(s?TH.cook[ty]?.[s.i]||s.i:''))}
+ if(!k||k===BURNT)return'';if(k===DRINK)return bigIcon(k);if(k[0]===PLATE)return TH.menu.some(r=>r.k===k.slice(1))?bigIcon(k):k[1]?bigIcon(k[1]):'';return bigIcon(k[0])}
+/* every step of a dish as a picture, and whether it is done */
+function checks(r,T,t){const C=cooks(r),K=T.k,held=Object.values(S.P).filter(p=>p.t===t).map(p=>p.h),items=[...Object.values(K).map(s=>s.i),...held].filter(i=>i&&i!==BURNT&&i!==DRINK&&(i[0]!==PLATE||sub(i.slice(1),r.k))),
+  cooked=(d,g)=>items.some(i=>i.includes(d))||Object.keys(K).some(st=>{const ty=at(st%MW,Math.floor(st/MW));return TH.cook[ty]?.[K[st].i]===d&&K[st].g>=g})||C.some(c=>c.c.includes(d)&&cooked(c.d,0)),out=[],
+  part=(x,d)=>{const w=TH.ing[x.toUpperCase()]?.cut;out.push([x,plain(x),(d&&cooked(d,0))||items.some(i=>i.includes(x)),x===x.toUpperCase()?'Get':VERB[w||'chop'][0]])};
+ for(const{ty,c,d}of C){for(const x of c)if(!digit(x))part(x,d);out.push([d,TH.out[d].say,cooked(d,1),ty==='O'?'Boil':'Fry'])}for(const x of r.k)if(!digit(x))part(x);if(r.k.length>1)out.push([PLATE+r.k,'Put it all on the plating table',items.includes(PLATE+r.k),'Plate']);out.push(['V','Serve it',false,'Serve']);return out}
+let topKey='';
+function topBar(T,v,goal,ord){
+ $('tip').style.visibility=G?'hidden':'';const e=$('tip'),here=document.hasFocus()||coarse(),on=S.ph==='p'&&S.P[meId],h=on&&here&&!G?hint:null,far=h&&farSide(h),tb=ord?tableOf(ord):0;let txt,pic='';
+ if(!here)txt='Click the game to use your keyboard';else if(!on){const keep=noteT;noteT=0;txt=tip()[1];noteT=keep}else if(G)return;else if(h){txt=far&&!h.kd?'Go to '+(h.side?'the cooking side':'the prep side'):h.txt.replace(/^Bring over/,'Pick up');pic=hintPic(h)}else txt=ord?'Make '+goal.n+' for table '+tb:'Get ready for the next order';
+ const L=h&&goal&&ord&&guideOn()?checks(goal,T,v):[],cur=L.findIndex(q=>!q[2]),k=JSON.stringify([txt,pic.length,h?.pic,goal?.n,tb,L.map(q=>q[2]?1:0),cur,TH.no]);if(k===topKey)return;topKey=k;
+ const now=el('div','now');if(pic){const p=new Image;p.src=pic;p.alt='';now.append(p)}now.append(el('b','',txt));e.className=h?'lead':'';e.replaceChildren(now);
+ if(L.length){const c=el('div','ck');c.append(el('span','nm',goal.n+(tb?', table '+tb:'')));L.forEach(([x,t,d,w],i)=>{const s=el('i',(d?'ok':'')+(i===cur?' cur':''));s.title=t;{const p=new Image;p.src=bigIcon(x==='V'?PLATE+goal.k:x);p.alt=t;s.append(p,el('u','',w))}c.append(s)});e.append(c)}
+ tipSpot()}
+/* the target glows, and a ring spreads from it so that it is easy to find. If it is in the other half, the door glows instead */
+function glowSpot(now){if(!hint||hint.st<0||G)return;let st=hint.st;if(farSide(hint)){st=-1;for(let y=0;y<MH;y++)if(at(WALL,y)==='|')st=y*MW+WALL;if(st<0)return}
+ const X=(ox+OX+st%MW*16)*hi,Y=(oy+OY+Math.floor(st/MW)*16-3)*hi,w=16*hi,h=18*hi,b=calm?.6:.5+.5*Math.sin(now/210);cx.save();cx.lineJoin='round';
+ for(const[p,a]of[[5,.16],[3.4,.24],[2,.4]]){cx.globalAlpha=a*(.6+b*.4);cx.strokeStyle='#ffe23a';cx.lineWidth=p*2*hi;cx.strokeRect(X,Y,w,h)}cx.globalAlpha=1;cx.strokeStyle='#43230f';cx.lineWidth=3.2*hi;cx.strokeRect(X,Y,w,h);cx.strokeStyle=b>.5?'#ffffff':'#ffe23a';cx.lineWidth=1.7*hi;cx.strokeRect(X,Y,w,h);
+ if(!calm){const u=now/1300%1;cx.globalAlpha=(1-u)*.8;cx.strokeStyle='#fff3a0';cx.lineWidth=1.6*hi;const r=u*17*hi;cx.strokeRect(X-r,Y-r,w+r*2,h+r*2)}cx.restore()}
+/* the key to press, right beside the chef */
+function keyBubble(now,d){if(S.ph!=='p'||!S.P[meId]||G||!document.hasFocus()&&!coarse())return;let[k,t]=tip();const noted=now<noteT;if(!k&&!noted)return;
+ const f=16*d,good=k&&hint&&hint.st===target&&!farSide(hint);if(good&&/^(Pass|Bring)/.test(hint.txt))t='Pass it';cx.save();cx.textBaseline='middle';cx.textAlign='left';cx.font=`700 ${f}px ${FONT}`;const cap=k?coarse()?k==='F'?'Cook':'Grab':k:'',cw=cap?Math.max(f*1.5,cx.measureText(cap).width+f*.8):0,tw=cx.measureText(t).width,w=cw+tw+f*(cap?1.5:1.1),h=f*2;
+ let x=(ox+OX+me.x+11)*hi,y=(oy+OY+me.y-6)*hi;if(x+w>(ox+KW)*hi)x=(ox+OX+me.x-11)*hi-w;x=clamp(x,4*d,cv.width-w-4*d);
+ cx.fillStyle='#43230f';cx.beginPath();cx.roundRect(x-3*d,y-h/2-3*d,w+6*d,h+6*d,8*d);cx.fill();cx.fillStyle=good?'#ffe27a':noted?'#ffd9c8':'#fffaf0';cx.beginPath();cx.roundRect(x,y-h/2,w,h,6*d);cx.fill();
+ if(cap){cx.fillStyle='#43230f';cx.beginPath();cx.roundRect(x+f*.35,y-f*.78,cw,f*1.56,4*d);cx.fill();cx.fillStyle='#ffffff';cx.textAlign='center';cx.fillText(cap,x+f*.35+cw/2,y+f*.05);cx.textAlign='left'}cx.fillStyle='#3a1c0b';cx.fillText(t,x+cw+f*(cap?.85:.55),y+f*.05);cx.restore()}
+
 /* ───────── the order list, for every player: who is waiting, for what, and who leaves first ───────── */
 let ordKey='';const hdUrl={},bigIcon=k=>hdUrl[TH.id+k]??=(k===DRINK?hdDrink():k[0]===PLATE?hdDish(k):hdFood(k)).toDataURL();
 const tableOf=o=>seats.findIndex(s=>s.n===o.n&&s.st!=='idle')+1,secs=t=>{const s=Math.max(0,Math.ceil(t));return s<60?s+'s':Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -1393,8 +1438,8 @@ const LESSON=[
  ['Read the order','Look at the top right. Table 1 wants okonomiyaki, and the bar shows when they leave. Press C to open its recipe.',()=>book>=0],
  ['Use the recipe book','This is what to tell your team. Press C to turn the page, and keep pressing until it closes.',()=>book<0],
  ['Go to the prep side','Ingredients are on the right. Walk through the door in the middle, it opens when your hands are empty.',()=>sideOf(me.x)===0],
- ['Take the cabbage','Follow the yellow dots, face the crate and press E.',()=>myH()==='C'||inK(s=>/c/i.test(s.i))],
- ['Chop it','Put it on a chopping board with E. Then press F to chop, and F again each time the knife is over the line.',()=>myH()==='c'||inK(s=>s.i.includes('c'))],
+ ['Take the cabbage','Walk up to the thing that glows, face it and press E. The key to press shows beside you.',()=>myH()==='C'||inK(s=>/c/i.test(s.i))],
+ ['Chop it','Put it on a chopping board with E. Then press F to chop, and F again each time the knife is over the line. The top of the screen ticks off each step.',()=>myH()==='c'||inK(s=>s.i.includes('c'))],
  ['Pass food over','The door will not open while you carry food. Put the cabbage on the middle counter with E, or throw it over with R.',()=>inK((s,ty,st)=>s.i.includes('c')&&st%MW<=WALL)],
  ['Pass the batter too','The recipe also needs batter. Take it from its crate and pass it over.',()=>inK((s,ty,st)=>s.i.includes('B')&&st%MW<=WALL)],
  ['Cook','Go back to the cooking side. Put the cabbage and the batter in one frying pan with E, then press F to fry.',()=>inK(s=>s.i==='cB'&&s.g>=1)||[...Object.values(S.T[0].k).map(s=>s.i),myH()].some(i=>i.includes('1'))],
@@ -1437,13 +1482,7 @@ const guideOn=()=>S.tut?tut?.i>2:guide&&S.df<2,farSide=h=>!!h&&h.side!=null&&SPL
 /* the guide for Normal: your own dish first. If that is covered, it finds something useful on a teammate's dish */
 function guideNow(){
  const p=S.P[meId];if(S.gm!==1||!p||S.ph!=='p'){helpR=-1;return coach()}
- if(SPLIT()){const c=crew();helpR=-1;if(c?.r&&c.st>=0){const i=TH.menu.indexOf(c.r);if(i>=0&&i!==pick)helpR=i}return c}
- const run=r=>{const keep=pick;pick=r;try{return coach()}finally{pick=keep}};
- if(p.h)return helpR>=0?run(helpR):coach();
- helpR=-1;const h=coach(),T=S.T[p.t],team2=mates(p.t);if(!h||h.st>=0||!team2.length)return h;
- for(const o of[...T.o].sort((a,b)=>a.t-b.t))if(o.r!==pick){const g=run(o.r);if(g&&g.st>=0){helpR=o.r;return g}}
- const bar=stations().find(o=>o.ty==='D');if(bar&&T.o.filter(o=>o.w===1).length>Object.values(T.k).filter(s=>s.i===DRINK).length+team2.filter(q=>S.P[q.id].h===DRINK||q.p.w>=0&&at(q.p.w%MW,Math.floor(q.p.w/MW))==='D').length)return{st:bar.st,key:'F',txt:'Make a drink for a thirsty table'};
- return{st:-1,key:'',txt:'All covered! Get ready for the next order'}}
+ helpR=-1;return SPLIT()?crew():coach()}
 function askHelp(){
  if(mode!=='play'||S?.gm!==1||S.ph!=='p'||!S.P[meId]||!mates(S.P[meId].t).length)return;
  const now=performance.now();if(now<helpT){helpT=0;flash('You stopped asking for help')}else{helpT=now+15000;flash('Asking your team for help with '+dishNow().n);chime('order')}publish(true)}
@@ -1507,16 +1546,16 @@ function crew(){
  const T=S.T[p.t],K=T.k,h=p.h,all=stations(),isPlate=i=>i&&i[0]===PLATE,men=staffed(),split=SPLIT(),seat=split?sideOf(me.x):role,cover=s=>SEAT(s)===seat||!(split&&h)&&!men[SEAT(s)].length;
  const others=[],busy=new Set(),taken=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w);if(split){const c=claimOf(q);if(c>=0){const k=crate(at(c%MW,Math.floor(c/MW)));if(k)others.push(k);else taken.add(c)}}}
  const near=f=>{let b=null,d=1e9;for(const o of all)if(!(h?split&&!(o.sd>>seat&1):taken.has(o.st))&&!(T.f&&T.f[0]===o.st)&&f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
- const top=o=>o.ty==='#'||o.ty==='=',shelf=(o,s)=>(top(o)||o.ty==='B')&&s,whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),orders=blind()?[{n:-1,r:pick,t:99,m:99,w:0}]:split?[...T.o].sort((a,b)=>(b.r===pick)-(a.r===pick)||a.t-b.t):T.o,dishes=[...(h&&aim&&aim.r&&TH.menu.includes(aim.r)?[aim.r]:[]),...orders.map(o=>TH.menu[o.r]),...TH.menu];
+ const top=o=>o.ty==='#'||o.ty==='=',shelf=(o,s)=>(top(o)||o.ty==='B')&&s,whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),own=split&&!asBot?T.o.filter(o=>o.r===pick):[],orders=own.length?own.sort((a,b)=>a.t-b.t):split?[...T.o].sort((a,b)=>(b.r===pick)-(a.r===pick)||a.t-b.t):T.o,dishes=[...(h&&aim&&aim.r&&TH.menu.includes(aim.r)?[aim.r]:[]),...orders.map(o=>TH.menu[o.r]),...TH.menu];
  const say=(o,key,txt,r,n)=>o&&{st:o.st,key,txt,r,n};
  /* where a part goes next, for one dish: 0 it still needs a board, 1 a pot or pan, 2 the plating table */
  const next=(x,r)=>{const C=cooks(r),used=r.k.includes(x)||C.some(c=>c.c.includes(x));if(x.length===1&&!used)return x!==x.toLowerCase()&&(r.k.includes(x.toLowerCase())||C.some(c=>c.c.includes(x.toLowerCase())))?0:-1;return C.some(c=>sub(x,c.c))?1:x.length===1&&r.k.includes(x)?2:-1};
  const into=(x,r)=>{for(const c of cooks(r))if(sub(x,c.c)){const ok=(o,s)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),o=near((o,s)=>s&&ok(o,s))||near((o,s)=>!s&&ok(o,s));if(o)return[o,c]}};
  const table=(k,r)=>near((o,s)=>o.ty==='P'&&s&&sub(add(s.i.slice(1),k),r.k))||near((o,s)=>o.ty==='P'&&!s);
- const put=(txt,r,n)=>say(near((o,s)=>o.ty==='='&&!s)||near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',txt,r,n)||say(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin',r,n);
+ const put=(txt,r,n)=>say(near((o,s)=>o.ty==='='&&!s),'E',txt,r,n)||say(near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',split&&/^Pass/.test(txt)&&!all.some(q=>q.sd===3&&top(q)&&!K[q.st])?'The pass is full. Put this down here':txt,r,n)||say(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin',r,n);
  const who=s=>men[SEAT(s)].length?men[SEAT(s)].join(' and '):split?SEAT(s)?'the cooking side':'the prep side':PO()[SEAT(s)][0].toLowerCase();
  if(h===BURNT)return say(near(o=>o.ty==='X'),'E','Throw the burnt food in the bin');
- if(h===DRINK)return orders.some(o=>o.w===1)?say(near(o=>o.ty==='V'),'E','Give the drink to the server')||put('Pass the drink to '+who(2)):put('No table wants a drink now. Put it on a counter');
+ if(h===DRINK)return T.o.some(o=>o.w===1)?say(near(o=>o.ty==='V'),'E','Give the drink to the server')||put('Pass the drink to '+who(2)):put('No table wants a drink now. Put it on a counter');
  if(h){
   const what=isPlate(h)?'plate':list([...h].map(plain)),idx=(f)=>{const i=dishes.findIndex(f);return i<0?null:[dishes[i],orders.find(o=>TH.menu[o.r]===dishes[i])?.n]};
   if(whole(h)){const o=orderFor(T,h);if(!o)return put('No table is asking for this now. Keep it on a counter');return cover(2)?say(near(o=>o.ty==='V'),'E','Give it to the server'+(tableFor(T,h)?' for table '+tableFor(T,h):''),whole(h),o.n):put('Pass the finished dish to '+who(2),whole(h),o.n)}
@@ -1531,7 +1570,7 @@ function crew(){
  /* empty hands: every useful job, by station, for each order in turn */
  const count=new Map(),lists=[];
  for(const o of orders){
-  const r=TH.menu[o.r],n=(count.get(o.r)||0)+1,C=cooks(r),J=[[],[],[]],job=(s,...a)=>{const j=say(...a,r,o.n);if(!j)return;/* food that the other half cannot reach is brought over by this half */if(split&&a[0]&&a[1]==='E'&&!(a[0].sd>>SEAT(s)&1)){s=a[0].sd&1?0:1;if(/^Pick up/.test(j.txt))j.txt=j.txt.replace('Pick up','Bring over')}J[s].push(j)};count.set(o.r,n);
+  const r=TH.menu[o.r],n=(count.get(o.r)||0)+1,C=cooks(r),J=[[],[],[]],job=(s,...a)=>{const j=say(...a,r,o.n);if(!j)return;/* food that the other half cannot reach is brought over by this half */if(split&&a[0]&&a[1]==='E'&&!(a[0].sd>>SEAT(s)&1)){if(!all.some(q=>q.sd===3&&top(q)&&!K[q.st]))return;s=a[0].sd&1?0:1;if(/^Pick up/.test(j.txt))j.txt=j.txt.replace('Pick up','Bring over')}J[s].push(j)};count.set(o.r,n);
   const holds=(q,s,c)=>s&&q.ty===c.ty&&s.i===c.c,wants=x=>r.k.includes(x)||C.some(c=>c.c.includes(x)),verb=x=>VERB[TH.ing[x]?.cut||'chop'][0];
   job(2,near((q,s)=>(shelf(q,s)||q.ty==='P'&&s)&&s.i===PLATE+r.k),'E','Pick up the finished '+r.n);
   job(2,near((q,s)=>shelf(q,s)&&isPlate(s.i)&&!whole(s.i)&&sub(s.i.slice(1),r.k)&&table(s.i.slice(1),r)),'E','Pick up the unfinished '+r.n);
@@ -1562,9 +1601,10 @@ function crew(){
  /* which half to stand in for a job, when the station can be reached from both */
  const sd=(st,s)=>{if(!split)return;const o=all.find(o=>o.st===st);return o&&!(o.sd>>SEAT(s)&1)?1-SEAT(s):SEAT(s)};
  const pickJob=j=>{aim={r:j.r,move:/^Move|^Clear/.test(j.txt)};return j};
- const thirsty=orders.filter(o=>o.w===1).length,made=[...all.map(o=>K[o.st]?.i),...others].filter(i=>i===DRINK).length,cup=near((o,s)=>shelf(o,s)&&s.i===DRINK),drink=thirsty&&cup?say(cup,'E','Pick up the drink. A table wants it'):thirsty>made?say(near(o=>o.ty==='D'),'F','Make '+nameOf(DRINK)):null;
+ const thirsty=T.o.filter(o=>o.w===1).length,made=[...all.map(o=>K[o.st]?.i),...others].filter(i=>i===DRINK).length,cup=near((o,s)=>shelf(o,s)&&s.i===DRINK),drink=thirsty&&cup?say(cup,'E','Pick up the drink. A table wants it'):thirsty>made?say(near(o=>o.ty==='D'),'F','Make '+nameOf(DRINK)):null;
  for(const J of lists)for(const s of[2,1,0])if(cover(s)&&J[s].length)return{...pickJob(J[s][0]),side:sd(J[s][0].st,s)};
  if(drink&&cover(DUO()||split&&!cup?0:2))return{...drink,side:sd(drink.st,cup?2:0)};
+ if(split&&!asBot){if(drink&&!cup)return{...drink,side:seat,txt:drink.txt+' while you wait'};for(const J of lists)for(const s of[2,1,0])if(J[s].length){const w=waitingFor(J[s][0],who(s));if(w)return w;return{...pickJob(J[s][0]),side:sd(J[s][0].st,s)}}}
  for(const J of lists)for(const s of[2,1,0])if(J[s].length)return{...pickJob(J[s][0]),side:sd(J[s][0].st,s),hs:SEAT(s),txt:'Help '+who(s)+': '+J[s][0].txt[0].toLowerCase()+J[s][0].txt.slice(1)};
  return drink||{st:-1,key:'',txt:'All caught up! Get ready for the next order'}}
 /* ───────── NPC chefs, for either mode and either team. The host's game runs them, and everyone else sees them through the game state.
@@ -1651,11 +1691,12 @@ function trail(st,side){const held=!!S.P[meId]?.h;
  while(q.length){const c=q.shift(),x=c%MW,y=Math.floor(c/MW);if(Math.abs(x-gx)+Math.abs(y-gy)===1&&at(x,y)!=='|'&&(side==null||(x>WALL?0:1)===side)){const o=[];let n=c;while(n>=0){o.unshift(n);n=from.get(n)}return o}
   for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=id(x+a,y+b);if(x+a>=0&&x+a<MW&&y+b>=0&&y+b<MH&&(at(x+a,y+b)==='.'||at(x+a,y+b)==='|'&&!held)&&!from.has(n)){from.set(n,c);q.push(n)}}}return[]}
 function signs(put){
+ const T0=S.T[S.P[meId]?.t||0],rs=GM===2?T0.o.map(o=>TH.menu[o.r]):[dishNow()],Cs=rs.flatMap(cooks),hot=new Set(['V',...Cs.map(c=>c.ty)]);if(rs.some(r=>r.k.length>1))hot.add('P');if([...rs.map(r=>r.k),...Cs.map(c=>c.c)].some(k=>/[a-z]/.test(k)))hot.add('B');if(T0.o.some(o=>o.w===1))hot.add('D');if(S.P[meId]?.h===BURNT)hot.add('X');if(S.P[meId]?.h)hot.add('=');const show=(o,c)=>S.ph!=='p'||(c?mine.has(c):hot.has(o.ty))||target>=0&&(target===o.st||at(target%MW,Math.floor(target/MW))===o.ty)||hint?.st===o.st;
  const mine=new Set((GM===2?S.T[S.P[meId]?.t||0].o.map(o=>TH.menu[o.r]).flatMap(steps):steps(dishNow())).filter(k=>k.length===1).map(k=>k.toUpperCase()));let last=null;
- for(const o of stations()){const cr=crate(o.ty);if(o.ty==='='&&SPLIT()&&(o.y>1||o.x!==WALL))continue;if(!cr&&!SIGN[o.ty]||o.ty==='V'&&o.x===0)continue;if(!cr&&(at(o.x-1,o.y)===o.ty||at(o.x,o.y+1)===o.ty))continue;
+ for(const o of stations()){const cr=crate(o.ty);if(o.ty==='='&&SPLIT()&&(o.y>1||o.x!==WALL))continue;if(!cr&&!SIGN[o.ty]||o.ty==='V'&&o.x===0||!show(o,cr))continue;if(!cr&&(at(o.x-1,o.y)===o.ty||at(o.x,o.y+1)===o.ty))continue;
   let w=1;if(!cr)while(at(o.x+w,o.y)===o.ty)w++;const t=cr?nameOf(cr):SIGN[o.ty],edge=o.x===0||o.x===MW-1||at(o.x,o.y-1)===o.ty,under=o.y>0&&o.y<MH-1&&!edge&&at(o.x,o.y+1)!=='.',quiet=false,lit=hint&&hint.st>=0&&(cr?hint.st===o.st:at(hint.st%MW,Math.floor(hint.st/MW))===o.ty&&Math.abs(hint.st%MW-o.x)<=w&&Math.abs(Math.floor(hint.st/MW)-o.y)<3);
   /* names along the back wall sit at two heights when they would touch */
-  let y=edge?o.y*16+18:o.y===0?-13:under?o.y*16-10:o.y*16+14;const x=OX+o.x*16+8*w,half=t.length*2.05+4;if(o.y===0){if(last&&x-half<last.x+last.half&&!last.up){y-=11;last={x,half,up:1}}else last={x,half,up:0}}
+  let y=o.ty==='D'&&SPLIT()?o.y*16:edge?o.y*16+18:o.y===0?-13:under?o.y*16-10:o.y*16+14;const x=OX+o.x*16+8*w,half=t.length*1.55+4;if(o.y===0){if(last&&x-half<last.x+last.half&&!last.up){y-=11;last={x,half,up:1}}else last={x,half,up:0}}
   put(t[0].toUpperCase()+t.slice(1),x,OY+y,lit,cr&&!lit&&!quiet&&!mine.has(cr))}}
 /* keep the guide box up on the roof, off the crate names, whenever there is room above the kitchen */
 function tipSpot(){const k=sc/(devicePixelRatio||1);$('tip').style.top=Math.max(SIDE?6:68,(oy+22)*k-$('tip').offsetHeight)+'px'}
@@ -1680,17 +1721,9 @@ function hud(){
    if(b){const r=TH.menu[c],w=document.createElement('p');t.textContent=r.n;w.textContent=TIER[c]+', '+worth(r)+' points';e.append(t,img(PLATE+r.k),w);return e}
    const keep=TH;TH=THEMES[S.mx[c]];t.textContent=COURSE[c]+', '+TH.n;e.append(t,...TH.menu.map(r=>row(PLATE+r.k,r.n,worth(r))),row(DRINK,TH.drink.n,drinkWorth()));TH=keep;return e}));$('show').hidden=b;$('smode').textContent=TALK()?'Voice chat mode: nothing shows what your teammates are doing, so talk! Tell them which table is next and what you need. Once in every stage, everyone trades sides. The door only opens for empty hands, so pass food over the counter, or throw it with R.':S.gm===1&&S.md>1?'The kitchen is in two halves: ingredients and boards on the right, stoves and serving on the left. The door only opens for empty hands, so pass food over the counter, or throw it with R.':S.gm===2&&S.md<3?'Two stations: one chef preps and makes drinks, the other cooks and serves. Pass food over the middle counter. Two chefs on a dish means a teamwork bonus.':MODES[S.gm][2];$('swap').textContent=S.gm===2?'station':'dish';$('teamtip').hidden=!S.gm||!mates(v).length;$('hardtip').hidden=!S.df}}
  $('big').textContent=S.ph==='c'||S.ph==='b'?(sp?'':Math.max(1,Math.ceil(S.cd))):now<until?COURSE[cs]:'';
- const here=tip(),busyNote=now<noteT||!document.hasFocus(),at1=hint&&hint.st===target&&!farSide(hint),H=hint&&!busyNote?at1||hint.st<0?[hint.key,hint.txt,'']:['',hint.txt,farSide(hint)?'Go through the door':here[0]?here:'Follow the yellow dots']:[here[0],here[1],''],
-  goal=S.ph==='p'&&S.P[meId]&&!blind()?TH.menu[helpR>=0?helpR:pick]:null,with2=goal&&S.gm===1&&!TALK()?mates(v).filter(q=>int(q.p.dp,0,2)===(helpR>=0?helpR:pick)).map(short):[],ord=goal?helpR>=0?T.o.find(o=>o.r===helpR):myOrder():null,tb=ord?seats.findIndex(s=>s.st==='wait'&&s.n===ord.n)+1:0,GL=goal?recipe(goal,T,v):[],gn=S.df>1||TALK()?0:GL.findIndex(q=>!q[1])+1,tk=JSON.stringify([H,goal?.n,tb,gn,S.gm===2?role+'.'+!!ord:'',helpR,with2]);
- /* a big call-out whenever there is a new dish to make */
- const ck=!goal?'':S.gm===2?S.cs+'.post'+role:(S.gm?ord&&tb&&helpR<0:1)?S.cs+'.'+pick+(S.gm?'.'+ord.n:''):'';
- if(ck&&ck!==callKey&&now>until&&!G){callKey=ck;callT=now+2300;const a=document.createElement('span'),n=document.createElement('b'),w=document.createElement('span');a.textContent='Make this';n.textContent=goal.n;w.textContent=S.gm?'Table '+tb+' is waiting for it':'Any table will take it';if(S.gm===2){a.textContent='Your station';n.textContent=PO()[role][0];w.textContent=PO()[role][1]+'. Press Q to switch';$('call').replaceChildren(a,postImg(role),n,w)}else $('call').replaceChildren(a,img(PLATE+goal.k),n,w)}
- $('call').hidden=!(now<callT&&S.ph==='p'&&!G);
- if(tk!==tipKey){tipKey=tk;const e=$('tip'),touch=matchMedia('(pointer:coarse)').matches,key=q=>{const u=document.createElement('kbd');u.textContent=touch?(q==='F'?'Cook':'Grab'):q;return u};e.replaceChildren();e.className=hint&&!busyNote?'lead':'';const say=document.createElement('div');say.className='say';
-  if(goal){const m=document.createElement('div'),x=document.createElement('div'),t=document.createElement('span'),n=document.createElement('b'),w=document.createElement('span');m.className='goal';t.textContent=helpR>=0?(innerWidth<700?'':'Your dish is covered. ')+(with2.length?'Help '+list(with2)+':':'Start:'):'You’re making'+(with2.length?' with '+list(with2):'');n.textContent=goal.n;w.textContent=S.gm?(tb?'for table '+tb:'No table wants it yet'):'for any table';if(gn)w.textContent+=', step '+gn+' of '+GL.length;if(S.gm===2){t.textContent='Station: '+PO()[role][0];w.textContent=ord&&tb?'for table '+tb:'';n.textContent=ord?goal.n:PO()[role][1]}x.append(t,n,w);m.append(S.gm===2&&!ord?postImg(role):img(PLATE+goal.k),x);e.append(m)}
-  const b=document.createElement('b');if(H[0])b.append(key(H[0]));b.append(H[1]);say.append(b);e.append(say);
-  if(H[2]){const m=document.createElement('small');if(typeof H[2]==='string')m.textContent=H[2];else m.append('Here: ',key(H[2][0]),H[2][1]);say.append(m)}
-  tipSpot()}
+ const goal=S.ph==='p'&&S.P[meId]?TH.menu[pick]:null,ck=goal&&S.gm===2?S.cs+'.post'+role:'';
+ if(ck&&ck!==callKey&&now>until&&!G){callKey=ck;callT=now+2300;$('call').replaceChildren(el('span','','Your station'),postImg(role),el('b','',PO()[role][0]),el('span','',PO()[role][1]+'. Press Q to switch'))}
+ $('call').hidden=!(now<callT&&S.ph==='p'&&!G);topBar(T,v,goal,goal?myOrder():null);
  /* the three dishes to switch between, and the drink on its own below them */
  const talk=TALK()&&S.ph==='p',dark=blind(),pals=mates(v),dry=dark?0:T.o.filter(o=>o.w===1).length,ask=TH.menu.map((_,i)=>S.gm&&!dark?T.o.filter(o=>o.r===i).map(o=>seats.findIndex(s=>s.st==='wait'&&s.n===o.n)+1).filter(Boolean).sort():[]),pk=[dark,talk,TH.no,S.gm===2?role:pick,dry,JSON.stringify(ask),pals.map(q=>int(q.p.dp,0,2)+nick(q.p.n))].join();
  if(pk!==pickKey){pickKey=pk;const e=S.gm===2?posts(pals):TH.menu.map((r,i)=>{const b=document.createElement('button'),n=document.createElement('i'),s=document.createElement('span'),m=document.createElement('em'),w=pals.filter(q=>int(q.p.dp,0,2)===i).map(q=>nick(q.p.n));n.textContent=i+1;s.textContent=r.n;if(ask[i].length){const u=document.createElement('u');u.className='ask';u.textContent='Table '+list(ask[i]);s.append(u)}if(w.length&&S.gm!==1){const u=document.createElement('u');u.textContent=w.join(', ');s.append(u)}if(S.gm===1&&pals.length){const u=document.createElement('u'),g=document.createElement('u');u.className='who';g.className='steps';m.textContent=worth(r);b.append(n,img(PLATE+r.k),s,m,u,g)}else{m.textContent=worth(r);b.append(n,img(PLATE+r.k),s,m)}b.title=TIER[i]+' dish, '+worth(r)+' points';b.setAttribute('aria-label',r.n+', '+b.title);b.setAttribute('aria-pressed',i===pick);b.onclick=()=>{choose(i);$('world').focus({preventScroll:true})};return b});
