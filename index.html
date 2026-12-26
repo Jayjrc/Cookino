@@ -305,7 +305,7 @@ const $=i=>document.getElementById(i),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),n
 /* ───────── rules ───────── */
 const MW=17,MH=9,TS=16;
 let TH=THEMES[0]; /* the cuisine being played or drawn right now */
-for(const t of THEMES){t.keys=Object.keys(t.ing);const so=k=>[...k].sort().join('');for(const m of t.menu)m.k=so(m.k);for(const q of['O','N'])t.cook[q]=Object.fromEntries(Object.entries(t.cook[q]).map(([k,v])=>[so(k),v]))}
+for(const t of THEMES){t.keys=Object.keys(t.ing);const so=k=>[...k].sort().join('');for(const m of t.menu)m.k=so(m.k);for(const q of['O','N','B'])t.cook[q]=Object.fromEntries(Object.entries(t.cook[q]).map(([k,v])=>[so(k),v]))}
 let bots=[]; /* the NPC chefs in this match */
 let GM=0; /* the game mode being played or drawn right now */
 const digit=c=>c>='0'&&c<='9';
@@ -325,8 +325,8 @@ const FARM_MAP=['#RRGGOONN#.......','#........#.......','#........=.......','D..
 /* the stations of the Farm mode: none in 1v1, Farm and Kitchen in 2v2, and Farm, Cook and Serve in 3v3 */
 const FST=()=>GM===3&&!!S&&S.md>1,STN=()=>!!S&&(S.gm===2||S.gm===3&&S.md>1),FPOST2=[['Farm','Fish, farm and collect eggs'],['Kitchen','Fridge, cooking and serving']],FPOST3=[['Farm','Fish, farm and collect eggs'],['Cook','Fridge, chop and cook'],['Serve','Plates, drinks and serving']];
 const crates=()=>GM===3?TH.fresh??=slots().filter(wild):slots();
-function farmMap(){if(TH.farmMap)return S&&S.md>1?TH.farmMap:TH.farmMap1;const m=FARM_MAP.map(r=>[...r]),n={},kinds=crates().map(k=>wild(k)[0]),FARMSPOT=farmSpots(kinds.filter(k=>k==='crop').length,kinds.includes('milk'));crates().forEach((k,i)=>{const w=wild(k)[0],[x,y,a=1,b=1]=FARMSPOT[w][n[w]=n[w]||0];n[w]++;for(let q=0;q<b;q++)for(let r=0;r<a;r++)m[y+q][x+r]=String.fromCharCode(97+i)});
- TH.bare=[];if(!n.tree)m[0][12]='^';/* whatever is still empty gets something that belongs there */TH.fill={};let fi=(TH.no||0)%4;for(const[x,y]of[[15,3],[11,6],[15,6],[11,3]])if(m[y][x]==='.'){m[y][x]=m[y][x+1]='"';TH.fill[x+','+y]=FILLS[TH.kit][fi++%4]}else if(m[y][x+1]==='.')m[y][x+1]='"';if(!n.egg)for(const y of[0,1])for(const x of[14,15,16])m[y][x]="'";m[8][12]=m[0][10]=m[8][10]=m[8][11]='"';
+function farmMap(){if(TH.farmMap)return S&&S.md>1?TH.farmMap:TH.farmMap1;const m=FARM_MAP.map(r=>[...r]),n={},kinds=crates().map(k=>wild(k)[0]),FARMSPOT=farmSpots(kinds.filter(k=>k==='crop').length,kinds.includes('milk'));const tr=crates().filter(k=>wild(k)[0]==='tree'),side=tr.length>1?tr.find(k=>TH.ing[k].n==='banana')||tr.find(k=>TH.ing[k].n==='coconut milk'):0;TH.side=!!side;crates().forEach((k,i)=>{const w=wild(k)[0],[x,y,a=1,b=1]=k===side?[11,0]:FARMSPOT[w][n[w]=n[w]||0];if(k!==side)n[w]++;for(let q=0;q<b;q++)for(let r=0;r<a;r++)m[y+q][x+r]=String.fromCharCode(97+i)});
+ TH.bare=[];if(!n.tree)m[0][12]='^';/* whatever is still empty gets something that belongs there */TH.fill={};let fi=(TH.no||0)%4;for(const[x,y]of[[15,3],[11,6],[15,6],[11,3]])if(m[y][x]==='.'){m[y][x]=m[y][x+1]='"';TH.fill[x+','+y]=FILLS[TH.kit][fi++%4]}else if(m[y][x+1]==='.')m[y][x+1]='"';if(!n.egg)for(const y of[0,1])for(const x of[14,15,16])m[y][x]="'";if(!side)m[0][11]='"';m[8][12]=m[0][10]=m[8][10]=m[8][11]='"';
  TH.farmMap=m.map(r=>r.join(''));TH.farmMap1=TH.farmMap.map(r=>r.replace(/=/g,'#'));return S&&S.md>1?TH.farmMap:TH.farmMap1}
 /* how far one spot reaches: [first tile, width, height] */
 function spotBox(st){let x=st%MW,y=Math.floor(st/MW),w=1,h=1;const m=farmMap(),c=m[y][x];if(c==='#'||c==='.'||c==='=')return[st,1,1];while(m[y][x-1]===c)x--;while(m[y-1]?.[x]===c&&!'V'.includes(c))y--;while(m[y][x+w]===c)w++;while(m[y+h]?.[x]===c)h++;return[y*MW+x,w,h]}
@@ -334,7 +334,7 @@ function spotBox(st){let x=st%MW,y=Math.floor(st/MW),w=1,h=1;const m=farmMap(),c
 const PLOT=[[183,205],[240,262]],farmSolid=(x,y)=>{if(x>276.9)return true;const c=Math.min(MW-1,Math.floor(x/16)),r=Math.floor(y/16);if((y>52&&y<65||y>92&&y<105)&&PLOT.some(([a,b])=>x>a&&x<b))return true;return r===3||r===6?c<10&&at(c,r)!=='.':at(c,r)!=='.'};
 const at=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return'#';const c=SPLIT()?splitAt(x,y):(GM===2?DUO()?DUO_MAP:STATION_MAP:GM===3?farmMap():TH.map)[y][x];return(c>='a'&&c<='k'?crates()[c.charCodeAt(0)-97]:!'ONB'.includes(c)||tools().includes(c))?c:'#'};
 /* a stage shows only the cooking pots, frying pans and boards its three dishes need */
-const tools=()=>TH.tools??=(Object.keys(TH.cook.O).length?'O':'')+(Object.keys(TH.cook.N).length?'N':'')+(TH.menu.some(r=>steps(r).some(q=>/^[a-z]$/.test(q)))?'B':'');
+const tools=()=>TH.tools??=(Object.keys(TH.cook.O).length?'O':'')+(Object.keys(TH.cook.N).length?'N':'')+(Object.keys(TH.cook.B).length||TH.menu.some(r=>steps(r).some(q=>/^[a-z]$/.test(q)))?'B':'');
 const slots=()=>TH.slots??=[...new Set(TH.menu.flatMap(steps).filter(k=>k.length===1).map(k=>k.toUpperCase()))]; /* what is in this stage's crates, easy dish first */
 const crate=ch=>ch>='a'&&ch<='k'?crates()[ch.charCodeAt(0)-97]||'':'';
 const CUISINE=['Filipino','Korean','Japanese'],COURSE=['Appetizer','Main course','Dessert'],PLATE='@',BURNT='!',DRINK='$';
@@ -427,10 +427,10 @@ const fitsCook=(ty,k)=>combos(ty).some(c=>sub(k,c));
 const VERB={chop:['Chop','chopped'],shave:['Shave','shaved'],whisk:['Whisk','whisked'],shape:['Shape','shaped'],marinate:['Marinate','marinated'],bread:['Bread','breaded']};
 const nameOf=k=>k===BURNT?'burnt food':k===DRINK?TH.drink.n.replace(/^[A-Z]/,c=>c.toLowerCase()):TH.ing[k]?.n||TH.out[k]?.n||(TH.ing[k.toUpperCase()]?VERB[TH.ing[k.toUpperCase()].cut||'chop'][1]+' '+TH.ing[k.toUpperCase()].n:'food');
 /* the cooking a dish needs, in order. Something cooked can be cooked again, like caramel for a flan */
-const madeBy=d=>{for(const ty of['O','N'])for(const c in TH.cook[ty])if(TH.cook[ty][c]===d)return{ty,c,d}};
+const madeBy=d=>{for(const ty of['O','N','B'])for(const c in TH.cook[ty])if(TH.cook[ty][c]===d)return{ty,c,d}};
 const cooks=r=>{const o=[],go=k=>{for(const x of k)if(digit(x)){const m=madeBy(x);if(!m)continue;go(m.c);if(!o.some(q=>q.d===x))o.push(m)}};go(r.k);return o};
 /* everything a dish takes: each ingredient, then the pot or pan it goes in */
-const steps=r=>[...cooks(r).flatMap(m=>[...m.c].filter(x=>!digit(x)).concat(m.ty==='O'?'pot':'pan')),...[...r.k].filter(x=>!digit(x))];
+const steps=r=>[...cooks(r).flatMap(m=>[...m.c].filter(x=>!digit(x)).concat(m.ty==='B'?[]:m.ty==='O'?'pot':'pan')),...[...r.k].filter(x=>!digit(x))];
 const rng=n=>{let t=Math.imul(n^0x6d2b79f5,1597334677);t^=t>>>15;t=Math.imul(t,2246822519);t^=t>>>13;return(t>>>0)/4294967296};
 /* s points, d dishes, m tables lost, c streak, o open orders, k what is on each station, b where the points came from, z the last few things served,
    g points in each stage, best the top dish: its points, which of the three, and the stage */
@@ -449,6 +449,7 @@ function act(S,id,st,kd=0,q=0){ /* kd: 0 pick up or put down, 1 prepared, 2 cook
  const T=S.T[p.t],K=T.k,ty=at(st%MW,Math.floor(st/MW)),s=K[st],h=p.h,bit=1<<Math.max(0,Object.keys(S.P).filter(i=>S.P[i].t===p.t).sort().indexOf(id)),hold=(i,m)=>{p.h=i;p.q=mix(m,[0,0,bit])},drop=()=>{p.h='';p.q=[0,0,0]},set=(i,m)=>{K[st]={i,g:0,q:m||[0,0,0]}};
  const did=(i,v=1)=>{(p.st??=[0,0,0,0,0,0,0])[i]+=v},well=()=>{did(5,q);did(6)},credit=(m,sum,dish)=>{const ids=Object.keys(S.P).filter(i=>S.P[i].t===p.t).sort().filter((_,i)=>m&(1<<i));for(const i of ids){const s=S.P[i].st??=[0,0,0,0,0,0,0];s[0]+=sum/ids.length;if(dish)s[1]++}};
  if(kd===1){if(h||!canChop(S,p.t,st))return'no';s.i=s.i.toLowerCase();s.g=0;s.q=mix(s.q,[q,1,bit]);did(2);well();return'chop'}
+ if(kd===2&&ty==='B'){if(h||!s||!TH.cook.B[s.i])return'no';s.i=TH.cook.B[s.i];s.g=0;s.q=mix(s.q,[q,1,bit]);did(2);well();return'chop'}
  if(kd===2){if(T.f&&T.f[0]===st)return'fire';if(!(ty==='O'||ty==='N')||!s||!TH.cook[ty][s.i]||s.g>=1)return'no';if(heavy(ty,s.i,p.t))T.dc=LULL[S.df];s.g=1;s.q=mix(s.q,[q,1,bit]);did(3);well();return'chop'}
  if(kd===4){if(ty!=='D'||h)return'no';hold(DRINK,[q,1]);did(4);well();return'drink'}
  if(kd>=15){const i=kd-15,k=slots()[i];if(S.gm!==3||!k||wild(k)||h||ty!==homeOf(k))return'no';hold(k);return'take'}
@@ -494,6 +495,8 @@ function act(S,id,st,kd=0,q=0){ /* kd: 0 pick up or put down, 1 prepared, 2 cook
  if(ty==='#'||ty==='='||ty==='B'){
   if(h&&!s){set(h,p.q);drop();return'put'}
   if(!h&&s){hold(single(s.i)?dressed(s.i):s.i,s.q);delete K[st];return'take'}
+  /* join foods on a board: wrapper and fillings, or dumplings and skewers */
+  if(h&&s&&ty==='B'&&h[0]!==PLATE&&s.i[0]!==PLATE&&h!==DRINK&&h!==BURNT){const n=add(s.i,h);if(fitsCook('B',n)){set(n,mix(s.q,p.q));drop();return'put'}}
   if(h&&s){const n=h[0]===PLATE&&single(s.i)?add(h.slice(1),s.i):s.i[0]===PLATE&&single(h)?add(s.i.slice(1),h):'';
    if(n&&fitsPlate(n)){const m=mix(s.q,p.q);if(h[0]===PLATE){hold(PLATE+n,m);delete K[st]}else{set(PLATE+n,m);drop()}return'plate'}}
   return'no'}
@@ -907,6 +910,21 @@ function yardLive(g,now){if(dayFarm()){if(g!==kx)dayLive(g,now);return}const K=T
 const fruitTree=(k,z=1)=>{const palm=TH.kit==='filipino'&&(!k||/banana|coconut/.test(TH.ing[k].n)),C=palm?GREENL:TH.kit==='korean'?['#4c9a3c','#285e2c','#94d060']:TH.kit==='japanese'&&!(k&&/orange/.test(TH.ing[k].n))?PLUM:GREENL;return hdMade('ftree'+TH.id+k+z,Math.ceil(68*z),Math.ceil(92*z),g=>{const p=(f,c,r=6,l=1)=>part(g,f,c,r,l,z),fd=(x,y,q=.27)=>{if(!k)return;const f=hdFood(k,q*z);g.drawImage(f,Math.round(x*z-f.width/2),Math.round(y*z-f.height/2))};
  p(ov(34,84,16,5),yardStyle().g,4,0);if(palm){p(tube([32,84,33,62,37,40,40,28],3.6),['#b0824e','#6e4a26','#dcb07a'],3);for(let y=36;y<82;y+=7)R(g,'#6e4a26',Math.round((31+(84-y)*.1)*z),Math.round(y*z),Math.round(6*z),1);for(const[a,b,c,d]of[[14,14,2,34],[26,4,8,8],[54,4,66,12],[62,18,66,40],[40,2,44,-2],[30,24,16,44]])p(curve(40,24,(40+a)/2,b-3,c,d,a,b+10,40,29),GREENL,3);for(const[x,y]of[[33,34],[46,33],[40,38]])fd(x,y,.25)}
  else{p(tube([34,84,34,50],4.4),['#8a5a34','#4e2e18','#b88454'],4);p(tube([34,60,22,46],2.6),['#8a5a34','#4e2e18','#b88454'],3);p(many(ov(34,26,22,17),ov(17,36,14,11),ov(51,36,14,11),ov(34,40,17,10)),C,11);for(const[x,y]of[[22,24],[44,20],[34,34],[14,38],[54,38]])p(ov(x,y,6,4),C,4,0);for(const[x,y]of[[20,32],[36,22],[50,34],[34,44]])fd(x,y);if(!k&&TH.kit==='korean')for(const[x,y]of[[18,30],[30,18],[42,28],[52,36],[28,38],[40,44],[12,38]])p(ov(x,y,3.4,3.4),['#f58a1c','#b8540c','#ffc468'],3)}})};
+/* the second tree on the Philippine farm: as tall as the first, but slim enough to stand right beside it. n: banana or coconut */
+const slimTree=n=>hdTool('slim'+n,58,104,(p,g)=>{const L=['#5cb03a','#2c661e','#b0e470'],L2=['#79c44a','#3c7a26','#cdf28c'];p(ov(29,96,18,6),yardStyle().g,4,0);
+ const leaf=(q0,w,C)=>{const q=q0.map((v,i)=>i%2||q0[0]>45?v:29+(v-29)*.82),[a,b,c,d,e,f]=q,P=[],Q=[];for(let i=0;i<=14;i++){const t=i/14,u=1-t,x=u*u*a+2*u*t*c+t*t*e,y=u*u*b+2*u*t*d+t*t*f,dx=2*u*(c-a)+2*t*(e-c),dy=2*u*(d-b)+2*t*(f-d),h=Math.hypot(dx,dy)||1,s=w*Math.sin(Math.PI*Math.min(1,.12+t*.9))**.7;P.push(x-dy/h*s,y+dx/h*s);Q.unshift([x+dy/h*s,y-dx/h*s])}p(poly(...P,...Q.flat()),C,4);const X=(a+2*c+e)/4,Y=(b+2*d+f)/4;p(tube([a,b,X,Y,(X+e)/2,(Y+f)/2-1],.6),[C[2],C[2],C[2]],1,0)};
+ if(n==='banana'){/* a young shoot, the thick trunk, broad leaves, a heavy bunch and its red flower */
+  leaf([46,94,48,82,54,74],3,L2);leaf([46,94,43,80,40,74],3,L2);
+  for(const q of[[28,38,10,22,3,48],[28,38,48,22,55,50]])leaf(q,6,[L[1],'#1c4a14',L[0]]);
+  p(poly(23,97,24.5,40,32.5,40,35,97),['#a6b45c','#5e6c2a','#dce69c'],6);for(const[y,x]of[[52,0],[64,1],[76,0],[86,1]])p(tube([24+x,y,30,y+3,34,y-1],.7),['#74803a','#74803a','#74803a'],1,0);
+  for(const[q,C]of[[[28,40,12,6,5,26],L],[[29,40,46,4,54,28],L],[[28,40,22,14,15,4],L2],[[29,40,36,14,43,3],L2],[[28.5,42,29,20,29,2],L]])leaf(q,5.6,C);
+  p(tube([31,42,39,46,40,72],1.8),['#8aa044','#4e6020','#c4d880'],2);for(const[y,k]of[[52,5],[58,6],[64,5]])for(let i=0;i<k;i++)p(ov(40+(i-(k-1)/2)*3.1,y,2,4.4,(i-(k-1)/2)*-.16),['#f6cf3a','#b88a18','#fff4a0'],2);p(ov(40,75,3.4,5),['#a8325c','#641634','#e07a9c'],3)}
+ else if(/mango/.test(n)){/* a tall mango tree */const B=['#8a5a34','#4e2e18','#b88454'],C=GREENL;p(tube([29,97,29,50],4.2),B,4);p(tube([29,70,19,54],2.4),B,3);p(tube([29,64,39,50],2.4),B,3);
+  p(many(ov(29,32,20,17),ov(29,16,14,12),ov(18,45,11,9),ov(40,45,11,9),ov(29,48,12,8)),C,12);for(const[x,y]of[[20,22],[36,16],[26,36],[41,34],[15,42]])p(ov(x,y,5.4,3.8),C,4,0);const M=n==='mango'?['#ffa826','#c86a10','#ffdc80']:['#7cc046','#3f7a24','#c4ec8c'];for(const[x,y]of[[21,29],[36,25],[29,44],[43,43],[15,48],[30,12]]){p(ov(x,y,4,5,.25),M,3)}}
+ else{/* a tall, slightly leaning coconut palm with nuts under the crown */
+  p(tube([31,96,30,74,27,52,28,32],3.8),['#b0824e','#6e4a26','#dcb07a'],3);for(let y=38;y<94;y+=6)p(tube([25+(y>60?(y-60)*.1:0),y,31+(y>60?(y-60)*.1:0),y+1],.7),['#6e4a26','#6e4a26','#6e4a26'],1,0);
+  for(const[q,C]of[[[28,30,12,20,3,46],[L[1],'#1c4a14',L[0]]],[[28,30,46,20,55,46],[L[1],'#1c4a14',L[0]]],[[28,30,10,8,3,28],L],[[28,30,48,8,55,28],L],[[28,30,16,10,10,6],L2],[[28,30,42,10,47,5],L2],[[28,30,28,14,29,2],L]])leaf(q,3.6,C);
+  for(const[x,y]of[[23,34],[33,34],[28,38]])p(ov(x,y,4.6,4.8),['#7a5230','#442a14','#b48a5c'],4)}});
 /* how far a bed is moved from its square, so there is room to the kitchen, the porch and the pen */
 function bedAt(x,y){return y===3||y===6?[x===11?4:-3,y===3?2:-6]:[0,0]}
 /* ───────── raised beds, with every vegetable growing the way it really does ─────────
@@ -1046,12 +1064,12 @@ function litter(g){const K=TH.kit;LITTER.forEach(([x,y],i)=>{const v=K==='filipi
  if(K==='korean'){if(v===1){p(ov(9,9,3.6,3.4),['#ff9a2e','#c05c10','#ffd08a'],3);p(ov(12,5,2.4,1.4,-.5),VG,1)}else{for(const[a,b]of[[4,12],[9,10],[14,12]]){R(q,'#4c8c34',a,b-5,1,6);const C=v===2?['#b48ae0','#e4ccff']:v===3?['#ffffff','#ffe26a']:['#ffd92e','#fff28a'];R(q,C[0],a-1,b-8,3,3);R(q,C[1],a,b-7,1,1)}}}
  else if(K==='japanese'){if(v===3){p(ov(10,9,8,4),['#86a848','#5c7c30','#b4d070'],2,0);for(let j=0;j<5;j++)R(q,'#cce48c',5+j*2,7+(j%3),1,1)}else for(const[a,b]of[[3,5],[10,3],[7,10],[14,9],[16,4]].slice(v)){R(q,'#f8a8c8',a,b,3,2);R(q,'#ffe0ec',a,b,1,1)}}
  else if(v===0){p(curve(3,8,5,2,10,1,15,2,17,8,10,13,3,8),['#fff0e0','#c8a088','#ffffff'],3);for(const a of[7,10,13])R(q,'#d8a890',a,4,1,6)}else if(v===2){const S1=['#f08848','#a84c1c','#ffc498'];for(let j=0;j<5;j++){const t=j*1.257-1.57;p(tube([10,8,10+Math.cos(t)*6,8+Math.sin(t)*5.4],1.9),S1,2)}}else{const C=v===1?['#f0486a','#ffd0d8']:['#ffffff','#ffe04a'];for(const[a,b]of[[4,9],[10,6],[15,10]]){R(q,'#5c9434',a,b,1,5);R(q,C[0],a-1,b-1,3,3);R(q,C[1],a,b,1,1)}}});g.drawImage(c,x-10,y-8)})}
-function farmSpot(g,k,x,y){if(k==='^')return putFine(g,fruitTree(''),x-9,y-28);if(k==="'"){if(y===OY&&(x-OX)/16===14)pen(g,'',x,y);return}if(k==='"'&&TH.zen){for(const[a,b,w,h]of TH.zen)if(OX+a*16===x&&OY+b*16===y)putFine(g,zenArt(w,h),x+bedAt(a,b)[0],y-8+bedAt(a,b)[1]);return}if(k==='"'){const X=(x-OX)/16,Y=(y-OY)/16,f=TH.fill?.[X+','+Y];if(f){putFine(g,fillArt(f),x+bedAt(X,Y)[0]-3,y-18+bedAt(X,Y)[1]);return}if(Y===3||Y===6)return}if(k==='"'){const X=(x-OX)/16,Y=(y-OY)/16;if(X===10)return Y?putFine(g,decoArt(DECOS[TH.kit][1]),x+7.5,y-2):putFine(g,decoArt(DECOS[TH.kit][0]),x+5.5,y-14);if(X===11)return;return putFine(g,TH.kit==='korean'?haruPair():cornerArt(),x+3,y-15)};const[w]=wild(k);if(w==='tree'){const low=y>OY+40;putFine(g,fruitTree(k,low?.6:1),x+(low?8+bedAt((x-OX)/16,(y-OY)/16)[0]:-9),y-(low?17:28))}else if(w==='crop'){const X=(x-OX)/16,Y=(y-OY)/16,m=farmMap(),c=m[Y][X];if(m[Y][X-1]===c||m[Y-1]?.[X]===c)return;const[,a,b]=spotBox(Y*MW+X);putFine(g,patchArt(k,a,b),x+bedAt(X,Y)[0]-(a>1?5:7),y-20+bedAt(X,Y)[1])}else if(w==='egg'){if(farmMap()[(y-OY)/16-1]?.[(x-OX)/16]===farmMap()[(y-OY)/16][(x-OX)/16]||farmMap()[(y-OY)/16][(x-OX)/16-1]===farmMap()[(y-OY)/16][(x-OX)/16])return;pen(g,k,x,y)}else if(w==='milk'){if(farmMap()[(y-OY)/16][(x-OX)/16-1]===farmMap()[(y-OY)/16][(x-OX)/16])return;cowHome(g,x,y)}else{putFine(g,dockArt(),x-1,y-6);const f=TH.ing[k].n==='squid'?squidArt():smallFood(k,.4);putFine(g,f,x+7,y-2)}}
+function farmSpot(g,k,x,y){if(k==='^')return TH.kit==='filipino'?putFine(g,slimTree('coconut'),x-1.5,y-34):putFine(g,fruitTree(''),x-9,y-28);if(k==="'"){if(y===OY&&(x-OX)/16===14)pen(g,'',x,y);return}if(k==='"'&&TH.zen){for(const[a,b,w,h]of TH.zen)if(OX+a*16===x&&OY+b*16===y)putFine(g,zenArt(w,h),x+bedAt(a,b)[0],y-8+bedAt(a,b)[1]);return}if(k==='"'){const X=(x-OX)/16,Y=(y-OY)/16,f=TH.fill?.[X+','+Y];if(f){putFine(g,fillArt(f),x+bedAt(X,Y)[0]-3,y-18+bedAt(X,Y)[1]);return}if(Y===3||Y===6)return}if(k==='"'){const X=(x-OX)/16,Y=(y-OY)/16;if(X===10)return Y?putFine(g,decoArt(DECOS[TH.kit][1]),x+7.5,y-2):(TH.kit==='filipino'?TH.side?0:crates().some(k=>TH.ing[k].n==='banana')?putFine(g,cornerArt(),x+11,y-10):putFine(g,slimTree('banana'),x+4,y-34):putFine(g,decoArt(DECOS[TH.kit][0]),x+5.5,y-14));if(X===11)return;return putFine(g,TH.kit==='korean'?haruPair():cornerArt(),x+3,y-15)};const[w]=wild(k);if(w==='tree'){const X=(x-OX)/16;if(TH.kit==='filipino'&&y===OY){putFine(g,slimTree(TH.ing[k].n==='coconut milk'?'coconut':TH.ing[k].n),X===11?x-12:x-1.5,y-34);return}const low=y>OY+40;putFine(g,fruitTree(k,low?.6:1),x+(low?8+bedAt((x-OX)/16,(y-OY)/16)[0]:-9),y-(low?17:28))}else if(w==='crop'){const X=(x-OX)/16,Y=(y-OY)/16,m=farmMap(),c=m[Y][X];if(m[Y][X-1]===c||m[Y-1]?.[X]===c)return;const[,a,b]=spotBox(Y*MW+X);putFine(g,patchArt(k,a,b),x+bedAt(X,Y)[0]-(a>1?5:7),y-20+bedAt(X,Y)[1])}else if(w==='egg'){if(farmMap()[(y-OY)/16-1]?.[(x-OX)/16]===farmMap()[(y-OY)/16][(x-OX)/16]||farmMap()[(y-OY)/16][(x-OX)/16-1]===farmMap()[(y-OY)/16][(x-OX)/16])return;pen(g,k,x,y)}else if(w==='milk'){if(farmMap()[(y-OY)/16][(x-OX)/16-1]===farmMap()[(y-OY)/16][(x-OX)/16])return;cowHome(g,x,y)}else{putFine(g,dockArt(),x-1,y-6);const f=TH.ing[k].n==='squid'?squidArt():smallFood(k,.4);putFine(g,f,x+7,y-2)}}
 
 /* the ground that each thing takes up, in map units, for check_farm.py: [name, left, top, right, bottom] */
-function farmBoxes(){const m=farmMap(),o=[],seen=new Set();for(let y=0;y<MH;y++)for(let x=10;x<MW;x++){const c=m[y][x];if(c==='.'||c==='~'||seen.has(y*MW+x))continue;const X=x*16,Y=y*16;if(c==='^'){o.push(['tree',X-7,Y-28,X+23,Y+16]);continue}if(c==='"'&&TH.zen){const z=TH.zen.find(q=>q[0]===x&&q[1]===y);if(z){const[bx,by]=bedAt(x,y);o.push(['rocks '+x+','+y,X+bx+1,Y+by-1,X+bx+1+(z[2]*32+4)/2,Y+by-.5+(z[3]*32+2)/2])}continue}if(c==='"'&&(y===3||y===6)){if(TH.fill?.[x+','+y])o.push(['fill '+x+','+y,X+bedAt(x,y)[0]-1,Y+bedAt(x,y)[1],X+bedAt(x,y)[0]+29,Y+bedAt(x,y)[1]+15.5]);continue}if(c==='"'){if(x===10)o.push(y?['low deco',X+8.5,Y+2,X+29.5,Y+18]:['tall deco',X+8,Y-12,X+20.5,Y+16]);else if(x===12)o.push(['corner',X+4,Y-14,X+19,Y+6.5]);continue}
+function farmBoxes(){const m=farmMap(),o=[],seen=new Set();for(let y=0;y<MH;y++)for(let x=10;x<MW;x++){const c=m[y][x];if(c==='.'||c==='~'||seen.has(y*MW+x))continue;const X=x*16,Y=y*16;if(c==='^'){o.push(TH.kit==='filipino'?['tree',X+3,Y-34,X+24,Y+17]:['tree',X-7,Y-28,X+23,Y+16]);continue}if(c==='"'&&TH.zen){const z=TH.zen.find(q=>q[0]===x&&q[1]===y);if(z){const[bx,by]=bedAt(x,y);o.push(['rocks '+x+','+y,X+bx+1,Y+by-1,X+bx+1+(z[2]*32+4)/2,Y+by-.5+(z[3]*32+2)/2])}continue}if(c==='"'&&(y===3||y===6)){if(TH.fill?.[x+','+y])o.push(['fill '+x+','+y,X+bedAt(x,y)[0]-1,Y+bedAt(x,y)[1],X+bedAt(x,y)[0]+29,Y+bedAt(x,y)[1]+15.5]);continue}if(c==='"'){if(x===10&&!y&&TH.kit==='filipino'){if(!TH.side)o.push(crates().some(k=>TH.ing[k].n==='banana')?['pot',X+12,Y-9,X+27,Y+12]:['tall deco',X+8,Y-34,X+29,Y+17])}else if(x===10)o.push(y?['low deco',X+8.5,Y+2,X+29.5,Y+18]:['tall deco',X+8,Y-12,X+20.5,Y+16]);else if(x===12)o.push(['corner',X+4,Y-14,X+19,Y+6.5]);continue}
  const[s,w,h]=spotBox(y*MW+x);for(let b=0;b<h;b++)for(let a=0;a<w;a++)seen.add(s+b*MW+a);if(c==="'"){o.push(['pen',X-4,Y-9,X+55,Y+34]);continue}const k=wild(crates()[c.charCodeAt(0)-97])[0],[bx,by]=bedAt(x,y);
- o.push(k==='crop'?['bed '+x+','+y,X+bx-1,Y+by-1,X+bx+29,Y+by-.5+(h*32+2)/2]:k==='tree'?Y>40?['low tree '+y,X+bedAt(x,y)[0]+4.5,Y-16.5,X+bedAt(x,y)[0]+23.5,Y+9.5]:['tree',X-7,Y-28,X+23,Y+16]:k==='egg'?['pen',X-3,Y-9,X+55,Y+34]:k==='milk'?['cow',X-4,Y-15.5,X+29.5,Y+12.5]:['dock',X-1,Y-6,X+25,Y+16])}
+ o.push(k==='crop'?['bed '+x+','+y,X+bx-1,Y+by-1,X+bx+29,Y+by-.5+(h*32+2)/2]:k==='tree'?Y>40?['low tree '+y,X+bedAt(x,y)[0]+4.5,Y-16.5,X+bedAt(x,y)[0]+23.5,Y+9.5]:TH.kit==='filipino'?['tree',X+(x===11?-8:3),Y-34,X+(x===11?13:24),Y+17]:['tree',X-7,Y-28,X+23,Y+16]:k==='egg'?['pen',X-3,Y-9,X+55,Y+34]:k==='milk'?['cow',X-4,Y-15.5,X+29.5,Y+12.5]:['dock',X-1,Y-6,X+25,Y+16])}
  for(const[x,y,w,h]of TH.bare){const[bx,by]=bedAt(x,y),X=x*16+bx+1;o.push(['bare '+x+','+y,X,y*16+by-1,X+(w*32+4)/2,y*16+by-.5+(h*32+2)/2])}o.push(['water',TH.kit==='filipino'?222:219,123,400,400],...(TH.kit!=='filipino'?[['stream',281,94,400,400]]:[]),['kitchen wall',0,-50,164,300],['porch',154,94,170,126]);return o}
 /* The farm's ground belongs under everything that already stands on the street or beach. The scenery is drawn once with a black and once with a white farm: the difference shows
    exactly which dots are ground, and only those become farm. So no grass ever covers a tree, a shop or a lamp */
@@ -1254,7 +1272,7 @@ function grab(){
 function chop(){
  if(!LD&&!G&&target>=0&&mode==='play'&&S.gm===3&&'RG'.includes(at(target%MW,Math.floor(target/MW))))return grab();
  if(LD||mode!=='play'||S.ph!=='p'||G||!S.P[meId]||joinIn()||target<0)return;
- const p=S.P[meId],s=S.T[p.t].k[target],ty=at(target%MW,Math.floor(target/MW)),t=S.gm===3&&wild(crate(ty))?'gather':S.T[p.t].f?.[0]===target?'fire':ty==='D'?'drink':canChop(S,p.t,target)?'prep':(ty==='O'||ty==='N')&&s&&TH.cook[ty][s.i]&&s.g<1?(ty==='O'?'pot':'pan'):'';
+ const p=S.P[meId],s=S.T[p.t].k[target],ty=at(target%MW,Math.floor(target/MW)),t=S.gm===3&&wild(crate(ty))?'gather':S.T[p.t].f?.[0]===target?'fire':ty==='D'?'drink':canChop(S,p.t,target)?'prep':ty==='B'&&s&&TH.cook.B[s.i]?'wrap':(ty==='O'||ty==='N')&&s&&TH.cook[ty][s.i]&&s.g<1?(ty==='O'?'pot':'pan'):'';
  if(!t)return;if(p.h){flash('Free your hands first');return}openGame(t,target)}
 
 /* ───────── hands-on jobs. Easy dishes take short ones, hard dishes take longer ones and more of them ─────────
@@ -1343,7 +1361,7 @@ const ONBOARD={
  nuts(p,c,dot){FORM.beans(p,c,dot)}
 };
 const squidRings=(p,at,z=1)=>{for(const[x,y,a]of at){const q=[];for(let i=0;i<=12;i++)q.push(x+Math.cos(i/12*6.283)*a*.72,y+Math.sin(i/12*6.283)*a*.56);p(tube(q,a*.27),['#fff4ec','#d8a898','#ffffff'],a*.27)}};
-/* pancakes keep their shape when they are carried */const COOKED={'egg strips'(p,c,dot){for(let i=0;i<5;i++)p(rr(8+(i%2)*4,8+i*12,78,10,4),['#ffd45a','#d89a20','#fff0a8'],4)},pajeon(p,c,dot){p(ov(48,42,43,25),['#eebc58','#a8701e','#ffe8a0'],9);for(const[x,y]of[[14,40],[26,27],[30,54],[48,34],[46,60],[62,46]])p(tube([x,y,x+26,y-5],2.5),C3.green,3);squidRings(p,[[34,40,8],[62,30,8],[70,52,8],[48,50,7]]);for(let i=0;i<14;i++)dot('#b87a28',12+(i*29)%70,30+(i*13)%26,2,1)},okonomiyaki(p,c,dot){p(ov(48,44,42,26),['#e8b45c','#9a6420','#ffe0a0'],10);for(let i=0;i<10;i++)p(ov(18+(i*23)%60,32+(i*11)%22,5,2.6),i%2?['#a9d96c','#6fa83e','#e0f7a8']:['#f6eccc','#cdb480','#ffffff'],2)}};
+/* pancakes keep their shape when they are carried */const COOKED={'raw lumpia'(p,c,dot){RAWPAN.lumpia[1](p,c,dot)},'raw turon'(p,c,dot){RAWPAN.turon[1](p,c,dot)},'raw gyoza'(p,c,dot){RAWPAN.gyoza[1](p,c,dot)},'egg strips'(p,c,dot){for(let i=0;i<5;i++)p(rr(8+(i%2)*4,8+i*12,78,10,4),['#ffd45a','#d89a20','#fff0a8'],4)},pajeon(p,c,dot){p(ov(48,42,43,25),['#eebc58','#a8701e','#ffe8a0'],9);for(const[x,y]of[[14,40],[26,27],[30,54],[48,34],[46,60],[62,46]])p(tube([x,y,x+26,y-5],2.5),C3.green,3);squidRings(p,[[34,40,8],[62,30,8],[70,52,8],[48,50,7]]);for(let i=0;i<14;i++)dot('#b87a28',12+(i*29)%70,30+(i*13)%26,2,1)},okonomiyaki(p,c,dot){p(ov(48,44,42,26),['#e8b45c','#9a6420','#ffe0a0'],10);for(let i=0;i<10;i++)p(ov(18+(i*23)%60,32+(i*11)%22,5,2.6),i%2?['#a9d96c','#6fa83e','#e0f7a8']:['#f6eccc','#cdb480','#ffffff'],2)}};
 const CUTUP={
  /* white rings with a hole, and two curly bunches */squid(p,c,dot){squidRings(p,[[24,20,12],[54,16,12],[80,26,11],[38,42,12],[66,48,12]]);for(const[x,y]of[[14,54],[86,60]])for(let i=0;i<4;i++)p(tube([x,y,x-7+i*5,y-8,x-9+i*6,y-14+(i%2)*4],2),c,2)},
  octopus:(p,c,dot)=>coins(p,c,PALE,P7,13,10,(x,y,i)=>{for(const[a,b]of[[-10,5],[-2,8],[7,6]])p(ov(x+a,y+b,3,2.6),['#ffe6e0','#b8506a','#ffffff'],2,0)}),
@@ -1956,8 +1974,9 @@ const LYR=(k,c)=>({v:[k,c]}),SW={halo:[LYR('bean',['#8a4438','#4f201c','#c07868'
  dora:[LYR('slab',['#c98540','#8a5220','#eeb870']),LYR('dome',['#7a3a33','#4f201c','#a55a4e']),LYR('slab',['#c98540','#8a5220','#eeb870'])],
  anmi:[LYR('cube',['#cfeef6','#8fc4d6','#ffffff']),LYR('bean',['#7a3a33','#4f201c','#a55a4e']),LYR('cube',['#ffb060','#c06c20','#ffdcb0']),LYR('dome',['#fbf6ea','#cfc2a4','#ffffff'])],
  bibim:[LYR('dome',['#f6f2e4','#c8c0a8','#ffffff']),LYR('bean',['#8a4430','#5a2618','#b86a48']),LYR('cube',['#7cc24a','#3f7d2c','#c8f08a']),LYR('egg',['#fffdf6','#d4cdbc','#ffffff'])]};
-const MGPAN={caramel:['tilt','Swirl the caramel round the mold','mold'],lumpia:['wrap','Wrap the lumpia','lumpia'],turon:['wrap','Wrap the banana','turon'],'kwek-kwek':['turn','Keep the eggs rolling','orange'],takoyaki:['turn','Turn the octopus balls','tako'],gyoza:['fold','Pleat the gyoza','gyoza'],pajeon:['tilt','Spread out the batter','pan'],okonomiyaki:['tilt','Spread out the batter','pan'],'grilled dango':['skewer','Thread the dumplings','dango']};
-const MGPOT={'eomuk skewers':['skewer','Thread the fish cakes','eomuk']};
+const MGPAN={caramel:['tilt','Swirl the caramel round the mold','mold'],'kwek-kwek':['turn','Keep the eggs rolling','orange'],takoyaki:['turn','Turn the octopus balls','tako'],pajeon:['tilt','Spread out the batter','pan'],okonomiyaki:['tilt','Spread out the batter','pan']};
+const MGWRAP={'raw lumpia':['wrap','Wrap the lumpia','lumpia'],'raw turon':['wrap','Wrap the banana','turon'],'raw gyoza':['fold','Pleat the gyoza','gyoza'],'dango skewers':['skewer','Thread the dumplings','dango'],'fish cake skewers':['skewer','Thread the fish cakes','eomuk']};
+const MGPOT={};
 const MGEND={Gimbap:['wrap','Fill and roll the gimbap','gimbap'],'Salmon sushi':['sushi','Make the sushi','sushi'],'Strawberry daifuku':['fold','Wrap the strawberry','ball',['#fff4f4','#d8c0c8','#ffffff']],'Halo-halo':['stack','Build up the layers','glass','halo'],'Mango float':['stack','Layer the cream and mango','plate','mango'],Patbingsu:['stack','Pile up the shaved ice','plate','pats'],Dorayaki:['stack','Sandwich the sweet beans','plate','dora'],Anmitsu:['stack','Fill the bowl in layers','glass','anmi'],Bibimbap:['stack','Lay out the toppings','plate','bibim']};
 const mgN=(t,L,lv)=>({roll:2,fold:L.notes+1+(lv>3?1:0),turn:6,tilt:1,pound:L.beat+3,skewer:3,sushi:3})[t]||1;
 /* put the new jobs in front of, or in place of, the old ones */
@@ -2028,6 +2047,8 @@ function drawFinish(g,q,T,shadow){
    hold: keep F down and let go at the green. time: press F when the marker is in the green. alt: E and F in turn. arr: arrows, in order.
    sweep: press F when the tool is over the spot. keep: E less, F more, stay in the green. ask: do what lights up, E or F.
    say: [with keys, by touch]. b: what the F button says. draw(g, m, now) */
+/* a glass measuring cup, tipped to pour from its lower left lip */
+const cupArt=(p,G1,C)=>{p(tube([90,14,108,14,112,36,98,42],3.6),G1,4);p(poly(28,12,84,3,97,46,42,57,33,53,36,48),G1,9);p(poly(39,49,33,33,90,28,93,43,44,53),C,6,0);for(const[x,y]of[[72,11],[74,18],[77,25]])p(tube([x,y,x+8,y-1.4],.8),['#c8442f','#c8442f','#c8442f'],1,0)};
 const CK=(()=>{
 const IR=['#5a5464','#2c2636','#8a8494'],IRI=['#3a3442','#221c2a','#544e60'],GL=['#d4ecf6','#8fb4c8','#ffffff'],WT=['#a8d8ec','#5fa4c8','#e4f8ff'],OIL=['#e8b84a','#a87420','#ffe89a'],RIM=['#f4f4f8','#a8b0c0','#ffffff'],EGGW=['#fffdf6','#d0d0dc','#ffffff'],YOLK=['#ffb52e','#d07a10','#ffe48a'],SHELL=['#f0cca0','#b07c50','#fff0dc'],QUAIL=['#ece0cc','#a09078','#fffaf0'],GOLD=['#e8a03c','#a05c14','#ffd88a'],BAM=['#d8b468','#94702c','#f4dc98'],DOUGH=['#f7ecd0','#c8b088','#fffaf0'],FIRE=['#ff9a2e','#d8401c','#ffe26a'],ORG=['#ff9a2e','#c4600c','#ffd08a'],SHEET=['#ffd45a','#d89a20','#fff0a8'],BAT=['#f6dca0','#c49a50','#fff4d0'],BEAN=['#6a2c24','#3a1410','#a85a48'];
 const sc=(g,id,f)=>g.drawImage(hdTool('ck'+id,320,176,f),0,0),sp=(id,w,h,f)=>hdTool('cs'+id,w,h,f),dots=(g,n,x,y,w,h,C,a=3,b=2)=>{for(let i=0;i<n;i++)R(g,C[i%C.length],x+(i*37)%w,y+(i*23)%h,a,b)},
@@ -2049,8 +2070,8 @@ return{
 ricewater:{p:'hold',aim:.62,say:['Hold F to pour the water. Let go at the green line','Hold to pour the water. Let go at the green line'],b:'Hold to pour',draw(g,m,T){sc(g,'rw',(p,g)=>{side(p,72,46,150,108);R(g,'#e8f6fc',84,54,126,60);p(rr(83,112,128,30,7),['#fffdf4','#d0c8b0','#ffffff'],8,0);dots(g,60,88,115,116,24,['#ffffff','#d8d0bc','#fffaf0'],4,2)});
  const Y=v=>114-v*62,y=Math.round(Y(m.v)),t=Math.round(Y(m.aim)),b=Math.max(2,m.win*62);if(m.v>.01){R(g,'#a8d8ec',84,y,126,114-y);R(g,'#ffffff',84,y,126,2);R(g,'#c8ecf8',84,y+3,126,3)}
  g.globalAlpha=.4;R(g,'#6ade4a',84,t-b,126,b*2);g.globalAlpha=1;for(let i=0;i<18;i++)R(g,'#3cae2a',85+i*7,t-1,4,3);
- stamp(g,sp('finger',24,108,(p,g)=>{p(rr(3,2,16,102,8),['#f4c8a0','#b87c54','#ffe8d4'],6);p(rr(6,90,10,11,4),['#ffe4dc','#d09c8c','#ffffff'],3);R(g,'#b87c54',5,63,12,1);R(g,'#b87c54',5,65,12,1)}),134,11);
- const px=G.hold?0:16;if(G.hold)for(let q=42;q<y;q+=3)R(g,(q+Math.floor(T*60))%6<3?'#a8dcf4':'#e4f8ff',196+(q%4),q,5,3);stamp(g,sp('pitch',120,64,p=>{p(tube([88,24,108,32,98,54,84,54],3),GL,3);p(poly(40,18,4,34,8,44,44,42),GL,3);p(poly(32,20,56,4,96,20,86,56,48,56),GL,8);p(poly(42,36,88,34,83,52,50,52),WT,5,0)}),194+px,-2-px*.4);hF(g,34,134,!G.hold)}},
+
+ const px=G.hold?0:16;if(G.hold)for(let q=42;q<y;q+=3)R(g,(q+Math.floor(T*60))%6<3?'#a8dcf4':'#e4f8ff',179+(q%4),q,5,3);stamp(g,sp('pitch',120,64,p=>{cupArt(p,GL,WT)}),146+px,-4-px*.4);mitt(g,240+px,2-px*.4,'y',1);hF(g,34,134,!G.hold)}},
 riceheat:{p:'time',rate:.8,aim:.68,say:['It is boiling! Press F to turn the heat down in the green','It is boiling! Tap to turn the heat down in the green'],b:'Turn it down',early:'Not yet! Wait until it boils',late:'It boiled over! Try again',draw(g,m,T){const v=m.rest>0?.1:m.v;fire(g,104,168,96,7,m.rest>0?.4:1,T);sc(g,'rh',p=>{p(rr(82,166,140,7,3),IR,3);p(many(rr(70,88,18,10,4),rr(216,88,18,10,4)),STEEL,4);p(rr(86,72,132,82,14),STEEL,14)});const j=v>.25?Math.round(Math.sin(T*34)*v*4):0;
  stamp(g,sp('lid',156,48,p=>{p(poly(4,34,22,20,60,11,96,11,134,20,152,34,134,42,22,42),STEEL,12);p(ov(78,9,13,7),IR,4)}),74,38+j-(v>.25?3:0));const f=clamp((v-.35)*1.7,0,1);for(let i=0;i<Math.round(f*14);i++){const s=i%2?1:-1,x=152+s*(38+(i*11)%36),y=74+((i*7)%20)*f;disc(g,x,y,4+(i%3)*2,'#c8c8d4',.8);disc(g,x,y-1,3.4+(i%3)*2,'#ffffff',.8)}puff(g,[[78,58],[228,58],[114,38],[194,38]],T,.3+v);
  stamp(g,sp('knob',56,56,p=>{p(ov(28,28,25,25),IR,8)}),246,76);const a=m.rest>0?2.2:-.5,kx=274,ky=104;for(let i=0;i<14;i++)R(g,'#ffffff',kx+Math.cos(a-1.57)*i*1.3-2,ky+Math.sin(a-1.57)*i*1.3-2,4,4);bar(g,m,[[0,.3,'#cfe8f4'],[.3,.85,'#f2dfb0'],[.85,1,'#e2452f']]);F1(g,m,34,134)}},
@@ -2103,8 +2124,8 @@ function ckPress(k){const m=G.m,D=m.D;if(D.p==='arr')return;if(D.p==='hold'){if(
 function ckDir(d){const m=G.m;if(m.D.p!=='arr'||!m.q.length)return;if(d!==m.q[0]){mgBad();return}m.q.shift();ckHit(1,360);if(G.look==='kwek'&&d===1||G.look==='bread'&&d===2)sfx('ingredient_pop',.35);if(!m.q.length)endGame(1.25-G.T/(m.n*.75)*.3-m.bad*.07)}
 const ckDraw=g=>{const m=G.m;m.D.draw(g,m,G.T)};
 /* which cooking gets which of these. The name is what comes out of the pot or pan */
-const CKPOT={'cooked rice':[['ricewater','Pour the water'],['riceheat','Turn the heat down']],'cooked noodles':[['noodle','Shake the noodles dry']],'boiled egg':[['eggboil','Boil the eggs']],'boiled quail eggs':[['eggboil','Boil the quail eggs']],'boiled dumplings':[['scoop','Scoop up the dumplings']],'boiled edamame':[['scoop','Scoop up the edamame']],'boiled pork':[['foam','Skim the broth']],'tender oxtail':[['foam','Skim the broth']],'miso soup':[['miso','Melt in the miso']],'leche flan':[['steam','Steam the flan']],yakgwa:[['dip','Soak the cookies in syrup']],adobo:[['vinegar','Let the vinegar boil'],4],'eomuk skewers':[0]},
- CKPAN={'fried egg':[['eggcrack','Crack the egg'],3],'egg strips':[['eggcrack','Crack the egg'],['eggsheet','Roll up the egg']],'chicken and egg':[1,['oyako','Pour in the egg']],lumpia:[0,['fry','Fry the lumpia']],turon:[0,['fry','Fry the turon']],ukoy:[['fry','Fry the fritters']],'fried tofu':[['fry','Fry the tofu']],katsu:[['fry','Fry the cutlets']],'fried cookies':[['fry','Fry the cookies']],'kwek-kwek':[['kwek','Coat the quail eggs'],['fry','Fry the kwek-kwek']],'grilled chicken':[['grill','Grill the chicken']],'grilled dango':[0,['grill','Grill the skewers']],bungeoppang:[['fishmold','Fill the fish molds']],hotteok:[['press','Press the hotteok flat'],2]};
+const CKPOT={'cooked rice':[['ricewater','Pour the water'],['riceheat','Turn the heat down']],'cooked noodles':[['noodle','Shake the noodles dry']],'boiled egg':[['eggboil','Boil the eggs']],'boiled quail eggs':[['eggboil','Boil the quail eggs']],'boiled dumplings':[['scoop','Scoop up the dumplings']],'boiled edamame':[['scoop','Scoop up the edamame']],'boiled pork':[['foam','Skim the broth']],'tender oxtail':[['foam','Skim the broth']],'miso soup':[['miso','Melt in the miso']],'leche flan':[['steam','Steam the flan']],yakgwa:[['dip','Soak the cookies in syrup']],adobo:[['vinegar','Let the vinegar boil'],4]},
+ CKPAN={'fried egg':[['eggcrack','Crack the egg'],3],'egg strips':[['eggcrack','Crack the egg'],['eggsheet','Roll up the egg']],'chicken and egg':[1,['oyako','Pour in the egg']],lumpia:[['fry','Fry the lumpia']],turon:[['fry','Fry the turon']],ukoy:[['fry','Fry the fritters']],'fried tofu':[['fry','Fry the tofu']],katsu:[['fry','Fry the cutlets']],'fried cookies':[['fry','Fry the cookies']],'kwek-kwek':[['kwek','Coat the quail eggs'],['fry','Fry the kwek-kwek']],'grilled chicken':[['grill','Grill the chicken']],'grilled dango':[['grill','Grill the skewers']],bungeoppang:[['fishmold','Fill the fish molds']],hotteok:[['press','Press the hotteok flat'],2]};
 const ckJob=(j,[look,title])=>({...j,t:'cook',look,title,skin:'',n:CK[look].n||1});
 function ckJobs(kind,list,d){if(S.tut)return list;const nm=TH.out[d]?.n,w=(kind==='pot'?CKPOT:CKPAN)[nm];if(!w)return list;const j0=list[0];return w.map(x=>x===0?j0:x===4?{...j0,t:'stir',skin:'pot',n:1}:x===3?{...j0,t:'flip',skin:'',title:'Fry the egg',n:1}:x===2?{...j0,t:'flip',skin:'',title:'Flip the hotteok',n:1}:x===1?{...j0,t:'flip',skin:'',title:'Simmer the chicken and onion',item:[...j0.item].filter(c=>TH.ing[c.toUpperCase()]?.n!=='egg').join(''),n:1}:ckJob(j0,x))}
 /* the right tool for each drink */
@@ -2118,6 +2139,7 @@ function jobs(t,st){
  const L=lv(S),T=S.P[meId].t,s=S.T[T].k[st];
  if(t==='gather')return[gatherJob(st)];
  if(t==='prep'){const f=TH.ing[s.i],l=levelOf(s.i.toLowerCase()),title=VERB[f.cut][0]+' the '+f.n;if(!S.tut&&/mochi/.test(f.n))return[{t:'pound',title:'Pound the mochi',n:mgN('pound',L,l),item:s.i,c:f.c}];if(!S.tut&&f.cut==='bread')return[ckJob({item:s.i,c:f.c},['bread',title])];return[f.cut==='chop'?{t:'chop',title,n:Math.max(2,L.cuts+(l>3?1:l<2?-1:0)),item:s.i}:{t:'beat',title,skin:VERBS[f.cut],n:L.beat+l*2,item:s.i,c:f.c}]}
+ if(t==='wrap'){const d=TH.cook.B[s.i],o=TH.out[d],l=levelOf(d),w=MGWRAP[o.n];return[{t:w[0],title:w[1],look:w[2],skin:'',n:mgN(w[0],L,l),item:s.i,c:o.c}]}
  if(t==='pot'){const d=TH.cook.O[s.i],o=TH.out[d],l=levelOf(d);return mgJobs('pot',[{t:'stir',title:o.say,skin:'pot',n:Math.max(1,L.turns-2+Math.ceil(l/2)),item:s.i,c:liquid(o)}],d,L).flatMap?.((j,i,a)=>i?[]:ckJobs('pot',a,d))}
  if(t==='pan'){const d=TH.cook.N[s.i],o=TH.out[d],l=levelOf(d);return mgJobs('pan',[l>3?{t:'notes',title:o.say,skin:'pan',n:L.notes+l-3,item:s.i,c:o.c}:{t:'flip',title:o.say,n:L.sides+(l>2?1:0),item:s.i,c:o.c}],d,L).flatMap((j,i,a)=>i?[]:ckJobs('pan',a,d))}
  if(t==='fire')return[{t:'beat',title:'Put out the fire!',skin:'fire',n:L.beat+3,item:'~',c:['#ff9a2e','#e2452f','#ffe26a']}];
@@ -2176,7 +2198,7 @@ function game(dt){
  if(!p||S.ph!=='p'||(G.kind==='serve'?p.h!==G.was:G.kind==='drink'?p.h:G.kind==='gather'?!!p.h:G.kind==='fire'?!G.over&&S.T[p.t].f?.[0]!==G.st:!k||k.i!==G.was||G.kind==='grip'&&(k.g>=1||!mates(p.t).some(q=>q.p.tj===G.st))))return closeGame();
  /* a big pot waits for a teammate. If nobody comes, one chef can still do it, but not as well */
  if(G.need&&!G.over){const on=mates(p.t).some(q=>q.p.hd===G.st);if(on){G.alone=false;G.wait=4;if(G.t!=='duo'){G.list=[duoJob(G.st)];G.at=-1;nextJob();sfx('correct',.3)}}else if(!G.alone&&(G.wait+=dt)>10){G.alone=true;if(G.t==='duo'){G.list=G.solo;G.at=-1;nextJob()}}G.fr=!on&&!G.alone;const w=KT(G.fr?'Two-chef job! Call someone over to press F here. '+Math.ceil(10-G.wait):G.alone?'Nobody came, so do it alone. '+how():how());if($('gh').textContent!==w)$('gh').textContent=w}else G.fr=false
- if(G.over){G.over-=dt;if(G.over<=0){G.marks+=G.q;if(G.at<G.list.length-1)nextJob();else{const{st,kind,marks,list}=G;closeGame();const kd={prep:1,pot:2,pan:2,serve:3,drink:4,fire:10,gather:11}[kind],r=send(st,kd,r2(marks/list.length));if(r==='serve'){auto=true;chosen=false;sfx('dish_complete');sfx('coin_reward',.4)}else if(r==='drink'||(r==='chop'&&kd===2))sfx('oven_ding',.4);if(r==='unwanted')flash('That customer has left');return}}}
+ if(G.over){G.over-=dt;if(G.over<=0){G.marks+=G.q;if(G.at<G.list.length-1)nextJob();else{const{st,kind,marks,list}=G;closeGame();const kd={prep:1,wrap:2,pot:2,pan:2,serve:3,drink:4,fire:10,gather:11}[kind],r=send(st,kd,r2(marks/list.length));if(r==='serve'){auto=true;chosen=false;sfx('dish_complete');sfx('coin_reward',.4)}else if(r==='drink'||(r==='chop'&&kd===2))sfx('oven_ding',.4);if(r==='unwanted')flash('That customer has left');return}}}
  else if(!G.fr){G.T+=dt;G.lock-=dt;G.slip-=dt;G.hit-=dt;
   if(G.t==='duo')duoStep(mates(p.t),dt);
   if(!G)return;
@@ -2218,6 +2240,7 @@ function tip(){
  if(ty==='P')return!h?(s?['E','Pick up the unfinished dish']:['','Finished parts go here']):fitsPlate(add(s?s.i.slice(1):'',pl?h.slice(1):h))?['E','Put it on the plating table']:['','That isn’t ready for the plating table'];
  if(ty==='X')return h?['E','Throw away']:['','Compost bin'];
  if(ty==='V')return h===DRINK||TH.menu.some(r=>h===PLATE+r.k)?['E','Give it to the server']:pl?['','That dish isn’t finished yet']:['','The server waits here for finished dishes'];
+ if(ty==='B'&&!h&&s&&TH.cook.B[s.i])return['F',TH.out[TH.cook.B[s.i]].say];if(ty==='B'&&h&&s&&h[0]!==PLATE&&h!==DRINK&&h!==BURNT&&fitsCook('B',add(s.i,h)))return['E','Add to the board'];
  if(ty==='B'&&!h&&s&&TH.ing[s.i]?.cut)return['F',VERB[TH.ing[s.i].cut][0]+' the '+nameOf(s.i)];
  if(ty==='O'||ty==='N'){const out=s&&TH.cook[ty][s.i];
   if(s&&s.g>=2)return h?['','Burnt! Empty your hands']:['E','Scrape out the burnt food'];
@@ -2665,8 +2688,8 @@ function hintPic(h){const p=S.P[meId],T=S.T[p.t];let k=h.pic??h.ing;if(k==null){
 /* every step of a dish as a picture, and whether it is done */
 function checks(r,T,t,nth=1){const C=cooks(r),K=T.k,held=Object.values(S.P).filter(p=>p.t===t).map(p=>p.h),items=[...Object.values(K).map(s=>s.i),...held].filter(i=>i&&i!==BURNT&&i!==DRINK&&(i[0]!==PLATE||sub(i.slice(1),r.k))),
   many2=(d,g)=>items.filter(i=>i.includes(d)).length+Object.keys(K).filter(st=>{const ty=at(st%MW,Math.floor(st/MW));return TH.cook[ty]?.[K[st].i]===d&&K[st].g>=g}).length+C.filter(c=>c.c.includes(d)).reduce((m,c)=>m+many2(c.d,0),0),cooked=(d,g)=>many2(d,g)>=nth,out=[],
-  part=(x,d)=>{const w=TH.ing[x.toUpperCase()]?.cut;out.push([x,plain(x),(d?many2(d,0):0)+items.filter(i=>i.includes(x)&&!(d&&(TH.cook.O?.[i]===d||TH.cook.N?.[i]===d))).length>=nth,x===x.toUpperCase()?'Get':VERB[w||'chop'][0]])};
- for(const{ty,c,d}of C){for(const x of c)if(!digit(x))part(x,d);out.push([d,TH.out[d].say,cooked(d,1),ty==='O'?'Boil':'Fry'])}for(const x of r.k)if(!digit(x))part(x);if(r.k.length>1)out.push([PLATE+r.k,'Put it all on the plating table',items.filter(i=>i===PLATE+r.k).length>=nth,'Plate']);out.push(['V','Serve it',false,'Serve']);return out}
+  part=(x,d)=>{const w=TH.ing[x.toUpperCase()]?.cut;out.push([x,plain(x),(d?many2(d,0):0)+items.filter(i=>i.includes(x)&&!(d&&(TH.cook.O?.[i]===d||TH.cook.N?.[i]===d||TH.cook.B?.[i]===d))).length>=nth,x===x.toUpperCase()?'Get':VERB[w||'chop'][0]])};
+ for(const{ty,c,d}of C){for(const x of c)if(!digit(x))part(x,d);out.push([d,TH.out[d].say,cooked(d,1),ty==='B'?/skewers/.test(TH.out[d].n)?'Skewer':'Wrap':ty==='O'?'Boil':'Fry'])}for(const x of r.k)if(!digit(x))part(x);if(r.k.length>1)out.push([PLATE+r.k,'Put it all on the plating table',items.filter(i=>i===PLATE+r.k).length>=nth,'Plate']);out.push(['V','Serve it',false,'Serve']);return out}
 let topKey='';
 function topBar(T,v,goal,ord){
  const e=$('tip');e.classList.toggle('busy',!!G);const here=document.hasFocus()||coarse(),on=S.ph==='p'&&S.P[meId],h=on&&here&&!G&&glowOn()?hint:null,far=h&&farSide(h),tb=ord?tableOf(ord):0;let txt,pic='',tag='';
@@ -2715,7 +2738,7 @@ function drawBook(){
  const b=$('book'),i=book<0?-1:(bookFirst+book)%3,k=TH.no+'.'+i;b.hidden=i<0||mode!=='play';if(k===bookKey||i<0)return;bookKey=k;const r=TH.menu[i],C=cooks(r),rows=[],raw=[];
  const pics=(ks,...more)=>{const s=el('span','bp');for(const q of ks){const p=new Image;p.src=bigIcon(q);p.alt='';s.append(p)}s.append(...more);return s},row=(s,ks,t)=>{const l=el('li'),e=el('em','',s?s>1?'Serve':'Cook':'Prep'),w=el('span','bt');e.style.background=ZONE[s];w.append(e,t);l.append(pics(ks),w);rows.push(l)};
  const need=x=>{if(!digit(x)&&!raw.includes(x.toUpperCase()))raw.push(x.toUpperCase())},prep=x=>{if(!digit(x)&&x!==x.toUpperCase())row(0,[x.toUpperCase()],VERB[TH.ing[x.toUpperCase()].cut][0]+' the '+plain(x))};
- for(const{ty,c,d}of C){[...c].forEach(need);[...c].forEach(prep);row(1,[...c],(ty==='O'?'Cooking pot: ':'Frying pan: ')+list([...c].map(plain))+'. '+TH.out[d].say)}
+ for(const{ty,c,d}of C){[...c].forEach(need);[...c].forEach(prep);row(1,[...c],(ty==='B'?'Chopping board: ':ty==='O'?'Cooking pot: ':'Frying pan: ')+list([...c].map(plain))+'. '+TH.out[d].say)}
  [...r.k].forEach(need);[...r.k].forEach(prep);if(r.k.length>1)row(1,[...r.k],'Plating table: '+list([...r.k].map(plain)));row(2,[PLATE+r.k],'Take it to Serve');
  const head=el('div','bh'),p=new Image,t=el('div');p.src=bigIcon(PLATE+r.k);p.alt='';t.append(el('b','',r.n),el('span','','Recipe '+(i+1)+' of 3, '+worth(r)+' points'));head.append(p,t);
  const n=el('div','bn');for(const x of raw){const s=el('span'),p=new Image;p.src=bigIcon(x);p.alt='';s.append(p,el('span','',plain(x)));n.append(s)}
@@ -2766,7 +2789,7 @@ function doing(q){
  if(h===BURNT)return'clearing burnt food';if(h===DRINK)return'serving a drink';
  if(h&&h[0]===PLATE){const r=TH.menu.find(r=>r.k===h.slice(1));return r?'serving '+r.n:'carrying a plate'}if(h)return'has '+list([...h].map(plain));
  const n=int(q.p.nx,-1,MW*MH-1);if(n<0)return S.df>1&&!isNpc(q.id)?'':STN()?'waiting for food':'free to help';const t=ty(n),k=crate(t);
- return k?'getting '+nameOf(k):t==='D'?'going to make a drink':t==='O'||t==='N'?(K[n]?.g>=1?'taking ':'going to cook ')+(food(n)?plain(food(n)):'food'):t==='B'?'going to chop':t==='P'?'picking up a plate':'picking up food'}
+ return k?'getting '+nameOf(k):t==='D'?'going to make a drink':t==='O'||t==='N'?(K[n]?.g>=1?'taking ':'going to cook ')+(food(n)?plain(food(n)):'food'):t==='B'?food(n)?'going to wrap food':'going to chop':t==='P'?'picking up a plate':'picking up food'}
 /* which chefs are cooking for which table. Two chefs on one dish split up if two tables want it */
 const HUES=['#8fdcff','#ffb0dc','#b8f09a'];
 function crewMap(t){
@@ -2796,7 +2819,7 @@ function coach(){
  const others=[],busy=new Set(),taken=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w);const c=claimOf(q);if(c>=0){const k=crate(at(c%MW,Math.floor(c/MW)));if(k)others.push(k);else if(!'RG'.includes(at(c%MW,Math.floor(c/MW))))taken.add(c)}}
  const near=f=>{let b=null,d=1e9;for(const o of all)if(!(taken.has(o.st)&&!h)&&!(T.f&&T.f[0]===o.st)&&f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
  const go=(o,key,txt)=>o&&{st:o.st,key,txt},shelf=(o,s)=>(o.ty==='#'||o.ty==='B')&&s,down=t=>go(near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',t)||go(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin');
- const holds=(o,s,c)=>s&&o.ty===c.ty&&s.i===c.c,takes=(o,s,c,x)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),pot=c=>c.ty==='O'?'cooking pot':'frying pan';
+ const holds=(o,s,c)=>s&&o.ty===c.ty&&s.i===c.c,takes=(o,s,c,x)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),pot=c=>c.ty==='B'?'chopping board':c.ty==='O'?'cooking pot':'frying pan',half=(o,s)=>o.ty==='B'&&s&&C.some(c=>c.ty==='B'&&sub(s.i,c.c));
  const whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),used=x=>r.k.includes(x)||C.some(c=>c.c.includes(x)),verb=x=>VERB[TH.ing[x]?.cut||'chop'][0];
  if(h===BURNT)return go(near(o=>o.ty==='X'),'E','Throw the burnt food in the bin');
  if(h===DRINK)return T.o.some(o=>o.w===1)?go(near(o=>o.ty==='V'),'E','Give the drink to the server'):down('No table wants a drink now. Put it on a counter');
@@ -2807,7 +2830,7 @@ function coach(){
   return(sub(h.slice(1),r.k)&&table(h.slice(1)))||down('Put the plate on a counter for later')}
  const into=x=>{for(const c of C)if(sub(x,c.c)){const o=near((o,s)=>s&&takes(o,s,c,x))||near((o,s)=>!s&&takes(o,s,c,x));if(o)return[o,c]}};
  if(h){
-  const low=h.toLowerCase(),q=into(h);if(q)return go(q[0],'E','Put the '+list([...h].map(plain))+' in the '+pot(q[1]));
+  const low=h.toLowerCase(),q=into(h);if(q)return go(q[0],'E','Put the '+list([...h].map(plain))+(q[1].ty==='B'?' on a ':' in the ')+pot(q[1]));
   if(h.length>1)return down('Put it on a counter for later');
   if(!used(h)&&h!==low){if(used(low))return go(near((o,s)=>o.ty==='B'&&!s),'E','Put the '+nameOf(h)+' on a chopping board')||down('Put the '+nameOf(h)+' down until a board is free');
    return go(near(o=>fromAt(o.ty,h)),'E',r.n+' doesn’t use '+nameOf(h)+'. Put it back')}
@@ -2822,16 +2845,16 @@ function coach(){
  if(o=near((o,s)=>shelf(o,s)&&isPlate(s.i)&&!whole(s.i)&&sub(s.i.slice(1),r.k)&&table(s.i.slice(1))))return go(o,'E','Pick up your unfinished '+r.n);
  if(o=near((o,s)=>shelf(o,s)&&single(s.i)&&r.k.includes(s.i)&&table(s.i)))return go(o,'E','Pick up the '+plain(K[o.st].i));
  if(o=near((o,s)=>o.ty==='#'&&s&&single(s.i)&&!used(s.i)&&s.i!==s.i.toLowerCase()&&used(s.i.toLowerCase())&&near((q,z)=>q.ty==='B'&&!z)))return go(o,'E','Pick up the '+plain(K[o.st].i));
- if(o=near((o,s)=>shelf(o,s)&&!isPlate(s.i)&&s.i!==DRINK&&s.i!==BURNT&&into(s.i)))return go(o,'E','Pick up the '+list([...K[o.st].i].map(plain)));
+ if(o=near((o,s)=>shelf(o,s)&&!half(o,s)&&!isPlate(s.i)&&s.i!==DRINK&&s.i!==BURNT&&into(s.i)))return go(o,'E','Pick up the '+list([...K[o.st].i].map(plain)));
  /* how many of a part there are already: on its own, on this dish's plate, in a pot or pan, or cooked into something */
- const loose=[...Object.keys(K).filter(st=>!'ON'.includes(at(st%MW,Math.floor(st/MW)))).map(st=>K[st].i),...others].filter(Boolean);
+ const loose=[...Object.keys(K).filter(st=>!'ON'.includes(at(st%MW,Math.floor(st/MW)))&&!half({ty:at(st%MW,Math.floor(st/MW))},K[st])).map(st=>K[st].i),...others].filter(Boolean);
  const long=(a,b)=>b.length-a.length,plates=loose.filter(i=>isPlate(i)&&sub(i.slice(1),r.k)).sort(long),part=c=>all.filter(o=>o.ty===c.ty&&K[o.st]&&!TH.cook[o.ty][K[o.st].i]&&sub(K[o.st].i,c.c)).map(o=>K[o.st].i).sort(long);
- const direct=(x,n)=>loose.filter(i=>i===x).length+plates.slice(0,n).filter(i=>i.includes(x)).length+C.reduce((m,c)=>m+part(c).slice(0,n).filter(i=>i.includes(x)).length,0)+all.filter(o=>{const s=K[o.st];return s&&'ON'.includes(o.ty)&&TH.cook[o.ty][s.i]===x}).length;
+ const direct=(x,n)=>loose.filter(i=>i===x).length+plates.slice(0,n).filter(i=>i.includes(x)).length+C.reduce((m,c)=>m+part(c).slice(0,n).filter(i=>i.includes(x)).length,0)+all.filter(o=>{const s=K[o.st];return s&&'ONB'.includes(o.ty)&&TH.cook[o.ty][s.i]===x}).length;
  const have=(x,n=1)=>direct(x,n)+(x!==x.toUpperCase()?direct(x.toUpperCase(),n):0)+C.filter(c=>c.c.includes(x)).reduce((m,c)=>m+have(c.d,n),0);
  for(const c of C)if(o=near((o,s)=>o.ty===c.ty&&s&&!TH.cook[o.ty][s.i]&&near((q,z)=>q!==o&&q.ty===c.ty&&z&&!TH.cook[q.ty][z.i]&&sub(add(z.i,s.i),c.c))))return go(o,'E','Take this out and put it with the rest');
  if(o=near((o,s)=>(o.ty==='P'||shelf(o,s))&&s&&isPlate(s.i)&&!whole(s.i)&&near((q,z)=>q!==o&&q.ty==='P'&&z&&sub(add(z.i.slice(1),s.i.slice(1)),r.k))))return go(o,'E','Put your two plates together');
  /* something from another dish may be in the way */
- for(const c of C)if(have(c.d)<1&&!near((o,s)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i]&&sub(s.i,c.c)))){o=near((o,s)=>o.ty===c.ty&&s&&!busy.has(o.st)&&!C.some(k=>k.ty===o.ty&&sub(s.i,k.c)));if(o){const s=K[o.st];return TH.cook[o.ty][s.i]&&s.g<1?go(o,'F','Finish this first: '+TH.out[TH.cook[o.ty][s.i]].say.toLowerCase()):go(o,'E','Clear a '+pot(c)+' for your dish')}}
+ for(const c of C)if(have(c.d)<1&&!near((o,s)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i]&&sub(s.i,c.c)))){o=near((o,s)=>o.ty===c.ty&&s&&!busy.has(o.st)&&!TH.ing[s.i]?.cut&&!C.some(k=>k.ty===o.ty&&sub(s.i,k.c)));if(o){const s=K[o.st];return TH.cook[o.ty][s.i]&&s.g<1?go(o,'F','Finish this first: '+TH.out[TH.cook[o.ty][s.i]].say.toLowerCase()):go(o,'E','Clear a '+pot(c)+' for your dish')}}
  if(r.k.length>1&&!near((o,s)=>o.ty==='P'&&(!s||sub(s.i.slice(1),r.k)))&&(o=near((o,s)=>o.ty==='P'&&s)))return go(o,'E','Move this plate to make room');
  const parts1=[...r.k].filter(digit).concat([...r.k].filter(x=>!digit(x)));
  const need=(x,n)=>{if(have(x,n)>=n)return null;if(digit(x)){for(const y of[...C.find(c=>c.d===x).c].reverse()){const g=need(y,n);if(g)return g}return null}const u=x.toUpperCase();if(S.gm===3){if(wild(u))return go(near(o=>crate(o.ty)===u),'F',gVerb(u));if(!(S.T[p.t].pn[slots().indexOf(u)]>0)){short1??={st:-1,key:'',txt:'Out of '+nameOf(u)+'. '+deliveryTxt(S.T[p.t])};return null}const f=go(near(o=>o.ty===homeOf(u)),'E','Get '+nameOf(u)+' from the '+HOMES[homeOf(u)][1]);if(f)f.ing=u;return f}return go(near(o=>crate(o.ty)===u),'E','Take '+nameOf(u))};let short1=null;
@@ -2869,10 +2892,10 @@ function crew(){
  const top=o=>o.ty==='#'||o.ty==='=',shelf=(o,s)=>(top(o)||o.ty==='B')&&s,whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),own=split&&!asBot?T.o.filter(o=>o.r===pick):[],orders=pinFirst(own.length?own.sort((a,b)=>a.t-b.t):split?[...T.o].sort((a,b)=>(b.r===pick)-(a.r===pick)||a.t-b.t):T.o),dishes=[...(h&&aim&&aim.r&&TH.menu.includes(aim.r)?[aim.r]:[]),...orders.map(o=>TH.menu[o.r]),...TH.menu];
  const say=(o,key,txt,r,n)=>o&&{st:o.st,key,txt,r,n};
  /* where a part goes next, for one dish: 0 it still needs a board, 1 a pot or pan, 2 the plating table */
- const next=(x,r)=>{const C=cooks(r),used=r.k.includes(x)||C.some(c=>c.c.includes(x));if(x.length===1&&!used)return x!==x.toLowerCase()&&(r.k.includes(x.toLowerCase())||C.some(c=>c.c.includes(x.toLowerCase())))?0:-1;return C.some(c=>sub(x,c.c))?1:x.length===1&&r.k.includes(x)?2:-1};
+ const next=(x,r)=>{const C=cooks(r),used=r.k.includes(x)||C.some(c=>c.c.includes(x));if(x.length===1&&!used)return x!==x.toLowerCase()&&(r.k.includes(x.toLowerCase())||C.some(c=>c.c.includes(x.toLowerCase())))?0:-1;const w=C.find(c=>sub(x,c.c));return w?w.ty==='B'?0:1:x.length===1&&r.k.includes(x)?2:-1};
  const into=(x,r)=>{for(const c of cooks(r))if(sub(x,c.c)){const ok=(o,s)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),o=near((o,s)=>s&&ok(o,s))||near((o,s)=>!s&&ok(o,s));if(o)return[o,c]}};
  const table=(k,r)=>near((o,s)=>o.ty==='P'&&s&&sub(add(s.i.slice(1),k),r.k))||near((o,s)=>o.ty==='P'&&!s);
- const put=(txt,r,n)=>say(near((o,s)=>o.ty==='='&&!s),'E',txt,r,n)||say(near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',split&&/^Pass/.test(txt)&&!all.some(q=>q.sd===3&&top(q)&&!K[q.st])?'The pass is full. Put this down here':txt,r,n)||say(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin',r,n);
+ const put=(txt,r,n)=>say(near((o,s)=>o.ty==='='&&!s),'E',txt,r,n)||split&&say(near((o,s)=>o.ty==='#'&&!s&&o.sd===3),'E',txt,r,n)||say(near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',split&&/^Pass/.test(txt)&&!all.some(q=>q.sd===3&&top(q)&&!K[q.st])?'The pass is full. Put this down here':txt,r,n)||say(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin',r,n);
  const who=s=>men[SEAT(s)].length?men[SEAT(s)].join(' and '):split?SEAT(s)?'the cooking side':'the prep side':FST()?['the farm',S.md>2?'the cook':'the kitchen','the server'][SEAT(s)]:PO()[SEAT(s)][0].toLowerCase();
  if(h===BURNT)return say(near(o=>o.ty==='X'),'E','Throw the burnt food in the bin');
  if(h===DRINK)return T.o.some(o=>o.w===1)?say(near(o=>o.ty==='V'),'E','Give the drink to the server')||put('Pass the drink to '+who(2)):put('No table wants a drink now. Put it on a counter');
@@ -2885,39 +2908,40 @@ function crew(){
    if(!cover(s))return put('Pass the '+what+' to '+who(s),r,n);
    if(s===2){const o=table(h,r);if(o)return say(o,'E','Put the '+what+' on the plating table',r,n)}
    if(s===1){const q=into(h,r);if(q)return say(q[0],'E','Put the '+what+' in the '+(q[1].ty==='O'?'cooking pot':'frying pan'),r,n)}
+   if(s===0){const q=into(h,r);if(q&&q[1].ty==='B')return say(q[0],'E','Put the '+what+' on a chopping board',r,n)}
    if(s===0){const o=near((o,s)=>o.ty==='B'&&!s);if(o)return say(o,'E','Put the '+nameOf(h)+' on a chopping board',r,n)}}
   return put('Put the '+what+' on the pass for later')}
  /* empty hands: every useful job, by station, for each order in turn */
  const count=new Map(),lists=[],ORD=FST()?[2,1,0,3]:[2,1,0];let short2='';
  for(const o of orders){
   const r=TH.menu[o.r],n=(count.get(o.r)||0)+1,C=cooks(r),J=[[],[],[],[]],job=(s,...a)=>{const j=say(...a,r,o.n);if(!j)return;/* food that the other half cannot reach is brought over by this half */if(split&&a[0]&&a[1]==='E'&&!(a[0].sd>>SEAT(s)&1)){if(!all.some(q=>q.sd===3&&top(q)&&!K[q.st]))return;s=a[0].sd&1?0:1;if(/^Pick up/.test(j.txt))j.txt=j.txt.replace('Pick up','Bring over')}J[s].push(j)};count.set(o.r,n);
-  const holds=(q,s,c)=>s&&q.ty===c.ty&&s.i===c.c,wants=x=>r.k.includes(x)||C.some(c=>c.c.includes(x)),verb=x=>VERB[TH.ing[x]?.cut||'chop'][0];
+  const holds=(q,s,c)=>s&&q.ty===c.ty&&s.i===c.c,at1=c=>c?.ty==='B'?0:1,half=(q,s)=>q.ty==='B'&&s&&C.some(c=>c.ty==='B'&&sub(s.i,c.c)),wants=x=>r.k.includes(x)||C.some(c=>c.c.includes(x)),verb=x=>VERB[TH.ing[x]?.cut||'chop'][0];
   job(2,near((q,s)=>(shelf(q,s)||q.ty==='P'&&s)&&s.i===PLATE+r.k),'E','Pick up the finished '+r.n);
   job(2,near((q,s)=>shelf(q,s)&&isPlate(s.i)&&!whole(s.i)&&sub(s.i.slice(1),r.k)&&table(s.i.slice(1),r)),'E','Pick up the unfinished '+r.n);
   job(2,near((q,s)=>(q.ty==='P'||shelf(q,s))&&s&&isPlate(s.i)&&!whole(s.i)&&near((u,z)=>u!==q&&u.ty==='P'&&z&&sub(add(z.i.slice(1),s.i.slice(1)),r.k))),'E','Put the two plates together');
   /* plate a part if this dish still needs it */
-  const loose=[...Object.keys(K).filter(st=>!'ON'.includes(at(st%MW,Math.floor(st/MW)))).map(st=>K[st].i),...others].filter(Boolean),long=(a,b)=>b.length-a.length,plates=loose.filter(i=>isPlate(i)&&sub(i.slice(1),r.k)).sort(long);
+  const loose=[...Object.keys(K).filter(st=>!'ON'.includes(at(st%MW,Math.floor(st/MW)))&&!half({ty:at(st%MW,Math.floor(st/MW))},K[st])).map(st=>K[st].i),...others].filter(Boolean),long=(a,b)=>b.length-a.length,plates=loose.filter(i=>isPlate(i)&&sub(i.slice(1),r.k)).sort(long);
   const best=plates.slice(0,n),done=best.filter(i=>i.slice(1)===r.k).length;
   let q=near((q,s)=>shelf(q,s)&&single(s.i)&&r.k.includes(s.i)&&best.filter(i=>i.includes(s.i)).length<n&&table(s.i,r));job(2,q,'E',q&&'Pick up the '+plain(K[q.st].i));
   if(done<n&&r.k.length>1&&!near((q,s)=>q.ty==='P'&&(!s||sub(s.i.slice(1),r.k))))job(2,near((q,s)=>q.ty==='P'&&s&&!orders.some(o=>o.n<=orders[0].n&&sub(s.i.slice(1),TH.menu[o.r].k)))||near((q,s)=>q.ty==='P'&&s),'E','Move this plate to make room');
   q=near((q,s)=>s&&s.g>=2);job(1,q,'E',q&&'Oh no, it burnt! Clear out the '+(q.ty==='O'?'pot':'pan'));
   for(const c of C)job(1,near((q,s)=>holds(q,s,c)&&s.g>=1&&s.g<2),'E','It’s ready! Take the '+plain(c.d));
-  for(const c of C)job(1,near((q,s)=>holds(q,s,c)&&s.g<1&&!busy.has(q.st)),'F',TH.out[c.d].say);
-  for(const c of C)job(1,near((q,s)=>q.ty===c.ty&&s&&!TH.cook[q.ty][s.i]&&near((u,z)=>u!==q&&u.ty===c.ty&&z&&!TH.cook[u.ty][z.i]&&sub(add(z.i,s.i),c.c))),'E','Take this out and put it with the rest');
+  for(const c of C)job(at1(c),near((q,s)=>holds(q,s,c)&&s.g<1&&!busy.has(q.st)),'F',TH.out[c.d].say);
+  for(const c of C)job(at1(c),near((q,s)=>q.ty===c.ty&&s&&!TH.cook[q.ty][s.i]&&near((u,z)=>u!==q&&u.ty===c.ty&&z&&!TH.cook[u.ty][z.i]&&sub(add(z.i,s.i),c.c))),'E','Take this out and put it with the rest');
   const part=c=>all.filter(q=>q.ty===c.ty&&K[q.st]&&!TH.cook[q.ty][K[q.st].i]&&sub(K[q.st].i,c.c)).map(q=>K[q.st].i).sort(long);
-  const direct=x=>loose.filter(i=>i===x).length+best.filter(i=>i.includes(x)).length+C.reduce((m,c)=>m+part(c).slice(0,n).filter(i=>i.includes(x)).length,0)+all.filter(q=>{const s=K[q.st];return s&&'ON'.includes(q.ty)&&TH.cook[q.ty][s.i]===x}).length;
+  const direct=x=>loose.filter(i=>i===x).length+best.filter(i=>i.includes(x)).length+C.reduce((m,c)=>m+part(c).slice(0,n).filter(i=>i.includes(x)).length,0)+all.filter(q=>{const s=K[q.st];return s&&'ONB'.includes(q.ty)&&TH.cook[q.ty][s.i]===x}).length;
   const have=x=>direct(x)+(x!==x.toUpperCase()?direct(x.toUpperCase()):0)+C.filter(c=>c.c.includes(x)).reduce((m,c)=>m+have(c.d),0);
   /* how many are already prepared, leaving out the raw ones */
   const ready=x=>direct(x)+C.filter(c=>c.c.includes(x)).reduce((m,c)=>m+have(c.d),0);
   /* cook a part only while this dish still needs what it makes */
-  q=near((q,s)=>shelf(q,s)&&!isPlate(s.i)&&s.i!==DRINK&&s.i!==BURNT&&C.some(c=>sub(s.i,c.c)&&have(c.d)<n)&&into(s.i,r));job(1,q,'E',q&&'Pick up the '+list([...K[q.st].i].map(plain)));
-  for(const c of C)if(have(c.d)<n&&!near((q,s)=>q.ty===c.ty&&(!s||!TH.cook[q.ty][s.i]&&sub(s.i,c.c)))){q=near((q,s)=>q.ty===c.ty&&s&&!busy.has(q.st)&&!C.some(k=>k.ty===q.ty&&sub(s.i,k.c))&&(!TH.cook[q.ty][s.i]||s.g<1));if(q){const s=K[q.st];TH.cook[q.ty][s.i]?job(1,q,'F','Finish this first: '+TH.out[TH.cook[q.ty][s.i]].say.toLowerCase()):job(1,q,'E','Clear this for the next dish')}}
+  q=near((q,s)=>shelf(q,s)&&!half(q,s)&&!isPlate(s.i)&&s.i!==DRINK&&s.i!==BURNT&&C.some(c=>sub(s.i,c.c)&&have(c.d)<n)&&into(s.i,r));job(q?at1(C.find(c=>sub(K[q.st].i,c.c))):1,q,'E',q&&'Pick up the '+list([...K[q.st].i].map(plain)));
+  for(const c of C)if(have(c.d)<n&&!near((q,s)=>q.ty===c.ty&&(!s||!TH.cook[q.ty][s.i]&&sub(s.i,c.c)))){q=near((q,s)=>q.ty===c.ty&&s&&!busy.has(q.st)&&!TH.ing[s.i]?.cut&&!C.some(k=>k.ty===q.ty&&sub(s.i,k.c))&&(!TH.cook[q.ty][s.i]||s.g<1));if(q){const s=K[q.st];TH.cook[q.ty][s.i]?job(at1(c),q,'F','Finish this first: '+TH.out[TH.cook[q.ty][s.i]].say.toLowerCase()):job(at1(c),q,'E','Clear this for the next dish')}}
   q=near((q,s)=>q.ty==='B'&&s&&!busy.has(q.st)&&TH.ing[s.i]?.cut&&!wants(s.i)&&wants(s.i.toLowerCase()));job(0,q,'F',q&&verb(K[q.st].i)+' the '+nameOf(K[q.st].i));
   q=near((q,s)=>top(q)&&s&&next(s.i,r)===0&&ready(s.i.toLowerCase())<n&&near((u,z)=>u.ty==='B'&&!z));job(0,q,'E',q&&'Pick up the '+plain(K[q.st].i));
   const need=x=>{if(have(x)>=n)return null;if(digit(x)){for(const y of[...C.find(c=>c.d===x).c].reverse()){const g=need(y);if(g)return g}return null}return x.toUpperCase()};
-  if(FST()){const all1=x=>{if(have(x)>=n)return[];if(digit(x))return[...C.find(c=>c.d===x).c].flatMap(all1);return[x.toUpperCase()]},L1=[...new Set([...r.k].flatMap(all1))],w1=L1.filter(wild),d1=L1.filter(k=>!wild(k)),h1=d1.find(k=>T.pn[slots().indexOf(k)]>0);for(const k of w1)job(3,near(q=>crate(q.ty)===k),'F',gVerb(k));if(h1){const full=TH.ing[h1].cut&&!wants(h1)&&!near((q,s)=>q.ty==='B'&&!s)&&near((q,s)=>q.ty==='B'&&!TH.ing[s.i]?.cut);if(full)job(0,full,'E','Clear a board: move the '+(isPlate(K[full.st].i)?'plate':plain(K[full.st].i)));else{job(0,near(q=>q.ty===homeOf(h1)),'E','Get '+nameOf(h1)+' from the '+HOMES[homeOf(h1)][1]);const e=J[0][J[0].length-1];if(e&&/^Get /.test(e.txt))e.ing=h1}}else if(d1.length&&!short2)short2='Out of '+nameOf(d1[0])+'. '+deliveryTxt(T);lists.push(J);continue}
+  if(FST()){const all1=x=>{if(have(x)>=n)return[];if(digit(x))return[...C.find(c=>c.d===x).c].flatMap(all1);return[x.toUpperCase()]},L1=[...new Set([...r.k].flatMap(all1))],w1=L1.filter(wild),d1=L1.filter(k=>!wild(k)),h1=d1.find(k=>T.pn[slots().indexOf(k)]>0);for(const k of w1)job(3,near(q=>crate(q.ty)===k),'F',gVerb(k));if(h1){const full=TH.ing[h1].cut&&!wants(h1)&&!near((q,s)=>q.ty==='B'&&!s)&&near((q,s)=>q.ty==='B'&&!TH.ing[s.i]?.cut&&!half(q,s));if(full)job(0,full,'E','Clear a board: move the '+(isPlate(K[full.st].i)?'plate':plain(K[full.st].i)));else{job(0,near(q=>q.ty===homeOf(h1)),'E','Get '+nameOf(h1)+' from the '+HOMES[homeOf(h1)][1]);const e=J[0][J[0].length-1];if(e&&/^Get /.test(e.txt))e.ing=h1}}else if(d1.length&&!short2)short2='Out of '+nameOf(d1[0])+'. '+deliveryTxt(T);lists.push(J);continue}
   let u=null;for(const x of[...r.k].filter(digit).concat([...r.k].filter(x=>!digit(x))))if(u=need(x))break;
-  if(u){const full=TH.ing[u].cut&&!wants(u)&&!near((q,s)=>q.ty==='B'&&!s)&&near((q,s)=>q.ty==='B'&&!TH.ing[s.i]?.cut);if(full)job(0,full,'E','Clear a board: pass the '+(isPlate(K[full.st].i)?'plate':plain(K[full.st].i)));else job(0,near(q=>crate(q.ty)===u),'E','Take '+nameOf(u))}
+  if(u){const full=TH.ing[u].cut&&!wants(u)&&!near((q,s)=>q.ty==='B'&&!s)&&near((q,s)=>q.ty==='B'&&!TH.ing[s.i]?.cut&&!half(q,s));if(full)job(0,full,'E','Clear a board: pass the '+(isPlate(K[full.st].i)?'plate':plain(K[full.st].i)));else job(0,near(q=>crate(q.ty)===u),'E','Take '+nameOf(u))}
   lists.push(J)}
  /* which half to stand in for a job, when the station can be reached from both */
  const sd=(st,s)=>{if(!split)return;const o=all.find(o=>o.st===st);return o&&!(o.sd>>SEAT(s)&1)?1-SEAT(s):SEAT(s)};
@@ -2987,7 +3011,7 @@ function npcs(dt){
   if((b.hd??-1)>=0){if(peers().some(q=>q.id!==b.id&&S.P[q.id]?.t===b.t&&q.p.tj===b.hd)){b.w=b.hd;b.wait=.2;continue}b.hd=-1;b.w=-1}
   if(SPLIT()&&!'.|'.includes(tileAt(b.x,b.y)))[b.x,b.y]=openNear(b.x,b.y);
   const plan=as(b,()=>{const e=duty();if(!e)return null;const path=trail(e.st,e.side);return path.length?{h:e,path,n:e.kd===10?1:0,kd:e.kd}:null})||as(b,()=>{let h;if(STN()){h=crew();if(!h||h.st<0)return null;/* with nothing of its own to do, lend a hand to another NPC's station */if(/^Help /.test(h.txt)&&!peers().some(q=>S.P[q.id]?.t===b.t&&q.p.hp&&int(q.p.dp,0,2)===h.hs)&&((b.idle=(b.idle||0)+1)<6||peers().some(q=>!isNpc(q.id)&&S.P[q.id]?.t===b.t&&int(q.p.dp,0,2)===h.hs)))return null;b.idle=0;if(h.r)pick=TH.menu.indexOf(h.r)}else if(!(h=solve(b)))return null;
-   const path=trail(h.st,h.side),ty=at(h.st%MW,Math.floor(h.st/MW)),kind=h.key==='F'?(crate(ty)?'gather':ty==='B'?'prep':ty==='D'?'drink':ty==='O'?'pot':'pan'):ty==='V'&&S.P[b.id].h!==DRINK?'serve':'';return{h,path,n:kind?jobs(kind,h.st).length:0,kd:h.ing?15+slots().indexOf(h.ing):{prep:1,pot:2,pan:2,serve:3,drink:4,gather:11}[kind]||0}});
+   const path=trail(h.st,h.side),ty=at(h.st%MW,Math.floor(h.st/MW)),kind=h.key==='F'?(crate(ty)?'gather':ty==='B'?TH.cook.B[S.T[b.t].k[h.st]?.i]?'wrap':'prep':ty==='D'?'drink':ty==='O'?'pot':'pan'):ty==='V'&&S.P[b.id].h!==DRINK?'serve':'';return{h,path,n:kind?jobs(kind,h.st).length:0,kd:h.ing?15+slots().indexOf(h.ing):{prep:1,wrap:2,pot:2,pan:2,serve:3,drink:4,gather:11}[kind]||0}});
   if(!plan||!plan.path.length){b.go=-1;b.wait=.25;b.d=0;continue}
   const{h,path}=plan;b.go=h.st;const tx=path[Math.min(1,path.length-1)],dx=tx%MW*16+8-b.x,dy=Math.floor(tx/MW)*16+8-b.y,far=Math.hypot(dx,dy);
   if(path.length>1||far>2){b.m=1;const l=Math.min(1,dt*NPC.walk/(far||1));b.x+=dx*l;b.y+=dy*l;b.d=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):dy<0?3:0;continue}
@@ -3001,7 +3025,7 @@ function recipe(r,T,t){
  const out=[],C=cooks(r),held=T?Object.values(S.P).filter(p=>p.t===t).map(p=>p.h):[],K=T?T.k:{},items=[...Object.keys(K).map(st=>K[st].i),...held].filter(i=>i&&i!==BURNT&&i!==DRINK&&(i[0]!==PLATE||sub(i.slice(1),r.k)));
  const cooked=(d,g)=>items.some(i=>i.includes(d))||Object.keys(K).some(st=>{const ty=at(st%MW,Math.floor(st/MW));return TH.cook[ty]?.[K[st].i]===d&&K[st].g>=g})||C.some(c=>c.c.includes(d)&&cooked(c.d,0));
  const prep=(x,d)=>out.push([VERB[TH.ing[x.toUpperCase()].cut][0]+' the '+plain(x),(d&&cooked(d,0))||items.some(i=>i.includes(x)),0]);
- for(const{ty,c,d}of C){for(const x of[...c].reverse())if(!digit(x)&&x!==x.toUpperCase())prep(x,d);out.push(['Put the '+list([...c].map(plain))+' in a '+(ty==='O'?'cooking pot':'frying pan'),cooked(d,0),1]);out.push([TH.out[d].say,cooked(d,1),1])}
+ for(const{ty,c,d}of C){for(const x of[...c].reverse())if(!digit(x)&&x!==x.toUpperCase())prep(x,d);out.push(['Put the '+list([...c].map(plain))+(ty==='B'?' together on a chopping board':ty==='O'?' in a cooking pot':' in a frying pan'),cooked(d,0),1]);out.push([TH.out[d].say,cooked(d,1),1])}
  for(const x of r.k)if(!digit(x)&&x!==x.toUpperCase())prep(x);
  if(r.k.length>1)out.push(['Put the '+list([...r.k].map(plain))+' on the plating table',items.some(i=>i===PLATE+r.k),2]);out.push(['Give it to the server',false,2]);return out}
 const stepList=(L,cur)=>{const o=document.createElement('ol'),from=Math.max(0,cur-1);o.style.counterReset='n '+from;L.forEach(([t,d,s],i)=>{if(i<from)return;const e=document.createElement('li');e.textContent=t;e.className=d?'done':i===cur?'cur':'';if(s!=null&&(GM===2||SPLIT()||FST())){const g=document.createElement('em');g.textContent=FST()?PO()[SEAT(s)][0]:TWO()?['Prep','Cook'][SEAT(s)]:POSTS[s][0];g.style.background=ZONE[SEAT(s)];e.prepend(g)}o.append(e)});return o};
