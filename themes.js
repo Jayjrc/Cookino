@@ -98,6 +98,8 @@ const leafy=(R,g,x,y,r,[o,d,m,l])=>{x|=0;y|=0;const row=(k,c,oy)=>{for(let i=-k;
    Tables, or a row of scenery in a tall window, get the ground above it to themselves */
 const frontAt=(h,ky,H,deep=52)=>{const low=h-ky-H,y=ky+H+(globalThis.dinersBelow?66:low>deep+44?deep:7);return h-y>=20?y:null};
 const clamp2=(v,a,b)=>Math.max(a,Math.min(b,v));
+/* the left side: columns of scenery from beside the tables (or the kitchen, when the tables are below it) out to the edge */
+const leftCols=kx=>{const o=[];let z=globalThis.dinersBelow?kx-12:kx-78;if(z>=20){const w=Math.min(52,Math.max(34,z-1));o.push([z-w|0,w]);for(z-=w+9;z>=52;z-=61)o.push([z-52|0,52])}return o};
 const POCHA={
  frame:['#17171f','#24242e','#3a3a48'],plainWall:true,
  roof(R,g,W,c,d){ /* striped awning in the team colour, over a white light bar */
@@ -143,7 +145,8 @@ const POCHA={
   /* both sides */
   const side=(x0,x1,right)=>{const sw=x1-x0;if(sw<40)return;const bw=Math.min(sw-2,54);let y=ky+34;for(;y<ky+H*(right?.5:.2);y+=58)shop(x0+(sw-bw>>1),y,bw);y-=58;const mid=x0+sw/2;
    if(right){shrub(x0+8,y+12);shrub(x1-9,y+12)}if(right){post(x0+3,y+62);table(mid-4,y+84,RED);crate(x1-17,y+44,'#c8463a')}lamp(right?x1-6:x0+3,y+(right?34:128))};
-  side(0,kx-6);side(kx+W+7,w,1);
+  for(const[x,cw]of leftCols(kx)){const end=(road<h?road:h+90)-7;for(let y=ky+(ky>54?62:50),i=0;y<=end;y+=58,i++){if(i%3===2){y-=20;shrub(x+9,y);crate(x+cw-17,y,i%2?'#3f6fc0':'#c8463a');if(cw>40)shrub(x+cw/2-1,y+1);lamp(x+cw/2,y+4)}else{for(let k=0;k<SHOPS.length&&SHOPS[n%SHOPS.length][0].length*10+8>cw;k++)n++;shop(x,y,cw)}}}
+  side(kx+W+7,w,1);
   if(road<h&&kx<46){lamp(5,road-6);lamp(w-7,road-6)}
   if(!globalThis.dinersBelow&&kx>=46&&low>96){const y=road-13;for(let i=0;i<Math.floor(w/104);i++){const x=30+i*104;table(x,y,i%2?BLUE:RED);if(i%2)lamp(x+58,y+3);else{crate(x+44,y+2,i%4?'#3f6fc0':'#c8463a');shrub(x+68,y+4)}}}
   if(ky>6){const y=ky+(ky>54?-3:5);if(ky>54){for(let i=0;i<Math.floor(w/74);i++){const x=26+i*74;table(x,ky-5,i%2?RED:BLUE)}for(let x=62;x<w;x+=74)lamp(x,ky-4)}
@@ -233,9 +236,11 @@ FIESTA.street=(R,g,w,h,kx,ky,W,H,q,left,py)=>{ /* the kitchen stands on a beach 
  if(top){sea(R,g,0,0,w,ky-30,'down');for(const[a,b]of[[.3,34],[.74,46]]){const x=w*a;for(let i=0;i<9;i++){const v=b*Math.sin((i+1)/10*Math.PI/2);R(g,i<3?'#7ccf6a':'#3f8a4a',x-v/2,2+i,v,1)}R(g,'#e6c98c',x-b/2-1,11,b+2,2)}if(ky>62){bangka(R,g,w*.5,ky*.5,'#e2452f');bangka(R,g,w*.12,ky*.5,'#4c78cf')}}
  if(wide){const s=w-kx-W-8;g.save();g.translate(w,0);g.scale(-1,1);sea(R,g,0,top?ky-34:0,Math.max(8,s-22),h,'right');bangka(R,g,-14,ky+190,'#e2452f');bangka(R,g,-20,ky+70,'#ffd84f');g.restore()}
  if(top){for(let i=0;i<6;i++){const x=w*(.06+i*.18)+q()*8;if(x<sandEnd(w,kx,W))palm(R,g,x,ky-9,i%2?1:-1,.85)};for(const[a,k]of[[.15,0],[.52,1],[.87,2]])hut(R,g,w*a-20,ky-7,k);for(const[a,c]of[[.33,'#e2452f'],[.7,'#38a0a0'],[.98,'#ffb03a']])if(w*a<sandEnd(w,kx,W))parasol(R,g,w*a,ky-7,c);flags(R,g,w,ky-34)}
- if(wide){const a=kx+W+8;for(const[y,l]of globalThis.dinersBelow?[[48,-1],[118,1]]:[[48,-1],[118,1],[H-8,-1]])palm(R,g,a+10,ky+y,l*.7);parasol(R,g,a+16,ky+160,'#e2452f');if(kx>112||globalThis.dinersBelow){palm(R,g,4,ky+40,1);palm(R,g,3,ky+104,-1);palm(R,g,4,ky+166,1)}
+ if(wide){const a=kx+W+8;for(const[y,l]of globalThis.dinersBelow?[[48,-1],[118,1]]:[[48,-1],[118,1],[H-8,-1]])palm(R,g,a+10,ky+y,l*.7);parasol(R,g,a+16,ky+160,'#e2452f');leftCols(kx).forEach(([a,cw],c)=>{const X=a+cw,end=(shore??h+90)-7;for(let y=ky+(top?56:46),i=c;y<=end;y+=52,i++){if(i%4===3){surf(R,g,X-34,y);parasol(R,g,X-12,y+1,['#e2452f','#38a0a0','#ffb03a'][c%3])}else if(i%2){palm(R,g,X-13,y,-1,.9);if(cw>40)parasol(R,g,X-38,y+2,'#ffb03a')}else{hut(R,g,X-45,y,(i/2+c)%3|0);if(y+12<=end)for(let k=0;k<3;k++)R(g,['#5a9a4a','#7ab85a'][k%2],X-40+k*13,y+6-k%2*2,1,5)}}})
 }
  if(shore!=null){g.save();g.translate(0,h);g.scale(1,-1);sea(R,g,0,0,w,h-shore-4,'down');g.restore()}};
+/* two surfboards standing in the sand */
+const surf=(R,g,x,y)=>{x|=0;y|=0;[['#38a0a0','#fff3dc'],['#f58ab0','#ffd84f']].forEach(([a,b],k)=>{const X=x+k*9;R(g,'#0003',X-1,y-1,9,3);for(let i=0;i<27;i++){const v=[2,4,5,6,6,7][Math.min(5,i,26-i+2)];R(g,'#3a2016',X+3-v/2-1,y-27+i,v+2,1);R(g,i>9&&i<14?b:a,X+3-v/2,y-27+i,v,1)}R(g,b,X+3,y-25,1,24)})};
 /* a stilt hut with a thatched roof */
 const hut=(R,g,x,y,k=0)=>{x|=0;y|=0;const O='#3a2016';R(g,'#0003',x+2,y-1,40,3);for(const a of[5,20,35])R(g,O,x+a,y-8,3,9);R(g,O,x+3,y-24,38,17);R(g,['#d8a85e','#c8743c','#7ab8a8'][k],x+4,y-23,36,15);for(let a=x+7;a<x+39;a+=4)R(g,'#0002',a,y-23,1,15);R(g,O,x+8,y-21,9,9);R(g,'#ffe8a0',x+9,y-20,7,7);R(g,O,x+25,y-21,9,13);R(g,'#6a3c1c',x+26,y-20,7,12);R(g,'#f0cc88',x+2,y-9,40,2);
  for(let r=0;r<6;r++)for(let a=0;a<23-r*3;a++)R(g,(a+r)%3?'#dcb25e':'#a87a38',x-1+r*3+a*2,y-26-r*2,2,4);R(g,O,x-2,y-23,48,1)};
@@ -328,6 +333,22 @@ const stall=(R,g,x,y,i)=>{x|=0;y|=0;const[n,c]=STALLS[i%5];R(g,'#0004',x,y-1,46,
  R(g,O,x-3,y-44,52,13);for(let a=0;a<50;a+=7)R(g,(a/7)%2?'#fff4e8':c,x-2+a,y-43,Math.min(7,50-a),11);R(g,'#ffffff50',x-2,y-43,50,1);for(let a=0;a<50;a+=7)R(g,(a/7)%2?'#fff4e8':c,x-1+a,y-32,5,2);
  const wd=n.length*10+4;R(g,O,x+23-wd/2,y-42,wd,11);R(g,'#1c1620',x+24-wd/2,y-41,wd-2,9);hangul(R,g,n,x+26-wd/2,y-42,'#fff0c8');glow(g,'#ffb050',x+3,y-28,40,14,4);
  for(const a of[x-1,x+44]){R(g,O,a-1,y-30,6,8);R(g,'#ff5a3a',a,y-29,4,6);R(g,'#ffd070',a+1,y-27,2,2);glow(g,'#ff7040',a,y-29,4,6,2)}};
+/* a shop on the alley beside the kitchen: tiled roof, wooden front, sign, noren and lanterns. x is its left side, y the ground */
+const FRONTS=[['ラーメン','#c8302a','#6a4a3a'],['おでん','#2f4f8a','#4a4454'],['だんご','#b8508a','#7a5238'],['もち','#3f7a52','#5a4a48'],['いか','#c86a24','#3f4460']];
+const alleyShop=(R,g,x,y,w,i)=>{x|=0;y|=0;const slim=w<46,[n,c,wall]=FRONTS[slim?3+i%2:i%5];
+ R(g,'#0005',x-2,y-1,w+4,4);R(g,O,x,y-50,w,50);R(g,wall,x+1,y-36,w-2,35);for(let b=y-35;b<y-2;b+=4)R(g,'#00000026',x+1,b,w-2,1);
+ /* roof tiles */
+ R(g,O,x-3,y-55,w+6,17);for(let b=0;b<3;b++)for(let a=0;a<w+4;a+=5){const k=Math.min(4,w+4-a);R(g,'#4a5478',x-2+a,y-54+b*5,k,4);R(g,'#7884ae',x-2+a,y-54+b*5,k,1)}R(g,'#9aa6d0',x-2,y-54,w+4,1);R(g,'#2a2f48',x-2,y-40,w+4,2);
+ /* lit window and door, with a split curtain in the shop's colour */
+ R(g,O,x+4,y-23,16,23);R(g,'#ffcf80',x+5,y-22,14,21);R(g,'#ffe9b8',x+5,y-22,14,3);for(const a of[9,14])R(g,'#8a5a34',x+a,y-22,1,21);R(g,'#8a5a34',x+5,y-10,14,1);
+ for(let k=0;k<3;k++){R(g,O,x+4+k*5,y-24,6,10);R(g,c,x+5+k*5,y-23,4,8);R(g,'#ffffff40',x+5+k*5,y-23,4,1)}R(g,'#ffcf80aa',x+3,y,18,2);
+ if(!slim){R(g,O,x+24,y-21,w-28,13);R(g,'#ffc870',x+25,y-20,w-30,11);R(g,'#ffe9b8',x+25,y-20,w-30,3);for(let a=x+28;a<x+w-6;a+=4)R(g,'#8a5a34',a,y-20,1,11);R(g,'#8a5a34',x+25,y-15,w-30,1);R(g,O,x+24,y-7,w-28,5);for(let a=x+25;a<x+w-6;a+=4){R(g,'#2f6a44',a,y-6,3,3);R(g,'#6fb06a',a,y-6,2,1)}}
+ /* name board */
+ const s=Math.min(w-4,n.length*10+4);R(g,O,x+2,y-38,s+2,13);R(g,c,x+3,y-37,s,11);R(g,'#ffffff40',x+3,y-37,s,1);if(n.length*10<=w-6)hangul(R,g,n,x+5,y-37,'#fff4dc');
+ for(let k=0;k<2&&x+28+k*8<x+w;k++){const a=x+22+k*8;R(g,O,a-1,y-25,7,10);R(g,'#f0402c',a,y-24,5,8);R(g,'#ff9a70',a+1,y-23,1,6);R(g,'#ffe0a0',a+2,y-21,2,3);glow(g,'#ff6040',a,y-24,5,8,3)}
+ glow(g,'#ffb050',x+5,y-22,14,20,4);if(!slim)glow(g,'#ffb050',x+25,y-20,w-30,11,3)};
+/* a red street lamp with a paper lantern on a curved arm */
+const redLamp=(R,g,x,y)=>{x|=0;y|=0;R(g,'#0004',x-3,y-1,8,3);R(g,O,x-1,y-26,4,27);R(g,'#c8382c',x,y-26,2,26);R(g,'#ff7a5a',x,y-26,1,26);R(g,O,x-6,y-29,9,4);R(g,'#c8382c',x-5,y-28,7,2);R(g,O,x-11,y-33,9,14);R(g,'#c8382c',x-10,y-32,7,3);R(g,'#fff0d0',x-10,y-29,7,7);R(g,'#ffffff',x-9,y-28,2,5);R(g,'#c8382c',x-10,y-22,7,2);R(g,'#4a2a30',x-6,y-28,1,5);glow(g,'#ffd890',x-10,y-29,7,7,4)};
 /* a line of paper lanterns */
 const paper=(R,g,w,y0,sway)=>{for(let x=0;x<w;x+=4)R(g,O,x,y0+Math.round(Math.abs(Math.sin(x*.05))*6),4,1);for(let x=10;x<w;x+=21){const y=y0+Math.round(Math.abs(Math.sin(x*.05))*6)+1,c=(x/21|0)%3;R(g,O,x-4,y,9,10);R(g,['#f0402c','#fff0d0','#ff9ac0'][c],x-3,y+1,7,8);R(g,['#ff9a70','#ffffff','#ffd0e0'][c],x-2,y+2,2,6);R(g,O,x-2,y,5,1);R(g,O,x-2,y+9,5,1);glow(g,['#ff6040','#ffe0a0','#ff80b0'][c],x-3,y+1,7,8,3)}};
 const water=(R,g,x,y,w,h,q)=>{R(g,'#241d48',x,y,w,h);for(let i=0;i<w/5;i++){const a=x+q()*w,b=q()*h*.9;wash(R,g,['#ff90d8','#ffc8ee','#8fb0ff','#ffd98a'][i%4],a,y+2,1+q()*3|0,b,.3)}for(let i=0;i<w*h/60;i++)wash(R,g,'#c8a0f0',x+q()*w,y+q()*h,4,1,.35);R(g,'#8a80a8',x,y,w,1)};
@@ -359,12 +380,14 @@ Object.assign(BLOSSOM,{
   if(top){for(let i=0;i<ky-24;i+=3)R(g,['#2c1f58','#4a2a68','#7a3f70','#a85a68'][Math.min(3,i/(ky-24)*4|0)],0,i,w,3);for(const[a,b,c]of[[.08,24,.75],[.3,18,.5],[.52,30,.85],[.72,20,.6],[.9,28,.8]])tower(R,g,w*a,(ky-24)*(1-c),b,(ky-24)*c,q);for(let i=0;i<8;i++)T.push([w*(.01+i*.14),ky-(ky>56?24:14),i%2])}
   else if(ky>8)for(let i=0;i<7;i++)T.push([w*(.02+i*.16),ky+4,i%2]);
   pave(0,ky+(wide?0:H),wide?kx+W+30:w,wide?h:Math.min(low,66));if(wide&&!top)pave(kx+W,0,30,ky+4);
-  if(wide){ /* a canal walk: path beside the kitchen, then a hedge, water, and trees on the far bank */
-   const x=kx+W+30,b=Math.max(x+14,w-13);const v=top?ky+4:0;water(R,g,x,v,b-x,h-v,q);R(g,'#8a80a8',x,v,2,h);R(g,'#5c5878',x-2,v,2,h);R(g,'#2c4a3c',b,v,w-b,h);R(g,'#8a80a8',b,v,1,h);for(let y=v+10;y<h;y+=12)leafy(R,g,x-3,y,5,['#14202c','#2c4a3c','#4a7a48','#c8d060']);
-   for(let y=ky+62,i=0;y<h+30;y+=72,i++){if(w-kx-W>58)T.push([w-3,y,i%2]);for(let k=0;k<5;k++)wash(R,g,k%2?'#ffc0ec':'#e080d0',x+4,y-20+k*5,b-x-6,3,.22)}
-   if(kx>112||globalThis.dinersBelow)T.push([3,ky+36,1],[2,ky+160,0])}
+  const edge=frontAt(h,ky,H,74),alley=[];
+  if(wide){ /* an alley: a paved path, then shops with a cherry tree and a red lamp between each two */
+   const x=kx+W+30,v=top?ky+4:0,end=(edge??h+90)-4,sw=52;pave(x-1,v,w-x+1,h-v);R(g,'#3a3650',x-1,v,2,h-v);R(g,'#7a7698',x+1,v,1,h-v);
+   for(let y=top?ky+64:ky+50,i=q()*5|0;y<=end;y+=98,i++){alley.push([y,()=>alleyShop(R,g,x+5,y,sw,i)]);if(w-x>sw+26)alley.push([y,()=>alleyShop(R,g,x+5+sw+9,y,sw,i+2)]);
+    const u=y+47;if(u<=end){alley.push([u,()=>{for(let a=x+4;a<w+6;a+=9)leafy(R,g,a+4,u-4,5,['#14202c','#2c4a3c','#4a7a48','#c8d060']);R(g,'#4a4664',x+3,u+1,w-x,2)}],[u+.1,()=>litTree(R,g,x+27,u,i%2)],[u+.2,()=>redLamp(R,g,x+7,u+2)]);for(let a=x+27+46;a<w+14;a+=46)alley.push([u+.1,()=>litTree(R,g,a,u,(i+1)%2)])}}
+   leftCols(kx).forEach(([a,cw],c)=>{for(let y=top?ky+64:ky+50,i=c*2+1;y<=end;y+=98,i++){alley.push([y,()=>alleyShop(R,g,a,y,cw,i)]);const u=y+47;if(u<=end)alley.push([u,()=>{for(let b=a;b<a+cw-4;b+=9)leafy(R,g,b+4,u-4,5,['#14202c','#2c4a3c','#4a7a48','#c8d060']);R(g,'#4a4664',a,u+1,cw,2)}],[u+.1,()=>litTree(R,g,a+cw-26,u,i%2)],[u+.2,()=>{const X=a+cw-11;g.save();g.translate(2*X+2,0);g.scale(-1,1);redLamp(R,g,X,u+2);g.restore()}])}})}
   /* a koi canal along the bottom, behind a low hedge. In a tall window there is a terrace above it: trees, benches and lamps, each with space around it */
-  const edge=frontAt(h,ky,H,74);if(edge!=null){water(R,g,0,edge,w,h-edge,q);g.globalAlpha=.62;R(g,'#1d5a86',0,edge,w,h-edge);g.globalAlpha=.3;for(let y=edge+7;y<h;y+=9)for(let x=(y*7)%23;x<w;x+=37)R(g,'#8fd0f0',x,y,11,1);g.globalAlpha=1;R(g,'#8a80a8',0,edge-2,w,3);R(g,'#5c5878',0,edge+1,w,2);
+  if(edge!=null){water(R,g,0,edge,w,h-edge,q);g.globalAlpha=.62;R(g,'#1d5a86',0,edge,w,h-edge);g.globalAlpha=.3;for(let y=edge+7;y<h;y+=9)for(let x=(y*7)%23;x<w;x+=37)R(g,'#8fd0f0',x,y,11,1);g.globalAlpha=1;R(g,'#8a80a8',0,edge-2,w,3);R(g,'#5c5878',0,edge+1,w,2);
    for(let i=0;i<w/46;i++){const x=12+i*46+(i*17)%19,y=edge+9+(i*23)%Math.max(4,h-edge-16);R(g,'#1c3a3a',x-1,y,11,5);R(g,'#3f8a5a',x,y,9,4);R(g,'#7ac07a',x+1,y,5,1);R(g,'#1c3a3a',x+5,y+2,3,2);if(i%2){R(g,'#ff9ac8',x+2,y-2,4,3);R(g,'#ffe0f0',x+3,y-2,2,1)}}}
   if(!globalThis.dinersBelow&&wide&&low>118){const x1=kx+W+4,y=ky+H+56,bench=(a,b)=>{a|=0;b|=0;R(g,'#0004',a,b,30,3);R(g,O,a,b-12,30,5);R(g,'#c8843c',a+1,b-11,28,3);R(g,O,a,b-6,30,5);R(g,'#e8b06a',a+1,b-5,28,3);R(g,O,a+3,b-2,3,4);R(g,O,a+24,b-2,3,4)};
    const n=Math.max(2,Math.round(x1/150));for(let i=0;i<n;i++){const a=x1*(i+.5)/n;T.push([a,y,i%2]);if(i<n-1){const m=x1*(i+1)/n;bench(m-15,y-2);later.push([m+24,y])}}}
@@ -372,11 +395,9 @@ Object.assign(BLOSSOM,{
   for(let i=0;i<w*h/500;i++)R(g,q()<.6?'#e89ad0':'#ffd0f0',q()*w,q()*h,2,1);
   T.sort((a,b)=>a[1]-b[1]).forEach(a=>litTree(R,g,a[0],a[1],a[2]));
   if(ky>8){const y=top?ky-11:ky+12,n=Math.max(3,Math.floor(w/92)),e=wide?w-70:w;paper(R,g,w,ky>70?ky-70:1);if(ky>100)paper(R,g,w,ky-94);for(let i=0;i<n;i++)stall(R,g,e*(i+.5)/n-23,y,i)}
-  for(const[a,b]of later)lamp(R,g,a,b);if(wide){lamp(R,g,kx+W+27,ky+46);lamp(R,g,kx+W+27,ky+190)}else if(edge!=null)lamp(R,g,ox0(w),edge-4)},
+  alley.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());for(const[a,b]of later)lamp(R,g,a,b);if(!wide&&edge!=null)lamp(R,g,ox0(w),edge-4)},
  ambient(R,g,w,h,kx,ky,W,H,now){const wide=kx>44,low=h-ky-H,ripple=(x,y,a,b,n)=>{if(a>8&&b>4)for(let i=0;i<n;i++)wash(R,g,'#ffd8f4',x+(i*43+now/130)%(a-5),y+(i*17)%b+Math.sin(now/700+i),5,1,.6)};
   if(ky>34)for(let i=0;i<(w>330?5:3);i++){const r=i%2,x=(now/(42+i*7)+i*97)%(w+40)-20;POCHA.walk?.(g,r?w-x:x,ky-1-r*2,r?1:2,(i*3+2)%8,Math.floor(now/150)+i)}
-  if(wide){ripple(kx+W+33,ky>34?ky+8:4,w-kx-W-48,h-(ky>34?ky+12:8),14);
-  }
   const edge=frontAt(h,ky,H,74);if(edge!=null){ripple(0,edge+5,w,h-edge-8,16);const B=h-edge,n=Math.max(4,Math.floor(w/58));
    /* koi, seen from above, each keeping to its own depth */
    for(let i=0;i<n;i++){const r=i%2,L=w+40,s=(now/(58+i%4*14)+i*L/n)%L-20,x=Math.round(r?w-s:s),y=Math.round(edge+10+(i*(B-20)/n)+Math.sin(now/900+i*2)*2),c=[['#ff7a3a','#ffffff'],['#ffffff','#ff5a3a'],['#ffb03a','#fff0c0'],['#f4f0ea','#2a2a34']][i%4],d=r?-1:1,f=Math.floor(now/170+i)%2;const p=(k,a,b,ww,hh)=>R(g,k,d>0?x+a:x-a-ww,y+b,ww,hh);

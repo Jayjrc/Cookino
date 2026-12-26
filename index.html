@@ -63,10 +63,11 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
    <div class="row"><label class="g" for="diff1">Difficulty<select id="diff1"></select></label><button class="plain" id="solo" style="flex:1.4;align-self:end">Cook alone</button></div>
    <p class="lab">Match with NPCs</p><div class="row"><button class="g" id="np1">1v1</button><button class="g" id="np2">2v2</button><button class="g" id="np3">3v3</button></div>
    <p class="lab">Online with friends</p>
+   <div class="row"><div class="g"><input id="own" maxlength="24" placeholder="Make your own room code (optional)" aria-label="Make your own room code (optional)" autocomplete="off" spellcheck="false"></div></div>
    <div class="row"><button class="g plain" id="mk1">New 1v1</button><button class="g plain" id="mk2">New 2v2</button><button class="g plain" id="mk3">New 3v3</button></div>
-   <div class="row"><div class="g"><input id="join" maxlength="4" placeholder="Room code" aria-label="Room code" autocomplete="off" spellcheck="false"></div><button class="plain" id="go">Join</button></div>
+   <div class="row"><div class="g"><input id="join" maxlength="24" placeholder="Friend’s room code" aria-label="Room code" autocomplete="off" spellcheck="false"></div><button class="plain" id="go">Join</button></div>
    <div id="open" class="row"></div>
-   <div class="row"><p class="note g" id="msg" role="status">Connecting to online rooms…</p><button class="plain sq" id="mus1">Music on</button></div>
+   <div class="row"><p class="note g" id="msg" role="status">Connecting to online rooms…</p><button class="plain sq" id="mus1">Music on</button><button class="plain sq" id="vol1" aria-expanded="false">Volume</button></div>
   </div>
   <div id="lobby" style="display:contents" hidden>
    <div class="row"><div class="g"><p class="note">Room code</p><p id="code"></p></div><button class="plain" id="copy">Copy invite link</button></div>
@@ -89,6 +90,17 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
  </section>
  <div class="stage"></div>
 </main>
+<section id="vol" role="group" aria-label="Volume" hidden>
+ <label for="vm">Music</label><input type="range" id="vm" min="0" max="100" step="5"><output id="vmo"></output><button class="plain sq" id="mus2">Music on</button>
+ <label for="vf">Effects</label><input type="range" id="vf" min="0" max="100" step="5"><output id="vfo"></output><button class="plain sq" id="mute">Effects on</button>
+ <button class="sq" id="vdone">Done</button>
+</section>
+<style>
+#vol{position:fixed;z-index:9;left:max(12px,env(safe-area-inset-left));bottom:14px;width:min(400px,calc(100vw - 24px));display:grid;grid-template-columns:auto 1fr 3ch auto;gap:10px 12px;align-items:center;padding:16px;background:var(--paper);border:4px solid var(--dark);border-radius:6px;box-shadow:0 6px 0 #0004;font-weight:600}
+#vol.play{left:auto;right:12px;bottom:68px}#vol output{text-align:right;font-weight:400}#vol .sq{white-space:nowrap}#vdone{grid-column:1/-1}
+#vol input{width:100%;height:32px;margin:0;padding:0;border:0;background:none;accent-color:var(--red);cursor:pointer}
+@media(max-width:1000px){#vol.play{bottom:112px}}
+</style>
 
 <style>
 #hud{position:fixed;inset:0;display:flex;flex-direction:column;padding:12px;gap:8px;pointer-events:none}#hud button{pointer-events:auto}
@@ -129,7 +141,7 @@ li em{font-style:normal;color:#fff;font-size:11px;font-weight:700;border-radius:
 #smenu .d3{display:grid;grid-template-columns:30px 1fr auto;gap:4px;align-items:center;text-align:left;font-size:14px;line-height:1.05;padding:3px 0;border:0;background:none;border-radius:0}#smenu .d3 img{height:26px;margin:0}
 #recipe{padding:8px;text-align:center;line-height:1.15;max-height:calc(100vh - 430px);overflow:hidden}#recipe img{height:42px;display:block;margin:0 auto 2px}#recb{display:none}
 @media(max-width:999px){#side{display:contents}#pick{position:absolute;left:8px;top:8px;width:calc(100% - 318px);max-width:470px;grid-template-columns:repeat(3,1fr) auto}#pick button{height:58px;grid-template-columns:26px 1fr;grid-template-rows:auto auto;font-size:12px;gap:0 3px;padding:1px 3px;overflow:hidden}#pick button i{position:absolute;left:0;top:0;font-size:11px}#pick button{position:relative}#pick button img{width:26px;height:24px;grid-row:1/3}#thirst{grid-template-columns:20px;justify-items:center;font-size:12px;padding:2px 4px}#thirst b{display:block}#thirst span{display:none}#recipe{display:none;position:absolute;top:170px;width:min(330px,calc(100% - 40px));right:50%;transform:translateX(50%);z-index:3;max-height:none}#recipe.open{display:block}#recb{display:block}}
-@media(max-width:640px){#mute,#gui,#mus2{display:none}}
+@media(max-width:640px){#gui{display:none}}
 #touch{display:none}
 @media(max-width:999px){#tickets{display:none}#top{min-height:58px}#sign{display:flex;align-items:center;gap:12px;padding:5px 12px;margin-left:auto}.pts{margin:0}#hud .stage{margin:0 0 -4px}#bot{height:44px}.keys{position:absolute;left:12px;top:14px;max-width:calc(100% - 330px);font-size:13px;line-height:1.55;padding:4px 8px;top:8px}#top{min-height:62px}}
 @media(max-width:999px){.keys{display:none!important}}@media(max-width:640px){#pick{width:calc(100% - 175px)}#pick button span,#thirst span{display:none}#pick button{grid-template-columns:1fr;justify-items:center}#sign{gap:6px}#course{display:none}}
@@ -147,7 +159,7 @@ li em{font-style:normal;color:#fff;font-size:11px;font-weight:700;border-radius:
  <div id="touch"><div id="stick"><div id="nub"></div></div><div id="pads"><button id="bd" class="plain">Dash</button><button id="bw" class="plain">Cook</button><button id="bg">Grab</button></div></div>
  <div id="tip" role="status"></div>
  <div class="panel" id="call" aria-hidden="true" hidden></div>
- <div id="bot"><div class="keys"><kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab and serve <kbd>F</kbd>chop, cook, drinks <kbd>Q</kbd>switch <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipe</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="mus2">Music on</button><button class="plain sq" id="mute">Sound on</button><button class="plain sq" id="exit">Leave</button></div></div>
+ <div id="bot"><div class="keys"><kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab and serve <kbd>F</kbd>chop, cook, drinks <kbd>Q</kbd>switch <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipe</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="vol2" aria-expanded="false">Volume</button><button class="plain sq" id="exit">Leave</button></div></div>
  <div id="big"></div>
  <div class="panel" id="splash" hidden><h1 id="sname"></h1><p id="splace"></p><div id="smenu"></div><p id="show"><b id="smode"></b> Harder dishes take more work and score more. Switch your <span id="swap">dish</span> with <kbd>Q</kbd>. <kbd>E</kbd>grabs and serves. <kbd>F</kbd>chops, cooks and makes drinks.<br><b>Points:</b> the dish, plus up to half again for good cooking, plus extra for quick service and streaks. Drinks are small extras.</p></div>
  <div id="side"><div id="pick" role="group" aria-label="Dish to make"></div><div class="panel" id="recipe" aria-label="Recipe"></div></div>
@@ -478,15 +490,16 @@ let guide=saved.g!==0;
 const after=n=>n%3+1,turnOf=[0,1,2,3].map(i=>int(arr(saved.t,4)[i]??1+Math.floor(Math.random()*3),1,3)); /* what plays next: Filipino, Korean, Japanese, menu */
 const takeTrack=i=>{const n=turnOf[i];turnOf[i]=after(n);save();return n};
 let menuTune=1;
-const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf}))}catch{}};
+const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,a:[volM,volF]}))}catch{}};
 const nick=v=>(typeof v==='string'?v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,12):'')||'Chef';
 const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(S?.gm===2?role:pick),ac:pend.slice(-8)});
 function peers(){
  const own=asMe||mine(),L=!room?[{id:'solo',me:true,p:own}]:room.peers().filter(p=>p.kind==='viewer').map(p=>({id:p.peer,me:p.sameTab,p:p.sameTab?own:p.presence||{}})).filter(p=>(p.me||p.p.v===1)&&!isNpc(p.id));
  L.push(...bots.map(b=>({id:b.id,me:false,p:npcP(b)})));if(asBot)for(const p of L)p.me=p.id===asBot;return L}
+let born=0; /* when this player opened the room, or 0 for someone who joined */
 function publish(force){
  if(!room)return;const now=performance.now();if(!force&&now-sendT<(S&&S.ph!=='l'?70:250))return;sendT=now;
- const p=mine();if(host&&S){S.q++;p.g=pack(S)}else p.g=null;room.presence(p).catch(()=>{});
+ const p=mine();if(host&&S){S.q++;p.g=pack(S)}else p.g=null;p.hs=host&&born?born:null;room.presence(p).catch(()=>{});
  root.presence({v:1,rm:host&&S&&S.ph==='l'?code:null,n:p.n,md:S?S.md:2}).catch(()=>{})}
 
 let netT=performance.now();
@@ -495,9 +508,9 @@ function step(){
  const ps=peers(),by=new Map(ps.map(p=>[p.id,p]));
  if(room){const m=ps.find(p=>p.me);if(m)meId=m.id;
   /* follow the newest host */
-  let best=null;for(const p of ps)if(!p.me&&p.p.g){const e=int(p.p.g.e,1,1e6);if(!best||e>best.e||(e===best.e&&p.id<best.id))best={e,id:p.id,g:p.p.g}}
+  let best=null;for(const p of ps)if(!p.me&&p.p.g){const e=int(p.p.g.e,1,1e6),hs=num(p.p.hs,0,1e15);if(!best||e>best.e||(e===best.e&&(hs<best.hs||(hs===best.hs&&p.id<best.id))))best={e,hs,id:p.id,g:p.p.g}}
   if(best){
-   if(host&&(best.e>S.e||(best.e===S.e&&best.id<meId)))host=false;
+   if(host&&(best.e>S.e||(best.e===S.e&&(best.hs<born||(best.hs===born&&best.id<meId))))){if(born&&Date.now()-born<60000){leave('Someone is already using the code '+code+'. Pick a different one.');return}host=false}
    if(!host){lastSeenHost=now;const q=best.id+best.g.q;if(q!==lastG){lastG=q;const n=unpack(best.g);if(n){const was=S;S=n;bots=n.B;TH=THEMES[S.th];CS=S.cs;GM=S.gm;const a=S.P[meId]?.a||0;pend=pend.filter(x=>x[0]>a);if(!was||was.ph!==S.ph)phase(was?.ph);for(const x of pend)act(S,meId,x[1],x[2],x[3])}}}}
   else if(!host&&now-lastSeenHost>(S?4500:25000)){
    if(!S){leave('Could not find that kitchen. Check the code, and ask the host to keep their page open.');return}
@@ -540,10 +553,11 @@ async function enter(c,make,md){
  if(!root){say('Online rooms are not available here. You can still cook alone or with NPCs.',1);return}
  save();say(make?'Opening the kitchen door…':'Looking for that kitchen. This can take up to 20 seconds…');
  try{room=await root.join('ck-'+c.toLowerCase())}catch(e){room=null;say('Could not reach that room. Try again in a moment.',1);return}
- code=c;joinT=Date.now();pend=[];lastG=0;team=make?0:-1;teamT=Date.now();lastSeenHost=performance.now();
+ code=c;joinT=Date.now();born=make?joinT:0;pend=[];lastG=0;team=make?0:-1;teamT=Date.now();lastSeenHost=performance.now();
  host=!!make;S=make?newState(md,mode1,1,undefined,[...pick1],game1):null;if(S){S.mm=menuTune;S.np=1}bots=[];if(make){mode='lobby';ui()}publish(true)}
 function leave(m){if(mode==='play'||mode==='end')menuTune=takeTrack(3);else if(S)menuTune=S.mm;closeGame();bots=[];const r=room;room=null;if(r)r.leave().catch(()=>{});if(root)root.presence({rm:null}).catch(()=>{});S=null;host=false;team=-1;pend=[];code='';meId='solo';mode='home';ui();say(m||'',!!m)}
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className='note'+(bad?' err':'')};
+const CODE=/^[A-Z0-9]{3,10}$/,tidy=v=>String(v).toUpperCase().replace(/[^A-Z0-9]/g,'');
 const newCode=()=>Array.from({length:4},()=>'BCDFGHJKMNPRSTVWXZ'[Math.random()*18|0]).join('');
 
 /* ───────── playing ───────── */
@@ -708,23 +722,26 @@ function tip(){
 /* sound */
 let ac;
 /* one soft note that can slide from one pitch to another */
-function note1(type,a,b,at,len,vol){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),t=ac.currentTime+at;o.type=type;f.type='lowpass';f.frequency.value=type==='sawtooth'?900:6000;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+len);g.gain.setValueAtTime(.0008,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.setValueAtTime(vol,t+len*.35);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.05)}
+function note1(type,a,b,at,len,vol){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter(),t=ac.currentTime+at;o.type=type;f.type='lowpass';f.frequency.value=type==='sawtooth'?900:6000;o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+len);g.gain.setValueAtTime(.0008,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.setValueAtTime(vol,t+len*.35);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(f).connect(g).connect(outF);o.start(t);o.stop(t+len+.05)}
 const CHIMES={order:[['sine',988,988,0,.16,.12],['sine',1319,1319,.11,.28,.12]],
  waiting:[['sine',1568,1560,0,.4,.17],['sine',1568,1560,.2,.5,.17],['sawtooth',210,250,.55,.16,.12],['sawtooth',210,170,.75,.26,.12]],
  cross:[['sine',1760,1750,0,.2,.2],['sine',1760,1750,.13,.2,.2],['sine',1760,1750,.26,.35,.2],['sawtooth',240,150,.5,.3,.2],['sawtooth',210,110,.85,.45,.22]],
  alarm:[['square',740,740,0,.1,.06],['square',988,988,.13,.14,.06]],
  left:[['sawtooth',330,300,0,.2,.16],['sawtooth',262,240,.22,.2,.16],['sawtooth',208,90,.44,.6,.18]]};
 const chime=n=>{if(sound&&ac&&ac.state==='running')CHIMES[n].forEach(c=>note1(...c))};
-function beep(f,d=.06){if(!sound||!ac)return;f.forEach((v,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type='square';o.frequency.value=v;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0008,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.7)})}
+function beep(f,d=.06){if(!sound||!ac)return;f.forEach((v,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type='square';o.frequency.value=v;g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.0008,t+d*1.6);o.connect(g).connect(outF);o.start(t);o.stop(t+d*1.7)})}
 /* effects from the Cookino jukebox, in sfx/ */
 /* sounds are in the music and sfx folders, or all beside this page if the folders were lost in an upload */
 let oneLevel=false;const getAudio=async p=>{const f=p.split('/').pop();if(oneLevel)return fetch(f);const a=await fetch(p);if(a.ok)return a;const b=await fetch(f);if(b.ok)oneLevel=true;return b};
 const fx=new Map();const clip=async n=>{if(!fx.has(n))fx.set(n,getAudio('sfx/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null));return fx.get(n)};
-async function sfx(n,v=.55){if(!sound||!ac)return;const b=await clip(n);if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(ac.destination);s.start()}
-let hum='',humS=null;async function hiss(n){if(n===hum)return;hum=n;if(humS){try{humS.stop()}catch{}humS=null}if(!n||!sound||!ac)return;const b=await clip(n);if(!b||hum!==n)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=.25;s.connect(g).connect(ac.destination);s.start();humS=s}
+async function sfx(n,v=.55){if(!sound||!ac)return;const b=await clip(n);if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(outF);s.start()}
+let hum='',humS=null;async function hiss(n){if(n===hum)return;hum=n;if(humS){try{humS.stop()}catch{}humS=null}if(!n||!sound||!ac)return;const b=await clip(n);if(!b||hum!==n)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=.25;s.connect(g).connect(outF);s.start();humS=s}
 addEventListener('click',e=>{if(e.target.closest?.('button')&&!e.target.closest('#game,#pads'))sfx('ui_tap',.4)});
 for(const t of['pointerdown','pointerup','click','touchend','keydown'])addEventListener(t,wake,true);
-function wake(){try{if(!ac){woke=performance.now();ac=new AudioContext();ac.onstatechange=musBtn;song()}if(ac.state!=='running')ac.resume().then(musBtn,()=>{})}catch{}}
+/* 80 on a slider is the normal loudness */
+let outM,outF,volM=int(arr(saved.a,2)[0]??80,0,100),volF=int(arr(saved.a,2)[1]??80,0,100);
+function levels(){if(ac)for(const[g,v]of[[outM,volM],[outF,volF]])g.gain.setTargetAtTime((v/80)**1.3,ac.currentTime,.03)}
+function wake(){try{if(!ac){woke=performance.now();ac=new AudioContext();outM=ac.createGain();outF=ac.createGain();outM.connect(ac.destination);outF.connect(ac.destination);levels();ac.onstatechange=musBtn;song()}if(ac.state!=='running')ac.resume().then(musBtn,()=>{})}catch{}}
 /* tracks from the Cookino jukebox, in music/. Only the last few stay in memory. */
 let woke=-1e9,musBad=false,playing='',wanted='';let voice=null;const tracks=new Map();
 async function song(){
@@ -732,7 +749,7 @@ async function song(){
  if(voice){const{s,g}=voice;voice=null;try{g.gain.setTargetAtTime(0,ac.currentTime,.15);s.stop(ac.currentTime+.9)}catch{}}
  if(!id)return;
  try{let b=tracks.get(id);if(!b){b=await ac.decodeAudioData(await(await getAudio('music/'+id+'.mp3')).arrayBuffer());tracks.set(id,b);if(tracks.size>3)tracks.delete(tracks.keys().next().value)}
-  if(playing!==id)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=!/^(winner|loser)/.test(id);g.gain.value=.7;s.connect(g).connect(ac.destination);s.start();voice={s,g};musBad=false;musBtn()}catch{if(playing===id){playing='';musBad=true;musBtn()}}}
+  if(playing!==id)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=!/^(winner|loser)/.test(id);g.gain.value=.7;s.connect(g).connect(outM);s.start();voice={s,g};musBad=false;musBtn()}catch{if(playing===id){playing='';musBad=true;musBtn()}}}
 function conduct(){
  const tune=S?S.tu:1;let w='v2/menu_'+(S?S.mm:menuTune);
  if(S&&mode==='play')w=S.ph==='b'?'presenting_'+tune:S.ph==='p'&&S.t<=15?'timer_'+tune:'v2/'+THEMES[S.th].kit+'_'+S.mu;
@@ -806,13 +823,14 @@ function dine(g,T,df,now,mark){
  seats.forEach((s,i)=>{
   const[x,y]=seatAt(i),q=s.st==='wait'?clamp(s.t,0,1):1,come=clamp((now-s.at)/900,0,1),leaving=s.st==='cross'?clamp((now-s.since-500)/1000,0,1):0,off=Math.round(((1-come)*(1-come)+leaving*leaving)*(beside?-56:i>1?Math.min(60,ox+KW+14-x-18):60*(i-1||1))),walk=come<1||leaving>0;
   const lit=mark===i+1||s.st==='coming';if(TH.pad)TH.pad(R,g,x,y);if(lit){const b=calm?0:Math.floor(now/200)%2;g.globalAlpha=.85;R(g,'#ffd84f',x-27-b,y-15-b,55+b*2,2);R(g,'#ffd84f',x-27-b,y+10+b,55+b*2,2);R(g,'#ffd84f',x-27-b,y-15-b,2,27+b*2);R(g,'#ffd84f',x+26+b,y-15-b,2,27+b*2);g.globalAlpha=1}TH.chairs(R,g,x,y,i);
+  const hide=beside&&walk&&ox>=98;if(hide){g.save();g.beginPath();g.rect(ox-78,0,9999,9999);g.clip()}
   for(const[a,d,k]of[[-18,2,0],[18,1,3]]){const beat=now/260+i*1.7+k,hop=calm||walk?0:s.st==='eat'?(Math.sin(beat*2)>0?1:0):s.st==='wait'&&q<.25?(Math.sin(beat*4)>.2?1:0):Math.sin(beat*.7+k)>.85?1:0,shake=!calm&&s.st==='wait'&&q<.25?(Math.floor(now/90+k)%2):0;
    chef(g,x+a+off+shake,y+2-hop,walk?((leaving>0)===(off>0)?2:1):d,walk&&!calm?1+Math.floor(now/110+k)%4:0,FOLK[(s.who*3+k*(1+s.who%2)+i)%FOLK.length],-1,'',false)}
-  TH.top(R,g,x,y,i);if(s.cup===2&&(s.st==='wait'||s.st==='coming'||s.st==='eat'))drinkArt(g,x-13,y-18);
+  if(hide)g.restore();TH.top(R,g,x,y,i);if(s.cup===2&&(s.st==='wait'||s.st==='coming'||s.st==='eat'))drinkArt(g,x-13,y-18);
   if(s.st==='eat'){const a=(now-s.since)/5200;if(a<.75)thing(g,PLATE+TH.menu[s.r].k,x-5,y-17);else plate(g,x-5,y-14);
    if(!calm)for(let k=0;k<3;k++){const u=((now-s.since)/1300+k/3)%1,hx=x-8+k*8+Math.sin(u*6+k)*2,hy=y-24-u*18;g.globalAlpha=1-u;R(g,'#7a1c30',hx-1,hy,5,3);R(g,'#7a1c30',hx,hy+3,3,1);R(g,'#ff6a88',hx-1,hy-1,2,3);R(g,'#ff6a88',hx+2,hy-1,2,3);R(g,'#ff6a88',hx,hy,3,3);R(g,'#ffc0cc',hx-1,hy-1,1,1);g.globalAlpha=1}}
   if(s.st==='coming'){R(g,'#43230f',x-8,y-36,17,13);R(g,'#d8f4b8',x-7,y-35,15,11);for(const[a,b]of[[-4,-29],[-3,-28],[-2,-27],[-1,-28],[0,-29],[1,-30],[2,-31],[3,-32]])R(g,'#3f8a2c',x+a,y+b,2,2)}
-  if(s.st==='cross')for(const a of[-18,18]){R(g,'#43230f',x+a+off-4,y-36,9,12);R(g,'#fffaf0',x+a+off-3,y-35,7,10);R(g,'#d8301f',x+a+off-1,y-34,3,5);R(g,'#d8301f',x+a+off-1,y-28,3,2)}
+  if(s.st==='cross')for(const a of[-18,18]){if(hide&&x+a+off<ox-72)continue;R(g,'#43230f',x+a+off-4,y-36,9,12);R(g,'#fffaf0',x+a+off-3,y-35,7,10);R(g,'#d8301f',x+a+off-1,y-34,3,5);R(g,'#d8301f',x+a+off-1,y-28,3,2)}
   /* what they ordered, and how much longer they will wait */
   if(s.st==='wait'&&come>=1&&mode!=='play'){const by=y-50+(calm?0:Math.round(Math.sin(now/420+i*2)*.6)),hot=q<.25&&Math.floor(now/220)%2,B='#43230f',bg=hot?'#ffd0c4':'#fffaf0';
    R(g,B,x-11,by,23,24);R(g,B,x-12,by+1,25,22);R(g,bg,x-11,by+1,23,22);R(g,B,x-3,by+24,7,1);R(g,bg,x-2,by+23,5,1);R(g,B,x-2,by+25,5,1);R(g,bg,x-1,by+24,3,1);R(g,B,x-1,by+26,3,1);
@@ -885,7 +903,7 @@ function results(){
  if(!right.children.length)right.append(el('p','note','Serve some dishes to earn awards.'));box.replaceChildren(t,right);$('card').scrollTop=0}
 let endAt=0,cue=0;const WIN=7.2,MVP=WIN+4.4,CARD=MVP+2.6;
 /* a burst of filtered noise, for drums, crashes, claps and crowds */
-let hush;function noise(at,len,vol,freq,q=1,type='bandpass',rise=.005){if(!hush){hush=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const a=hush.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+at;s.buffer=hush;s.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(.0008,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(rise,len*.8));g.gain.exponentialRampToValueAtTime(.0008,t+len);s.connect(f).connect(g).connect(ac.destination);s.start(t,Math.random());s.stop(t+len+.05)}
+let hush;function noise(at,len,vol,freq,q=1,type='bandpass',rise=.005){if(!hush){hush=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const a=hush.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=ac.currentTime+at;s.buffer=hush;s.loop=true;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(.0008,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(rise,len*.8));g.gain.exponentialRampToValueAtTime(.0008,t+len);s.connect(f).connect(g).connect(outF);s.start(t,Math.random());s.stop(t+len+.05)}
 const FX={
  step(){noise(0,.07,.14,260,1,'lowpass')},
  ahem(){note1('sawtooth',150,130,0,.13,.16);note1('sawtooth',175,105,.2,.26,.18)},
@@ -1224,10 +1242,10 @@ let lobKey='',openKey='';
 function menus(){
  conduct();
  if(mode==='end'&&S&&room){$('again').disabled=!host;$('again').textContent=host?'Back to lobby':'Waiting for the host'}
- if(mode==='home'&&root){const o=root.peers().filter(p=>!p.sameTab&&/^[B-Z]{4}$/.test(p.presence?.rm||'')).slice(0,4),k=o.map(p=>p.presence.rm+p.presence.n+p.presence.md).join();if(k!==openKey){openKey=k;$('open').replaceChildren(...o.map(p=>{const b=document.createElement('button');b.className='plain g';b.textContent=`Join ${nick(p.presence.n)}’s ${[1,2,3].includes(p.presence.md)?p.presence.md+'v'+p.presence.md:'game'}`;b.onclick=()=>enter(p.presence.rm);return b}))}}
+ if(mode==='home'&&root){const o=root.peers().filter(p=>!p.sameTab&&CODE.test(p.presence?.rm||'')).slice(0,4),k=o.map(p=>p.presence.rm+p.presence.n+p.presence.md).join();if(k!==openKey){openKey=k;$('open').replaceChildren(...o.map(p=>{const b=document.createElement('button');b.className='plain g';b.textContent=`Join ${nick(p.presence.n)}’s ${[1,2,3].includes(p.presence.md)?p.presence.md+'v'+p.presence.md:'game'}`;b.onclick=()=>enter(p.presence.rm);return b}))}}
  if(mode!=='lobby'||!S)return;
  const ps=peers(),k=JSON.stringify([code,S.np,S.md,S.df,S.gm,S.pk,host,S.P,ps.map(p=>[p.id,p.p.n,p.p.k])]);if(k===lobKey)return;lobKey=k;
- $('code').textContent=code;let n=[0,0];
+ $('code').textContent=code;$('code').style.cssText=code.length>7?'font-size:18px;letter-spacing:1px':code.length>4?'font-size:25px;letter-spacing:1px':'';let n=[0,0];
  for(const t of[0,1]){const m=ps.filter(p=>S.P[p.id]?.t===t);n[t]=m.length;$('s'+t).replaceChildren(...Array.from({length:S.md},(_,i)=>{const e=document.createElement('div');e.className='slot';if(m[i]){const q=new Image;q.src=faces[int(m[i].p.k,0,11)];q.alt='';e.append(q,nick(m[i].p.n)+(m[i].me?' (you)':''))}else e.textContent=S.np?'Open (NPC)':'Open spot';return e}));const on=S.P[meId]?.t===t;$('t'+t).disabled=on||m.length>=S.md;$('t'+t).textContent=on?'You’re in':m.length>=S.md?'Full':'Join'}
  $('hostopts').hidden=$('gm2').hidden=!host;gmBtns();S.pk.forEach((p,c)=>$('menu2'+c).value=p);$('diff2').value=S.df;$('start').hidden=!host;$('npcgo').hidden=!host;$('npcgo').textContent='NPCs fill empty spots: '+(S.np?'on':'off');$('size').textContent='Teams: '+S.md+'v'+S.md;$('start').disabled=!n[0]&&!n[1];$('start').textContent=S.np||n[0]&&n[1]?'Start cooking':'Start a test round';
  const need=S.md*2-n[0]-n[1];$('lmsg').textContent=!host?S.pk.map((p,c)=>COURSE[c]+': '+(p<0?'surprise':CUISINE[p])).join('. ')+'. '+MODES[S.gm][0]+', '+DIFF[S.df].n.toLowerCase()+'. '+MODES[S.gm][1]+' The host starts the round.':!n[0]&&!n[1]?'Pick a team to start.':S.np&&need>0?'NPCs will take the open spots. A friend who joins later takes an NPC’s place.':!n[0]||!n[1]?'The other team is empty. You can still start a test round, and friends can join mid-round.':need?`${need} open spot${need>1?'s':''}. You can start short-handed; friends can join mid-round.`:'Both kitchens are full. Ready!'}
@@ -1241,8 +1259,8 @@ const faces=LOOK.map((_,i)=>face(i));
 faces.forEach((f,i)=>{const b=document.createElement('button');b.className='plain';b.id='look'+i;b.setAttribute('aria-pressed',i===look);const q=new Image;q.src=f;q.alt='';b.append(q,CHEF[i]);b.title=CHEF[i]+', made from '+LOOK[i].of;b.setAttribute('aria-label',b.title);b.onclick=()=>{look=i;save();[...$('looks').children].forEach((e,j)=>e.setAttribute('aria-pressed',j===i));whois()};$('looks').append(b)});
 const whois=()=>$('who').textContent=CHEF[look]+' is made from '+LOOK[look].of+'.';whois();
 $('name').onchange=save;
-$('mk1').onclick=()=>enter(newCode(),true,1);$('mk2').onclick=()=>enter(newCode(),true,2);$('mk3').onclick=()=>enter(newCode(),true,3);
-const tryJoin=()=>{const c=$('join').value.toUpperCase().replace(/[^A-Z]/g,'');c.length===4?enter(c):say('Room codes have 4 letters.',1)};
+const make=n=>{const c=tidy($('own').value);if($('own').value.trim()&&!CODE.test(c)){say('Your room code needs 3 to 10 letters or numbers.',1);return}enter(c||newCode(),true,n)};for(const n of[1,2,3])$('mk'+n).onclick=()=>make(n);
+const tryJoin=()=>{const c=tidy($('join').value);CODE.test(c)?enter(c):say('Room codes have 3 to 10 letters or numbers.',1)};
 $('go').onclick=tryJoin;$('join').onkeydown=e=>{if(e.key==='Enter')tryJoin()};
 $('solo').onclick=()=>{save();solo(0)};for(const n of[1,2,3])$('np'+n).onclick=()=>{save();solo(n)};$('leave').onclick=()=>leave();$('quit').onclick=()=>leave();$('exit').onclick=()=>leave();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+'#'+code);$('copy').textContent='Copied'}catch{$('copy').textContent='Code: '+code}setTimeout(()=>$('copy').textContent='Copy invite link',1500)};
@@ -1252,10 +1270,17 @@ $('start').onclick=start;
 $('npcgo').onclick=()=>{if(host&&S)S.np=S.np?0:1};
 $('again').onclick=()=>{if(!host)return;if(!room)return solo();const n=newState(S.md,S.df,1,S.mx,S.pk,S.gm);n.e=S.e;n.q=S.q;n.P=S.P;n.mm=menuTune=takeTrack(3);n.np=S.np;for(const b of bots)delete n.P[b.id];bots=[];S=n;phase('e');publish(true)};
 menuTune=takeTrack(3);
-const mute=()=>$('mute').textContent=sound?'Sound on':'Sound off';mute();$('mute').onclick=()=>{sound=!sound;mute();save();$('world').focus({preventScroll:true})};
+const mute=()=>$('mute').textContent=sound?'Effects on':'Effects off';mute();$('mute').onclick=()=>{sound=!sound;if(sound&&!volF)volF=80;if(!sound)hiss('');mute();vols();save()};
+/* the volume panel: open it from the start screen or during a match */
+function vols(){$('vm').value=volM;$('vf').value=volF;$('vmo').textContent=volM;$('vfo').textContent=volF;levels()}vols();
+const volume=on=>{$('vol').hidden=!on;$('vol').className=mode==='play'?'play':'';for(const i of['vol1','vol2'])$(i).setAttribute('aria-expanded',on);if(on)$('vm').focus();else if(mode==='play')$('world').focus({preventScroll:true})};
+$('vol1').onclick=$('vol2').onclick=()=>volume($('vol').hidden);$('vdone').onclick=()=>volume(false);
+addEventListener('pointerdown',e=>{if(!$('vol').hidden&&!e.target.closest('#vol,#vol1,#vol2'))volume(false)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('vol').hidden)volume(false)});
+$('vm').oninput=()=>{volM=+$('vm').value;if(volM&&!musOn){musOn=true;musBtn();song()}vols();save()};
+$('vf').oninput=()=>{volF=+$('vf').value;if(volF&&!sound){sound=true;mute()}vols();save()};$('vf').onchange=()=>sfx('correct');
 
 function musBtn(){for(const i of['mus1','mus2'])$(i).textContent=!musOn?'Music off':musBad?'Music: try again':ac&&ac.state==='running'?'Music on':'Start music'}musBtn();
-for(const i of['mus1','mus2'])$(i).onclick=()=>{const t=$(i).textContent;if(/^(Start|Music: try)/.test(t)){musOn=true;musBad=false}else if(!(performance.now()-woke<600))musOn=!musOn;musBtn();save();song();if(mode==='play')$('world').focus({preventScroll:true})};
+for(const i of['mus1','mus2'])$(i).onclick=()=>{const t=$(i).textContent;if(/^(Start|Music: try)/.test(t)){musOn=true;musBad=false}else if(!(performance.now()-woke<600))musOn=!musOn;if(musOn&&!volM){volM=80;vols()}musBtn();save();song()};
 
 const guiBtn=()=>$('gui').textContent=guide?'Guide on':'Guide off';guiBtn();$('gui').onclick=()=>{guide=!guide;guiBtn();save();$('world').focus({preventScroll:true})};
 $('recb').onclick=()=>{$('recipe').classList.toggle('open');$('world').focus({preventScroll:true})};
@@ -1263,7 +1288,7 @@ $('recb').onclick=()=>{$('recipe').classList.toggle('open');$('world').focus({pr
 /* go by the key's place on the board, so Caps Lock and other alphabets still work; accented Latin layouts keep their letters */
 const keyOf=e=>{const k=e.key.toLowerCase();return/^[a-z]$/.test(k)||!/^Key[A-Z]$/.test(e.code||'')?k:e.code.slice(3).toLowerCase()};
 const bind={e:grab,' ':grab,f:chop,k:chop,shift:rush,q:toggle,1:()=>choose(0),2:()=>choose(1),3:()=>choose(2)};
-addEventListener('keydown',e=>{if(mode!=='play'||e.ctrlKey||e.metaKey)return;wake();const k=keyOf(e);if(G&&!(e.target.tagName==='BUTTON'&&(k===' '||k==='enter'))){if(k!=='tab')e.preventDefault();if(!e.repeat)gameKey(k);return}if(/^(arrow|[wasdefkq123 ]$|shift)/.test(k))e.preventDefault();if(!e.repeat)bind[k]?.();keys.add(k)});
+addEventListener('keydown',e=>{if(mode!=='play'||e.ctrlKey||e.metaKey||(e.target.type==='range'&&/^(Arrow|Home|End|Page|Tab)/.test(e.key)))return;wake();const k=keyOf(e);if(G&&!(e.target.tagName==='BUTTON'&&(k===' '||k==='enter'))){if(k!=='tab')e.preventDefault();if(!e.repeat)gameKey(k);return}if(/^(arrow|[wasdefkq123 ]$|shift)/.test(k))e.preventDefault();if(!e.repeat)bind[k]?.();keys.add(k)});
 addEventListener('pointerdown',skip);addEventListener('keydown',e=>{if(!e.repeat)skip()});
 addEventListener('keyup',e=>{const k=keyOf(e);keys.delete(k);if('ef k'.includes(k))release()});addEventListener('blur',()=>{keys.clear();release()});
 {const s=$('stick'),n=$('nub');let id=null;const set=(x,y)=>{stick.x=x;stick.y=y;n.style.transform=`translate(${x*38}px,${y*38}px)`};
@@ -1275,8 +1300,8 @@ try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessag
 setInterval(menus,200);
 const boot=d=>{ui();requestAnimationFrame(frame);
  let ok=0;setTimeout(()=>{if(!ok)say('Online rooms don’t work in this browser. You can still cook alone or with NPCs.')},8000);
- const got=async r=>{if(!r)return;ok=1;root=r;say('');{const c=location.hash.slice(1).toUpperCase();if(/^[B-Z]{4}$/.test(c)){$('join').value=c;say('You’re invited! Type your name, then press Join.');$('join').scrollIntoView({block:'center'})}}root.onPeers(()=>{},()=>{root=null;leave('The online connection ended. Reload to try again.')});
-  if(typeof d?.code==='string'&&/^[B-Z]{4}$/.test(d.code)&&mode==='home'){await enter(d.code,d.host,d.md);team=d.team;teamT=Date.now()}};
+ const got=async r=>{if(!r)return;ok=1;root=r;say('');{const c=location.hash.slice(1).toUpperCase();if(CODE.test(c)){$('join').value=c;say('You’re invited! Type your name, then press Join.');$('join').scrollIntoView({block:'center'})}}root.onPeers(()=>{},()=>{root=null;leave('The online connection ended. Reload to try again.')});
+  if(typeof d?.code==='string'&&CODE.test(d.code)&&mode==='home'){await enter(d.code,d.host,d.md);team=d.team;teamT=Date.now()}};
  Promise.resolve(window.claude?.use?.('room')).then(got).catch(()=>{})};
 window.claude?.hot?.snapshot?.(()=>({code,host,team,md:S?.md||2}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
