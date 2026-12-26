@@ -73,6 +73,7 @@ const FOODS={
  miso:['miso','tub','#c98a3e','#8a5620','#f0c07a'],
  starch:['starch','bag','#f8f4ea','#c4b89c','#ffffff'],
  broth:['broth','bottle','#c98a3e','#8a5a22','#f2c88a'],
+ squid:['squid','squid','#f0b8a8','#a8604c','#fff0e8',1],
  octopus:['octopus','octopus','#d8607a','#98304a','#ffaaba',1],
  sauce:['sauce','bottle','#5c2c18','#341408','#9a5a38'],
  roastpork:['roast pork','meat','#b8685a','#7c3a30','#f0b8a4',1],
@@ -287,10 +288,10 @@ const FIESTA={
   R(g,c,0,16,W,3);R(g,d,0,18,W,1);R(g,'#4a2c16',0,19,W,2);
   R(g,'#4a2c16',12,0,58,15);R(g,'#7a4a26',13,1,56,13);R(g,'#94602f',13,1,56,1);hangul(R,g,'MABUHAY',18,3,'#ffd84f');
   R(g,'#4a2c16',W-70,0,58,15);R(g,'#7ab8b0',W-69,1,56,13);R(g,'#a4d8d0',W-69,1,56,1);hangul(R,g,'KAIN NA!',W-65,3,'#fff3cf')},
- floorArt(R,g,X,Y,W,H){ /* worn paint and court lines */
-  const L='#f4ead0';R(g,'#e0a850',X+16,Y+48,40,64);R(g,'#e0a850',X+W-56,Y+48,40,64);for(let i=0;i<140;i++){const a=i*53%W,b=i*37%H;R(g,i%3?'#ffffff12':'#0000000d',X+a,Y+b,5+i%6,2)}
-  for(const x of[16,W-56]){R(g,L,X+x,Y+48,40,1);R(g,L,X+x,Y+111,40,1);R(g,L,X+(x===16?55:W-56),Y+48,1,64)}
-  R(g,L,X+W/2,Y+16,1,H-32);for(let a=0;a<200;a++){const t=a/200*Math.PI*2;R(g,L,X+W/2+Math.cos(t)*27,Y+92+Math.sin(t)*25,1,1);R(g,L,X+W/2+Math.cos(t)*26,Y+92+Math.sin(t)*24,1,1)}},
+ floorArt(R,g,X,Y,W,H,farm){ /* worn paint and court lines. The Farm kitchen is all blue */
+  const L='#f4ead0';if(!farm){R(g,'#e0a850',X+16,Y+48,40,64);R(g,'#e0a850',X+W-56,Y+48,40,64)}for(let i=0;i<140;i++){const a=i*53%W,b=i*37%H;R(g,i%3?'#ffffff12':'#0000000d',X+a,Y+b,5+i%6,2)}
+  if(!farm)for(const x of[16,W-56]){R(g,L,X+x,Y+48,40,1);R(g,L,X+x,Y+111,40,1);R(g,L,X+(x===16?55:W-56),Y+48,1,64)}
+  if(!farm)R(g,L,X+W/2,Y+16,1,H-32);if(!farm)for(let a=0;a<200;a++){const t=a/200*Math.PI*2;R(g,L,X+W/2+Math.cos(t)*27,Y+92+Math.sin(t)*25,1,1);R(g,L,X+W/2+Math.cos(t)*26,Y+92+Math.sin(t)*24,1,1)}},
  decor(R,g,X,Y,W){
   /* lime wall, woven bamboo, orange wall */
   R(g,'#b8c04a',X,Y-32,92,28);for(let i=0;i<24;i++)R(g,'#a4ac3c',X+i*4,Y-32+(i%3)*9,3,1);
@@ -599,9 +600,9 @@ const MENUS=[
   ['Ginataang bilo-bilo','2','bowl','f2,1,10,3 w3,1,2,2 w8,2,2,2 u6,1,2,1 U5,3,2,1 e10,1,2,1'],
   ['Leche flan','4','plate','o2,1,10,6 b3,2,8,1 y3,3,8,2 Y3,5,8,1 t1,6,12,1 c4,3,3,1']],
  drink:{n:'Tsokolate',cup:'mug',c:['#7a4226','#4e2612','#b87848'],art:'b4,1,6,2 c5,1,3,1',act:[['pour','Pour the hot chocolate'],['beat','Froth it with the batirol','whisk']]}},
-{kit:'korean',c:0,ing:{C:'cucumber',S:'chilisauce',F:'fishcake',K:'skewers',T:'ricecakes',N:'scallion',B:'batter',Y:'soydip',R:'rice',W:'seaweed',A:'carrot',E:'egg'},
+{kit:'korean',c:0,ing:{C:'cucumber',S:'chilisauce',F:'fishcake',K:'skewers',T:'ricecakes',N:'scallion',Q:'squid',B:'batter',Y:'soydip',R:'rice',W:'seaweed',A:'carrot',E:'egg'},
  out:{1:['eomuk skewers','sticks','#e8c07a','#a8743a','#fff0c8','Simmer the skewers'],2:['tteokbokki','mound','#e0442c','#9c2214','#ff9a70','Stir in the chili sauce'],3:['pajeon','ball','#e3b04e','#a8702a','#8fc452','Fry the pancake'],4:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],5:['fried carrot','chopped','#f08a30','#b85212','#ffc070','Fry the carrot'],6:['fried egg','friedegg','#ffffff','#e0dccf','#ffc93a','Fry the egg']},
- O:{FK:'1',Tfn:'2',R:'4'},N:{nb:'3',a:'5',E:'6'},
+ O:{FK:'1',Tfn:'2',R:'4'},N:{nqb:'3',a:'5',E:'6'},
  dish:[['Oi-muchim','cS','plate','o2,1,10,6 G3,2,3,2 l4,2,1,1 G7,2,3,2 l8,2,1,1 G4,4,3,2 l5,4,1,1 G8,4,3,2 l9,4,1,1 r6,3,1,1 r10,3,1,1 r3,5,1,1'],
   ['Eomuk skewers','1','bowl','m2,1,10,3 t3,-2,1,5 t7,-3,1,6 t10,-2,1,5 c2,-1,3,1 Y2,0,3,1 c2,1,3,1 c6,-2,3,1 Y6,-1,3,1 c6,0,3,2 c9,-1,3,1 Y9,0,3,1 c9,1,3,1'],
   ['Tteokbokki','2','plate','o1,1,12,6 R2,2,10,4 r2,2,10,2 n3,2,4,1 S5,3,4,1 n8,4,3,1 c9,2,2,2 g4,4,1,1 g7,2,1,1'],
@@ -674,6 +675,7 @@ const SPRITES={
  sticks:['...3..3.3.','.o3oo3oo3o','.o1oo1oo1o','.o3oo3oo3o','.o1oo1oo1o','.o2oo2oo2o','..k..k..k.','..k..k..k.','..K..K..K.'],
  bottle:['....oo....','...o33o...','...o22o...','..o1111o..','..o3111o..','..owwwwo..','..owwwwo..','..o3112o..','..o1122o..','..oooooo..'],
  pod:['........o.','......oo1o','....oo131o','..oo1311o.','.o13112oo.','o13112o...','o1122o....','.oooo.....'],
+ squid:['....oo....','...o31o...','..o3111o..','..o1111o..','...oxxo...','..o1111o..','.o1o11o1o.','.oo.oo.oo.'],
  octopus:['...oooo...','..o3311o..','.o331111o.','.o1x11x1o.','.o111111o.','o11o11o11o','o2oo2oo2oo','.oo.oo.oo.'],
  eggplant:['.......gg.','.....oogG.','....o31go.','...o3111o.','..o31112o.','.o311112o.','.o11122o..','..oooo....'],
  meat:['..ooooooo.','.o3333333o','o31111311o','o13331111o','o11111331o','o2111111o.','.oo2222o..','...oooo...'],
