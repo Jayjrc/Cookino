@@ -33,7 +33,7 @@ const FOODS={
  cabbage:['cabbage','cabbage','#a9d96c','#6da53c','#dcf5b0',1],
  batter:['batter','tub','#f6df9c','#c79a45','#fff3cf','whisk'],
  shrimp:['shrimp','shrimp','#f79a78','#cf5f45','#ffd2bd',1],
- sweetpotato:['sweet potato','root','#c0607a','#8b3a55','#e79aad',1],
+ sweetpotato:['sweet potato','spud','#c0607a','#8b3a55','#e79aad',1],
  ricenoodles:['rice noodles','bundle','#f3efe2','#cfc6ad','#ffffff'],
  riceballs:['rice balls','beans','#fbf8f0','#cfc5b4','#ffffff','shape'],
  coconut:['coconut milk','carton','#fff8ea','#8a5a34','#e9d3b0'],
@@ -82,7 +82,7 @@ const FOODS={
  syrup:['syrup','bottle','#e8344a','#a01428','#ff96a4'],
  mochi:['mochi','ball','#fbeef0','#dcb4c0','#ffffff','shape'],
  agar:['agar','carton','#d8f0f6','#6fb2c8','#ffffff'],
- fruit:['orange','round','#ff9a2e','#cc6410','#ffd08a',1],
+ fruit:['orange','citrus','#ff9a2e','#cc6410','#ffd08a',1],
  soyglaze:['soy glaze','bottle','#8a4a1c','#54280a','#c88848']};
 
 /* ───────── Korean kitchen: a pocha tent on a neon street at night ─────────
@@ -601,7 +601,7 @@ const MENUS=[
   ['Leche flan','4','plate','o2,1,10,6 b3,2,8,1 y3,3,8,2 Y3,5,8,1 t1,6,12,1 c4,3,3,1']],
  drink:{n:'Tsokolate',cup:'mug',c:['#7a4226','#4e2612','#b87848'],art:'b4,1,6,2 c5,1,3,1',act:[['pour','Pour the hot chocolate'],['beat','Froth it with the batirol','whisk']]}},
 {kit:'korean',c:0,ing:{C:'cucumber',S:'chilisauce',F:'fishcake',K:'skewers',T:'ricecakes',N:'scallion',Q:'squid',B:'batter',Y:'soydip',R:'rice',W:'seaweed',A:'carrot',E:'egg'},
- out:{1:['eomuk skewers','sticks','#e8c07a','#a8743a','#fff0c8','Simmer the skewers'],2:['tteokbokki','mound','#e0442c','#9c2214','#ff9a70','Stir in the chili sauce'],3:['pajeon','ball','#e3b04e','#a8702a','#8fc452','Fry the pancake'],4:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],5:['fried carrot','chopped','#f08a30','#b85212','#ffc070','Fry the carrot'],6:['fried egg','friedegg','#ffffff','#e0dccf','#ffc93a','Fry the egg']},
+ out:{1:['eomuk skewers','sticks','#e8c07a','#a8743a','#fff0c8','Simmer the skewers'],2:['tteokbokki','mound','#e0442c','#9c2214','#ff9a70','Stir in the chili sauce'],3:['pajeon','ball','#e3b04e','#a8702a','#8fc452','Fry the pancake'],4:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],5:['fried carrot','chopped','#f08a30','#b85212','#ffc070','Fry the carrot'],6:['egg strips','block','#ffd45a','#d89a20','#fff0a8','Roll the egg']},
  O:{FK:'1',Tfn:'2',R:'4'},N:{nqb:'3',a:'5',E:'6'},
  dish:[['Oi-muchim','cS','plate','o2,1,10,6 G3,2,3,2 l4,2,1,1 G7,2,3,2 l8,2,1,1 G4,4,3,2 l5,4,1,1 G8,4,3,2 l9,4,1,1 r6,3,1,1 r10,3,1,1 r3,5,1,1'],
   ['Eomuk skewers','1','bowl','m2,1,10,3 t3,-2,1,5 t7,-3,1,6 t10,-2,1,5 c2,-1,3,1 Y2,0,3,1 c2,1,3,1 c6,-2,3,1 Y6,-1,3,1 c6,0,3,2 c9,-1,3,1 Y9,0,3,1 c9,1,3,1'],
@@ -682,6 +682,8 @@ const SPRITES={
  carrot:['.......gg.','.....ggGg.','...oo1Gg..','..o1111og.','..o1211o..','.o1111o...','.o121o....','o11oo.....','ooo.......'],
  bulb:['....oo....','....o3o...','...o31o...','..o3112o..','.o311212o.','.o311212o.','.o211212o.','..oooooo..'],
  bag:['..o.oo.o..','..oo11oo..','...o22o...','..o3111o..','.o311111o.','.o122221o.','.o122221o.','.o211112o.','..oooooo..'],
+ spud:['..........','...ooooo..','.oo33111o.','o13111112o','o11111122o','.oo11122o.','...ooooo..','..........'],
+ citrus:['....gg....','..oooooo..','.o131111o.','o13311111o','o13111112o','o11111112o','.o111122o.','..oooooo..'],
  root:['.......oo.','.....oo1o.','...oo311o.','..o31121o.','.o311112o.','.o11211o..','.o2112o...','..oooo....'],
  cucumber:['.......oo.','.....oo12o','...oo3112o','..o31321o.','.o313112o.','o313112o..','o11122o...','.ooooo....'],
  banana:['.......oo.','.......o2o','......o11o','.o...o311o','o3ooo311o.','o1333112o.','.o11122o..','..ooooo...'],
