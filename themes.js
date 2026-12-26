@@ -175,11 +175,11 @@ const japanSide=(R,g,x0,x1,y0,end,seed,dir,tree)=>{
  if(x1-x0<18)return;const lit=(c,x,y,w,h)=>glow(g,c,x,y,w,h,3),near=dir<0?x1:x0,A=[];
  const row=(y,s)=>y<=end&&A.push([y,()=>streetRow(R,g,x0,x1,y,JTOWN,s,dir,lit)]),fur=(y,L,s)=>y<=end&&A.push([y,()=>furnish(R,g,x0,x1,y,L,s,dir,lit)]);
  row(y0,seed);fur(y0+25,[['vend',17],['vend',16],['bike',26],['board',13],['pot',12],['bench',28]],seed*2);
- row(y0+92,seed+4);
- A.push([y0+118,()=>{if(y0+118>end)return;R(g,'#5a5470',x0,y0+113,x1-x0,2);furnish(R,g,x0,x1,y0+118,[['board',13],[(x,y)=>FURN.pole(R,g,x,y),12],['bike',26],['post',13],['vend',17],['pot',12]],seed+1,dir,lit)}]);
+ const river=globalThis.farmLand&&dir>0;if(!river)row(y0+92,seed+4);
+ if(!river)A.push([y0+118,()=>{if(y0+118>end)return;R(g,'#5a5470',x0,y0+113,x1-x0,2);furnish(R,g,x0,x1,y0+118,[['board',13],[(x,y)=>FURN.pole(R,g,x,y),12],['bike',26],['post',13],['vend',17],['pot',12]],seed+1,dir,lit)}]);
  if(y0+140<=end){const y=Math.min(end,y0+146);A.push([y,()=>furnish(R,g,x0,x1,y,[[(x,y)=>tree(x,y,x&1),34],['bench',28],[(x,y)=>torii(R,g,x,y,lit),46],[(x,y)=>tree(x,y,x&1),36]],0,dir,lit)])}
  row(y0+210,seed+8);fur(y0+232,[['bike',26],['vend',17],['pot',12],['board',13]],seed);
- A.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());if(x1-x0>60)wires(R,g,x0,x1,y0+48)};
+ A.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());if(x1-x0>60&&!river)wires(R,g,x0,x1,y0+48)};
 const POCHA={
  frame:['#17171f','#24242e','#3a3a48'],plainWall:true,
  roof(R,g,W,c,d){ /* striped awning in the team colour, over a white light bar */
@@ -503,7 +503,7 @@ Object.assign(BLOSSOM,{
   if(wide){ /* an alley: a paved path, then shops with a cherry tree and a red lamp between each two */
    const x=kx+W+30,v=top?ky+4:0,end=(edge??h+90)-4,sw=52;pave(x-1,v,w-x+1,h-v);globalThis.farmGround?.(g);
    {const s=q()*7|0,tree=(a,b,k)=>litTree(R,g,a,b,k),Z=leftEdge(kx),y0=top?ky+60:ky+46,t0=top?ky+2:0,H2=Math.min(h,(edge??h)-2);
-    alley.push([-9,()=>japanSide(R,g,x+7,w,y0,end,s,1,tree)]);for(const u of[y0+30])if(u<=end)alley.push([u,()=>redLamp(R,g,x+7,u)]);
+    alley.push([-9,()=>japanSide(R,g,x+7,w,y0,end,s,1,tree)]);for(const u of[y0+30])if(u<=end&&!globalThis.farmLand)alley.push([u,()=>redLamp(R,g,x+7,u)]);
     if(Z>17){alley.push([-10,()=>{for(let y=t0+58;y<H2-6;y+=92){R(g,'#2a2638',Z-20,y,11,6);R(g,'#6a6680',Z-19,y+1,9,4);R(g,'#2a2638',Z-17,y+2,5,1)}}],[-8,()=>japanSide(R,g,0,Z-(Z<60?5:8),y0,end,s+2,-1,tree)])}}
 }
   /* a koi canal along the bottom, behind a low hedge. In a tall window there is a terrace above it: trees, benches and lamps, each with space around it */
