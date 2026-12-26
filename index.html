@@ -55,6 +55,9 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
 #home details{border:3px solid var(--dark);border-radius:4px;padding:7px 12px;background:#fff6dc}#home summary{cursor:pointer;font-weight:600}#home details .row,#home details input{margin-top:8px}#home .lab{margin-bottom:-6px}
 #stn{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:4;display:flex;align-items:center;gap:16px;padding:12px 24px 12px 16px;border:6px solid;border-radius:10px;background:#fff8e6;box-shadow:0 0 0 4px var(--dark),0 8px 0 4px #0004;pointer-events:none;animation:pop .25s}#stn[hidden]{display:none}#stn img{height:112px;image-rendering:pixelated}#stn div{display:grid;line-height:1.1}#stn small{font-size:18px;font-weight:600;color:#7a4a22}#stn b{font-size:46px}#stn span{font-size:18px}
 #pick .stb{grid-template-columns:auto 42px 1fr auto!important;min-height:44px!important}#pick .stb img{height:36px!important;width:42px!important;image-rendering:pixelated}#pick .stb span{font-size:16px;font-weight:700}#pick .stb u{font-size:13px;font-weight:600;color:var(--ink)}#pick .stb[aria-pressed=true]{outline:3px solid #fff;outline-offset:-1px}
+#tip.busy{z-index:6}#tip.busy .now,#tip.busy .htag,#tip.busy:not(.has){display:none!important}
+#tip:not(.busy) .dn,#tip.busy .sn{display:none}
+.rn{display:grid;justify-items:center;gap:4px;text-align:center;padding:10px;border:4px solid var(--dark);border-radius:6px;background:#ffe27a}.rn p{font-size:18px;font-weight:600}.rn #code{font-size:58px!important;letter-spacing:6px!important}.rn #code.long{font-size:34px!important;letter-spacing:2px!important}.rn small{font-size:14.5px}
 #here{padding:8px 10px;border:3px solid var(--dark);border-radius:4px;background:#e6f4d0;font-weight:600;line-height:1.25}#here.new{background:#ffd84f;animation:pop .3s ease-out}.slot.open{opacity:.6;font-style:italic}#code{font-size:38px;line-height:1;font-weight:700;letter-spacing:3px}
 .score{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px;border:3px solid var(--dark);border-radius:4px;background:#ffd97a}.score.b{background:#b5cdf6}.score strong{font-size:38px;line-height:1}
 @media(min-width:821px){#menu>.stage{position:sticky;top:0;height:calc(100vh - 48px);align-self:start}}
@@ -83,14 +86,12 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
    <div class="sc" id="sc2" hidden>
     <div class="hd"><button class="plain back" aria-label="Back">‹ Back</button><h2>Play online</h2></div>
     <button class="plain me1" id="mychef2"></button>
-    <p class="lab">Join a friend</p>
-    <div class="row"><div class="g"><input id="join" maxlength="24" placeholder="Friend’s room code" aria-label="Room code" autocomplete="off" spellcheck="false"></div><button id="go">Join</button></div>
+    <button class="big1" id="mk"><b>Create own room</b><small>You get a room number to give your friends</small></button>
+    <p class="lab">Join a room</p>
+    <div class="row"><div class="g"><input id="join" maxlength="24" placeholder="Room number" aria-label="Room number" autocomplete="off" spellcheck="false"></div><button id="go">Join</button></div>
     <div id="open" class="row"></div>
-    <p class="lab">Or make a room</p>
-    <div class="row"><button class="g" id="mk1">1v1</button><button class="g" id="mk2">2v2</button><button class="g" id="mk3">3v3</button></div>
-    <details><summary>Use my own room code</summary><input id="own" maxlength="24" placeholder="3 to 10 letters or numbers" aria-label="Make your own room code (optional)" autocomplete="off" spellcheck="false"></details>
     <button class="plain teach" id="teach2"><span><b>Teach me how to play first</b><small>A short practice, then you go to the room</small></span><i>Off</i></button>
-    <p class="note">You choose the mode, difficulty and cuisines in the room.</p>
+    <details><summary>Pick my own room name</summary><input id="own" maxlength="24" placeholder="3 to 10 letters or numbers" aria-label="Make your own room name (optional)" autocomplete="off" spellcheck="false"></details>
    </div>
    <div class="sc" id="sc3" hidden>
     <div class="hd"><button class="plain back" aria-label="Back">‹ Back</button><h2>Your chef</h2></div>
@@ -102,7 +103,7 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
    <button id="solo" hidden></button><button id="learn" hidden></button>
   </div>
   <div id="lobby" style="display:contents" hidden>
-   <div class="row"><div class="g"><p class="note">Room code</p><p id="code"></p></div><button class="plain" id="copy">Copy invite link</button></div>
+   <div class="rn"><p>Your room number</p><p id="code"></p><small>Friends press Play online, then Join a room, and type this number.</small><button class="plain" id="copy">Copy invite link</button></div>
    <div class="teams">
     <div class="team"><b>Sunflower</b><div id="s0" style="display:contents"></div><button id="t0">Join</button></div>
     <div class="team b"><b>Blueberry</b><div id="s1" style="display:contents"></div><button id="t1">Join</button></div>
@@ -707,7 +708,7 @@ const shelfBg={},capital=t=>t.replace(/^./,c=>c.toUpperCase());
 function larderUI(){
  const b=$('larder');if(!LD){b.hidden=true;return}const p=S?.P[meId];if(mode!=='play'||!p||S.ph!=='p'||p.h)return closeLarder();
  const h=LD.h,T=S.T[p.t],want=hint?.ing&&homeOf(hint.ing)===h?hint.ing:'',ks=homeKeys(h),k=JSON.stringify([TH.no,h,ks.map(q=>T.pn[slots().indexOf(q)]||0),want,ldMsg,ks.some(q=>!(T.pn[slots().indexOf(q)]>0))?Math.ceil(T.rs):0]);if(k===ldKey)return;ldKey=k;b.hidden=false;
- const list=ks.map(q=>{const n=T.pn[slots().indexOf(q)]||0;return{q,n,name:capital(nameOf(q)),pic:shelfPic(q),glow:q===want,note:n?n+' left':'Out: '+Math.max(1,Math.ceil(T.rs))+'s'}}).concat(extras(h).map(x=>({x,n:2+x.n.length%2,name:capital(x.n),pic:x.pic??=extraPic(x),note:(2+x.n.length%2)+' left'})));
+ const list=ks.map(q=>{const n=T.pn[slots().indexOf(q)]||0;return{q,n,name:capital(nameOf(q)),pic:shelfPic(q),glow:glowOn()&&q===want,note:n?n+' left':'Out: '+Math.max(1,Math.ceil(T.rs))+'s'}}).concat(extras(h).map(x=>({x,n:2+x.n.length%2,name:capital(x.n),pic:x.pic??=extraPic(x),note:(2+x.n.length%2)+' left'})));
  list.sort((a,b)=>rng(TH.no*13+a.name.length*5+a.name.charCodeAt(2))-rng(TH.no*13+b.name.length*5+b.name.charCodeAt(2)));
  const top=el('div','lh');top.append(el('b','',HOMES[h][0]),el('span',ldMsg?'bad':'',ldMsg||(want?(coarse()?'Tap':'Click')+' the '+nameOf(want)+' for your '+dishNow().n:(coarse()?'Tap':'Click')+' the food your dish needs')));
  const x=el('button','plain',coarse()?'Close':'Close (E)');x.onclick=closeLarder;
@@ -893,12 +894,12 @@ let pick=0,auto=true,chosen=false,game1=OPENMODES.includes(saved.o)?saved.o:OPEN
 let team=-1,teamT=0,joinT=0,seq=0,pend=[],lastQ=-1,lastG=0,lastSeenHost=0,sendT=0;
 const me={x:136,y:122,d:0,m:0,w:-1},pos=new Map(),gone=new Map();
 $('name').value=typeof saved.n==='string'?saved.n.slice(0,12):'';
-let guide=saved.g!==0;
+let guide=saved.gl===1;
 /* music takes turns: each cuisine, and the menu, moves on to its next track of three every time it comes up. The first one ever is random */
 const after=n=>n%3+1,turnOf=[0,1,2,3].map(i=>int(arr(saved.t,4)[i]??1+Math.floor(Math.random()*3),1,3)); /* what plays next: Filipino, Korean, Japanese, menu */
 const takeTrack=i=>{const n=turnOf[i];turnOf[i]=after(n);save();return n};
 let menuTune=1;
-const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,z:sizeN,l:teach?0:1,a:[volM,volF]}))}catch{}};
+const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,z:sizeN,gl:guide?1:0,l:teach?0:1,a:[volM,volF]}))}catch{}};
 const nick=v=>(typeof v==='string'?v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,12):'')||'Chef';
 const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(STN()?role:pick),nx:hint?.st??-1,hl:helpR,hp:performance.now()<helpT?1:0,tj:G&&G.need&&!G.over?G.st:-1,hd:G&&(G.t==='grip'&&G.hold||G.t==='duo'&&G.kind==='grip')?G.st:-1,dj:G&&G.t==='duo'?[G.kind==='grip'?1:0,r2(G.T),G.own.join(''),G.tr]:null,ac:pend.slice(-8)});
 function peers(){
@@ -966,7 +967,7 @@ async function enter(c,make,md){
 function leave(m){if(mode==='play'||mode==='end')menuTune=takeTrack(3);else if(S)menuTune=S.mm;closeGame();bots=[];const r=room;room=null;if(r)r.leave().catch(()=>{});if(root)root.presence({rm:null}).catch(()=>{});S=null;host=false;team=-1;pend=[];code='';meId='solo';mode='home';ui();say(m||'',!!m)}
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').className='note'+(bad?' err':'')};
 const CODE=/^[A-Z0-9]{3,10}$/,tidy=v=>String(v).toUpperCase().replace(/[^A-Z0-9]/g,'');
-const newCode=()=>Array.from({length:4},()=>'BCDFGHJKMNPRSTVWXZ'[Math.random()*18|0]).join('');
+const newCode=()=>String(Math.floor(10000+Math.random()*90000));
 
 /* ───────── playing ───────── */
 const keys=new Set(),stick={x:0,y:0};let dash=0,dashCd=0,note='',noteT=0,target=-1;
@@ -1885,14 +1886,14 @@ function checks(r,T,t){const C=cooks(r),K=T.k,held=Object.values(S.P).filter(p=>
  for(const{ty,c,d}of C){for(const x of c)if(!digit(x))part(x,d);out.push([d,TH.out[d].say,cooked(d,1),ty==='O'?'Boil':'Fry'])}for(const x of r.k)if(!digit(x))part(x);if(r.k.length>1)out.push([PLATE+r.k,'Put it all on the plating table',items.includes(PLATE+r.k),'Plate']);out.push(['V','Serve it',false,'Serve']);return out}
 let topKey='';
 function topBar(T,v,goal,ord){
- $('tip').style.visibility=G?'hidden':'';const e=$('tip'),here=document.hasFocus()||coarse(),on=S.ph==='p'&&S.P[meId],h=on&&here&&!G?hint:null,far=h&&farSide(h),tb=ord?tableOf(ord):0;let txt,pic='',tag='';
- if(!here)txt='Click the game to use your keyboard';else if(!on){const keep=noteT;noteT=0;txt=tip()[1];noteT=keep}else if(G)return;else if(h){txt=far&&!h.kd?'Go to '+(h.side?'the cooking side':'the prep side'):h.txt.replace(/^Bring over/,'Pick up');pic=hintPic(h)}else txt=ord?'Make '+goal.n+' for table '+tb:'Get ready for the next order';
- {const m=h&&/^Help (.+?): (.)(.*)$/.exec(txt),hs=h&&h.st>=0?h.hs>=0?h.hs:helpSeat():-1;if(m)txt=m[2].toUpperCase()+m[3];if(hs>=0&&hs!==role&&STN()){const q=atSeat(hs)[0];tag='Helping '+(q?short(q):'out')+seatName(hs)}}const L=h&&goal&&ord&&guideOn()?checks(goal,T,v):[],cur=L.findIndex(q=>!q[2]),k=JSON.stringify([txt,tag,pic.length,h?.pic,goal?.n,tb,L.map(q=>q[2]?1:0),cur,TH.no]);if(k===topKey)return;topKey=k;
- const now=el('div','now');if(pic){const p=new Image;p.src=pic;p.alt='';now.append(p)}now.append(el('b','',txt));e.className=h?'lead':'';e.replaceChildren(...(tag?[el('span','htag',tag)]:[]),now);
- if(L.length){const c=el('div','ck');c.append(el('span','nm',goal.n+(tb?', table '+tb:'')));L.forEach(([x,t,d,w],i)=>{const s=el('i',(d?'ok':'')+(i===cur?' cur':''));s.title=t;{const p=new Image;p.src=bigIcon(x==='V'?PLATE+goal.k:x);p.alt=t;s.append(p,el('u','',w))}c.append(s)});e.append(c)}
+ const e=$('tip');e.classList.toggle('busy',!!G);const here=document.hasFocus()||coarse(),on=S.ph==='p'&&S.P[meId],h=on&&here&&!G&&glowOn()?hint:null,far=h&&farSide(h),tb=ord?tableOf(ord):0;let txt,pic='',tag='';
+ if(!here)txt='Click the game to use your keyboard';else if(!on){const keep=noteT;noteT=0;txt=tip()[1];noteT=keep}else if(G)return;else if(h){txt=far&&!h.kd?'Go to '+(h.side?'the cooking side':'the prep side'):h.txt.replace(/^Bring over/,'Pick up');pic=hintPic(h)}else if(ord){txt=goal.n+', table '+tb;pic=bigIcon(PLATE+goal.k)}else txt='Get ready for the next order';
+ {const m=h&&/^Help (.+?): (.)(.*)$/.exec(txt),hs=h&&h.st>=0?h.hs>=0?h.hs:helpSeat():-1;if(m)txt=m[2].toUpperCase()+m[3];if(hs>=0&&hs!==role&&STN()){const q=atSeat(hs)[0];tag='Helping '+(q?short(q):'out')+seatName(hs)}}const L=on&&goal&&ord&&guideOn()?checks(goal,T,v):[],cur=L.findIndex(q=>!q[2]),k=JSON.stringify([txt,tag,pic.length,h?.pic,goal?.n,tb,L.map(q=>q[2]?1:0),cur,TH.no]);if(k===topKey)return;topKey=k;
+ const now=el('div','now');if(pic){const p=new Image;p.src=pic;p.alt='';now.append(p)}now.append(el('b','',txt));e.className=(h?'lead':'')+(L.length?' has':'');e.replaceChildren(...(tag?[el('span','htag',tag)]:[]),now);
+ if(L.length){const c=el('div','ck');c.append(el('span','nm'+(h?'':' dn'),goal.n+(tb?', table '+tb:'')));if(!h&&cur>=0)c.append(el('span','nm sn','Step '+(cur+1)+' of '+L.length));L.forEach(([x,t,d,w],i)=>{const s=el('i',(d?'ok':'')+(i===cur?' cur':''));s.title=t;{const p=new Image;p.src=bigIcon(x==='V'?PLATE+goal.k:x);p.alt=t;s.append(p,el('u','',w))}c.append(s)});e.append(c)}
  tipSpot()}
 /* the target glows, and a ring spreads from it so that it is easy to find. If it is in the other half, the door glows instead */
-function glowSpot(now){if(!hint||hint.st<0||G)return;let st=hint.st;if(farSide(hint)){st=-1;for(let y=0;y<MH;y++)if(at(WALL,y)==='|')st=y*MW+WALL;if(st<0)return}
+function glowSpot(now){if(!glowOn()||!hint||hint.st<0||G)return;let st=hint.st;if(farSide(hint)){st=-1;for(let y=0;y<MH;y++)if(at(WALL,y)==='|')st=y*MW+WALL;if(st<0)return}
  const fr=S.gm===3&&'RG'.includes(at(st%MW,Math.floor(st/MW))),[s1,w1,h1]=S.gm===3&&(fr||crate(at(st%MW,Math.floor(st/MW))))?spotBox(st):[st,1,1],bd=S.gm===3&&!fr&&wild(crate(at(st%MW,Math.floor(st/MW))))?.[0]==='crop'?bedAt(s1%MW,Math.floor(s1/MW)):[0,0],X=(ox+OX+s1%MW*16+bd[0]+(bd[0]?1.5:0))*hi,Y=(oy+OY+Math.floor(s1/MW)*16-(fr?20:bd[0]?1:3)+bd[1])*hi,w=w1*16*hi,h=(fr?36:h1*16+2)*hi,b=calm?.6:.5+.5*Math.sin(now/210);cx.save();cx.lineJoin='round';
  for(const[p,a]of[[5,.16],[3.4,.24],[2,.4]]){cx.globalAlpha=a*(.6+b*.4);cx.strokeStyle='#ffe23a';cx.lineWidth=p*2*hi;cx.strokeRect(X,Y,w,h)}cx.globalAlpha=1;cx.strokeStyle='#43230f';cx.lineWidth=3.2*hi;cx.strokeRect(X,Y,w,h);cx.strokeStyle=b>.5?'#ffffff':'#ffe23a';cx.lineWidth=1.7*hi;cx.strokeRect(X,Y,w,h);
  if(!calm){const u=now/1300%1;cx.globalAlpha=(1-u)*.8;cx.strokeStyle='#fff3a0';cx.lineWidth=1.6*hi;const r=u*17*hi;cx.strokeRect(X-r,Y-r,w+r*2,h+r*2)}cx.restore()}
@@ -1990,7 +1991,7 @@ function duty(){
  const o=T.f?{st:T.f[0],key:'F',txt:'Fire! Put it out',kd:10}:q?{st:q.p.tj,key:'F',txt:'Two-chef job! Help '+short(q),kd:9}:null;
  if(!o||L.some(m=>o.kd===10?m.p.w===o.st||T.f[1]<3&&m.p.nx===o.st&&m.id<meId:m.p.w===o.st&&m.id!==q.id))return null;
  if(p.h)return null;return{...o,side:SPLIT()?o.st%MW>WALL?0:o.st%MW<WALL?1:undefined:undefined}}
-const guideOn=()=>S.tut?tut?.i>2:guide&&S.df<2,farSide=h=>!!h&&h.side!=null&&SPLIT()&&h.side!==sideOf(me.x);
+const guideOn=()=>S.tut?tut?.i>2:true,glowOn=()=>S?.tut?true:guide,farSide=h=>!!h&&h.side!=null&&SPLIT()&&h.side!==sideOf(me.x);
 /* the guide for Normal: your own dish first. If that is covered, it finds something useful on a teammate's dish */
 function guideNow(){
  const p=S.P[meId];if(S.gm!==1||!p||S.ph!=='p'){helpR=-1;return coach()}
@@ -2226,7 +2227,7 @@ function signs(put){
  const T0=S.T[S.P[meId]?.t||0],rs=GM===2||FST()?T0.o.map(o=>TH.menu[o.r]):[dishNow()],Cs=rs.flatMap(cooks),hot=new Set(['V','R','G',...Cs.map(c=>c.ty)]);if(rs.some(r=>r.k.length>1))hot.add('P');if([...rs.map(r=>r.k),...Cs.map(c=>c.c)].some(k=>/[a-z]/.test(k)))hot.add('B');if(T0.o.some(o=>o.w===1))hot.add('D');if(S.P[meId]?.h===BURNT)hot.add('X');if(S.P[meId]?.h)hot.add('=');const show=(o,c)=>S.ph!=='p'||(c?mine.has(c):hot.has(o.ty))||target>=0&&(target===o.st||at(target%MW,Math.floor(target/MW))===o.ty)||hint?.st===o.st;
  const mine=new Set((GM===2||FST()?S.T[S.P[meId]?.t||0].o.map(o=>TH.menu[o.r]).flatMap(steps):steps(dishNow())).filter(k=>k.length===1).map(k=>k.toUpperCase()));let last=null;
  for(const o of stations()){const cr=crate(o.ty);if(`~^"'`.includes(o.ty)||o.ty==='='&&SPLIT()&&(o.y>1||o.x!==WALL))continue;if(!cr&&!SIGN[o.ty]||o.ty==='V'&&o.x===0||!show(o,cr))continue;if((!cr||GM===3)&&(at(o.x-1,o.y)===o.ty||at(o.x,o.y+1)===o.ty))continue;
-  let w=1;if(!cr||GM===3)while(at(o.x+w,o.y)===o.ty)w++;const t=cr?(GM===3&&wild(cr)?gSign(cr):nameOf(cr)):SIGN[o.ty],edge=o.x===0||o.x===MW-1||at(o.x,o.y-1)===o.ty,under=o.y>0&&o.y<MH-1&&!edge&&at(o.x,o.y+1)!=='.',quiet=false,lit=hint&&hint.st>=0&&(cr?hint.st===o.st:at(hint.st%MW,Math.floor(hint.st/MW))===o.ty&&Math.abs(hint.st%MW-o.x)<=w&&Math.abs(Math.floor(hint.st/MW)-o.y)<3);
+  let w=1;if(!cr||GM===3)while(at(o.x+w,o.y)===o.ty)w++;const t=cr?(GM===3&&wild(cr)?gSign(cr):nameOf(cr)):SIGN[o.ty],edge=o.x===0||o.x===MW-1||at(o.x,o.y-1)===o.ty,under=o.y>0&&o.y<MH-1&&!edge&&at(o.x,o.y+1)!=='.',quiet=false,lit=glowOn()&&hint&&hint.st>=0&&(cr?hint.st===o.st:at(hint.st%MW,Math.floor(hint.st/MW))===o.ty&&Math.abs(hint.st%MW-o.x)<=w&&Math.abs(Math.floor(hint.st/MW)-o.y)<3);
   /* names along the back wall sit at two heights when they would touch */
   let y=o.ty==='D'&&SPLIT()?o.y*16:edge?o.y*16+18:o.y===0?-13:under?o.y*16-10:o.y*16+14;if('RG'.includes(o.ty))y=-26;const x=OX+o.x*16+8*w,half=t.length*1.55+4;if(o.y===0){if(last&&x-half<last.x+last.half&&!last.up){y-=11;last={x,half,up:1}}else last={x,half,up:0}}
   put(t[0].toUpperCase()+t.slice(1),x,OY+y,lit,cr&&!lit&&!quiet&&!mine.has(cr))}}
@@ -2287,7 +2288,7 @@ function menus(){
  if(mode==='home'&&root){const o=root.peers().filter(p=>!p.sameTab&&CODE.test(p.presence?.rm||'')).slice(0,4),k=o.map(p=>p.presence.rm+p.presence.n+p.presence.md).join();if(k!==openKey){openKey=k;$('open').replaceChildren(...o.map(p=>{const b=document.createElement('button');b.className='plain g';b.textContent=`Join ${nick(p.presence.n)}’s ${[1,2,3].includes(p.presence.md)?p.presence.md+'v'+p.presence.md:'game'}`;b.onclick=()=>withPractice(()=>enter(p.presence.rm));return b}))}}
  if(mode!=='lobby'||!S){lobbyIn=null;return}
  const ps=peers();whoCame(ps);const k=JSON.stringify([code,S.tk,S.np,S.md,S.df,S.gm,S.pk,host,S.P,ps.map(p=>[p.id,p.p.n,p.p.k])]);if(k===lobKey)return;lobKey=k;
- $('code').textContent=code;$('code').style.cssText=code.length>7?'font-size:18px;letter-spacing:1px':code.length>4?'font-size:25px;letter-spacing:1px':'';let n=[0,0];
+ $('code').textContent=code;$('code').classList.toggle('long',code.length>6);$('code').style.cssText=code.length>7?'font-size:18px;letter-spacing:1px':code.length>4?'font-size:25px;letter-spacing:1px':'';let n=[0,0];
  for(const t of[0,1]){const m=ps.filter(p=>S.P[p.id]?.t===t);n[t]=m.length;$('s'+t).replaceChildren(...Array.from({length:S.md},(_,i)=>{const e=document.createElement('div');e.className='slot';if(m[i]){const q=new Image;q.src=faces[int(m[i].p.k,0,11)];q.alt='';e.append(q,nick(m[i].p.n)+(m[i].me?' (you)':''))}else{e.textContent=S.np?'Waiting… or NPC':'Waiting…';e.classList.add('open')}return e}));const on=S.P[meId]?.t===t;$('t'+t).disabled=on||m.length>=S.md;$('t'+t).textContent=on?'You’re in':m.length>=S.md?'Full':'Join'}
  $('hostopts').hidden=$('gm2').hidden=!host;gmBtns();S.pk.forEach((p,c)=>$('menu2'+c).value=p);$('diff2').value=S.df;$('start').hidden=!host;$('npcgo').hidden=!host;$('talkgo').hidden=!host||S.gm!==1||S.md<2;$('talkgo').textContent='Voice chat mode: '+(S.tk?'on':'off');$('npcgo').textContent='NPCs fill spots: '+(S.np?'on':'off');$('size').textContent='Teams: '+S.md+'v'+S.md;$('start').disabled=!n[0]&&!n[1];$('start').textContent=S.np||n[0]&&n[1]?'Start cooking':'Start a test round';
  const need=S.md*2-n[0]-n[1];$('lmsg').textContent=!host?S.pk.map((p,c)=>COURSE[c]+': '+(p<0?'surprise':CUISINE[p])).join('. ')+'. '+MODES[S.gm][0]+', '+DIFF[S.df].n.toLowerCase()+'. '+MODES[S.gm][1]+(S.tk&&S.gm===1&&S.md>1?' Voice chat mode is on: nothing shows what teammates are doing, and everyone trades sides once in a stage.':'')+' The host starts the round.':!n[0]&&!n[1]?'Pick a team to start.':S.np&&need>0?'NPCs will take the open spots. A friend who joins later takes an NPC’s place.':!n[0]||!n[1]?'The other team is empty. You can still start a test round, and friends can join mid-round.':need?`${need} open spot${need>1?'s':''}. You can start short-handed; friends can join mid-round.`:'Both kitchens are full. Ready!'}
@@ -2301,7 +2302,7 @@ const faces=LOOK.map((_,i)=>face(i));
 faces.forEach((f,i)=>{const b=document.createElement('button');b.className='plain';b.id='look'+i;b.setAttribute('aria-pressed',i===look);const q=new Image;q.src=f;q.alt='';b.append(q,CHEF[i]);b.title=CHEF[i]+', made from '+LOOK[i].of;b.setAttribute('aria-label',b.title);b.onclick=()=>{look=i;save();setTimeout(menuBits);[...$('looks').children].forEach((e,j)=>e.setAttribute('aria-pressed',j===i));whois()};$('looks').append(b)});
 const whois=()=>$('who').textContent=CHEF[look]+' is made from '+LOOK[look].of+'.';whois();
 $('name').onchange=save;
-const make=n=>{if(teach)return withPractice(()=>make(n));const c=tidy($('own').value);if($('own').value.trim()&&!CODE.test(c)){say('Your room code needs 3 to 10 letters or numbers.',1);return}enter(c||newCode(),true,n)};for(const n of[1,2,3])$('mk'+n).onclick=()=>make(n);
+const make=n=>{if(teach)return withPractice(()=>make(n));const c=tidy($('own').value);if($('own').value.trim()&&!CODE.test(c)){say('Your room code needs 3 to 10 letters or numbers.',1);return}enter(c||newCode(),true,n)};$('mk').onclick=()=>make(2);
 const tryJoin=()=>{const c=tidy($('join').value);CODE.test(c)?withPractice(()=>enter(c)):say('Room codes have 3 to 10 letters or numbers.',1)};
 $('go').onclick=tryJoin;$('join').onkeydown=e=>{if(e.key==='Enter')tryJoin()};
 $('leave').onclick=()=>leave();$('quit').onclick=()=>leave();$('world').addEventListener('pointerdown',clickWorld);$('exit').onclick=()=>leave();
@@ -2326,7 +2327,7 @@ $('vf').oninput=()=>{volF=+$('vf').value;if(volF&&!sound){sound=true;mute()}vols
 function musBtn(){for(const i of['mus1','mus2'])$(i).textContent=!musOn?'Music off':musBad?'Music: try again':ac&&ac.state==='running'?'Music on':'Start music'}musBtn();
 for(const i of['mus1','mus2'])$(i).onclick=()=>{const t=$(i).textContent;if(/^(Start|Music: try)/.test(t)){musOn=true;musBad=false}else if(!(performance.now()-woke<600))musOn=!musOn;if(musOn&&!volM){volM=80;vols()}musBtn();save();song()};
 
-const guiBtn=()=>{const no=mode==='play'&&S?.df>1;$('gui').disabled=no;$('gui').textContent=no?'No guide on Hard':guide?'Guide on':'Guide off'};guiBtn();$('gui').onclick=()=>{guide=!guide;guiBtn();save();$('world').focus({preventScroll:true})};
+const guiBtn=()=>{const p=mode==='play'&&!!S,on=p?glowOn():guide;$('gui').disabled=p&&!!S.tut;$('gui').textContent=on?'Glow on':'Glow off';$('gui').title='On: the next thing to use glows, and the top bar says what to do. Off: only the steps of your dish.';$('gui').setAttribute('aria-pressed',on)};guiBtn();$('gui').onclick=()=>{guide=!guide;guiBtn();save();$('world').focus({preventScroll:true})};
 $('recb').onclick=()=>{turnPage();$('world').focus({preventScroll:true})};
 
 /* ───────── the start menu, one small screen at a time ─────────
