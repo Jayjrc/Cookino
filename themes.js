@@ -198,6 +198,7 @@ const POCHA={
   const pick=a=>a[q()*a.length|0],low=h-ky-H,road=frontAt(h,ky,H)??h+60,lights=[],O='#1a1420';
   /* brick paving */
   R(g,'#5d5570',0,0,w,h);for(let y=0,r=0;y<h;y+=6,r++)for(let x=(r%2)*-6;x<w;x+=12){const k=q();R(g,k<.2?'#6d6480':k<.4?'#574f69':'#645b77',x,y,11,5);R(g,'#756b89',x,y,11,1)}
+  globalThis.farmGround?.(g);
   /* road */
   R(g,'#8f889c',0,road-4,w,4);R(g,'#4a4358',0,road-1,w,2);R(g,'#383444',0,road+1,w,h);for(let i=0;i<w/3;i++)R(g,'#443f52',q()*w,road+3+q()*(h-road),4,1);for(let x=4;x<w;x+=24)R(g,'#e8c860',x,h-road>44?road+25:road+3,13,2);
   /* a little shop: roof, front, sign and lantern. y is where it meets the ground */
@@ -338,14 +339,15 @@ const sandEnd=(w,kx,W)=>kx>44?w-Math.max(8,w-kx-W-30)-16:w+20;
 FIESTA.street=(R,g,w,h,kx,ky,W,H,q,left,py)=>{ /* the kitchen stands on a beach */
  R(g,'#f2d9a2',0,0,w,h);for(let i=0;i<w*h/60;i++)R(g,q()<.5?'#e6c98c':'#fbe8bc',q()*w,q()*h,2+q()*3|0,1);for(let i=0;i<w*h/2600;i++){const x=q()*w|0,y=q()*h|0,k=q();if(k<.4){R(g,'#c8744a',x+2,y,1,5);R(g,'#c8744a',x,y+2,5,1);R(g,'#ff9a6a',x+1,y+1,3,3)}else if(k<.7){R(g,'#a88a5a',x,y+2,5,1);R(g,'#ffffff',x,y,4,2)}else{R(g,'#5a9a4a',x,y,1,4);R(g,'#5a9a4a',x+2,y-1,1,5);R(g,'#5a9a4a',x+4,y,1,4)}}
  const wide=kx>44,top=ky>34;
- if(!top&&ky>6)shoreline(R,g,w,ky,q);
+ globalThis.farmGround?.(g);if(!top&&ky>6)shoreline(R,g,w,ky,q);
  const shore=frontAt(h,ky,H);if(!globalThis.dinersBelow&&wide&&h-ky-H>96){const y=ky+H+40;for(let i=0;i<Math.ceil(w/124);i++){const x=12+i*124;if(x+104>sandEnd(w,kx,W))break;if(i%2){hut(R,g,x,y,i%3);POCHA.guest?.(g,x+60,y+2,1,i+1);POCHA.guest?.(g,x+82,y+1,0,i+4)}else{parasol(R,g,x+32,y,['#e2452f','#38a0a0','#ffb03a'][i/2%3]);POCHA.guest?.(g,x+10,y+3,2,i+2);POCHA.guest?.(g,x+54,y+3,1,i+5);palm(R,g,x+94,y+4,i%4?1:-1,.72)}}}
  if(top){sea(R,g,0,0,w,ky-30,'down');for(const[a,b]of[[.3,34],[.74,46]]){const x=w*a;for(let i=0;i<9;i++){const v=b*Math.sin((i+1)/10*Math.PI/2);R(g,i<3?'#7ccf6a':'#3f8a4a',x-v/2,2+i,v,1)}R(g,'#e6c98c',x-b/2-1,11,b+2,2)}if(ky>62){bangka(R,g,w*.5,ky*.5,'#e2452f');bangka(R,g,w*.12,ky*.5,'#4c78cf')}}
  if(wide){const s=w-kx-W-8;g.save();g.translate(w,0);g.scale(-1,1);sea(R,g,0,top?ky-34:0,Math.max(8,s-22),h,'right');bangka(R,g,-14,ky+190,'#e2452f');bangka(R,g,-20,ky+70,'#ffd84f');g.restore()}
  if(top){for(let i=0;i<6;i++){const x=w*(.06+i*.18)+q()*8;if(x<sandEnd(w,kx,W))palm(R,g,x,ky-9,i%2?1:-1,.85)};for(const[a,k]of[[.15,0],[.52,1],[.87,2]])hut(R,g,w*a-20,ky-7,k);for(const[a,c]of[[.33,'#e2452f'],[.7,'#38a0a0'],[.98,'#ffb03a']])if(w*a<sandEnd(w,kx,W))parasol(R,g,w*a,ky-7,c);flags(R,g,w,ky-34)}
- if(wide){const a=kx+W+8;for(const[y,l]of globalThis.dinersBelow?[[48,-1],[118,1]]:[[48,-1],[118,1],[H-8,-1]])palm(R,g,a+10,ky+y,l*.7);parasol(R,g,a+16,ky+160,'#e2452f');leftCols(kx).forEach(([a,cw],c)=>{const X=a+cw,end=(shore??h+90)-7;for(let y=ky+(top?56:46),i=c;y<=end;y+=52,i++){if(i%4===3){surf(R,g,X-34,y);parasol(R,g,X-12,y+1,['#e2452f','#38a0a0','#ffb03a'][c%3])}else if(i%2){palm(R,g,X-13,y,-1,.9);if(cw>40)parasol(R,g,X-38,y+2,'#ffb03a')}else{hut(R,g,X-45,y,(i/2+c)%3|0);if(y+12<=end)for(let k=0;k<3;k++)R(g,['#5a9a4a','#7ab85a'][k%2],X-40+k*13,y+6-k%2*2,1,5)}}})
+ if(wide){const a=kx+W+8;for(const[y,l]of globalThis.dinersBelow?[[48,-1],[118,1]]:globalThis.farmLand?[[48,-1],[118,1]]:[[48,-1],[118,1],[H-8,-1]])palm(R,g,a+10,ky+y,l*.7);parasol(R,g,a+16,ky+160,'#e2452f');leftCols(kx).forEach(([a,cw],c)=>{const X=a+cw,end=(shore??h+90)-7;for(let y=ky+(top?56:46),i=c;y<=end;y+=52,i++){if(i%4===3){surf(R,g,X-34,y);parasol(R,g,X-12,y+1,['#e2452f','#38a0a0','#ffb03a'][c%3])}else if(i%2){palm(R,g,X-13,y,-1,.9);if(cw>40)parasol(R,g,X-38,y+2,'#ffb03a')}else{hut(R,g,X-45,y,(i/2+c)%3|0);if(y+12<=end)for(let k=0;k<3;k++)R(g,['#5a9a4a','#7ab85a'][k%2],X-40+k*13,y+6-k%2*2,1,5)}}})
 }
- if(shore!=null){g.save();g.translate(0,h);g.scale(1,-1);sea(R,g,0,0,w,h-shore-4,'down');g.restore()}};
+ if(shore!=null){g.save();g.translate(0,h);g.scale(1,-1);sea(R,g,0,0,w,h-shore-4,'down');g.restore();
+  if(wide){const sw=Math.max(8,w-kx-W-30),x0=w-sw,dk=w-Math.round(sw*.45);R(g,'#4fb4dc',x0+7,shore-10,sw,24);R(g,'#2f8fc8',dk,shore-10,w-dk,h-shore+10);for(let i=0;i<8;i++)R(g,'#8fe0ea',x0+1+i,shore-3+(i>>1),8-i+3,3+i);for(let i=0;i<(h-shore)*sw/110;i++)R(g,i%2?'#6fcbe8':'#247ab4',x0+10+(i*61+(i*i*13)%97)%Math.max(1,sw-16),shore-6+(i*37+(i*i)%31)%Math.max(1,h-shore),5,1)}}};
 /* two surfboards standing in the sand */
 const surf=(R,g,x,y)=>{x|=0;y|=0;[['#38a0a0','#fff3dc'],['#f58ab0','#ffd84f']].forEach(([a,b],k)=>{const X=x+k*9;R(g,'#0003',X-1,y-1,9,3);for(let i=0;i<27;i++){const v=[2,4,5,6,6,7][Math.min(5,i,26-i+2)];R(g,'#3a2016',X+3-v/2-1,y-27+i,v+2,1);R(g,i>9&&i<14?b:a,X+3-v/2,y-27+i,v,1)}R(g,b,X+3,y-25,1,24)})};
 /* a stilt hut with a thatched roof */
@@ -499,7 +501,7 @@ Object.assign(BLOSSOM,{
   pave(0,ky+(wide?0:H),wide?kx+W+30:w,wide?h:Math.min(low,66));if(wide&&!top)pave(kx+W,0,30,ky+4);
   const edge=frontAt(h,ky,H,74),alley=[];
   if(wide){ /* an alley: a paved path, then shops with a cherry tree and a red lamp between each two */
-   const x=kx+W+30,v=top?ky+4:0,end=(edge??h+90)-4,sw=52;pave(x-1,v,w-x+1,h-v);;
+   const x=kx+W+30,v=top?ky+4:0,end=(edge??h+90)-4,sw=52;pave(x-1,v,w-x+1,h-v);globalThis.farmGround?.(g);
    {const s=q()*7|0,tree=(a,b,k)=>litTree(R,g,a,b,k),Z=leftEdge(kx),y0=top?ky+60:ky+46,t0=top?ky+2:0,H2=Math.min(h,(edge??h)-2);
     alley.push([-9,()=>japanSide(R,g,x+7,w,y0,end,s,1,tree)]);for(const u of[y0+30])if(u<=end)alley.push([u,()=>redLamp(R,g,x+7,u)]);
     if(Z>17){alley.push([-10,()=>{for(let y=t0+58;y<H2-6;y+=92){R(g,'#2a2638',Z-20,y,11,6);R(g,'#6a6680',Z-19,y+1,9,4);R(g,'#2a2638',Z-17,y+2,5,1)}}],[-8,()=>japanSide(R,g,0,Z-(Z<60?5:8),y0,end,s+2,-1,tree)])}}
