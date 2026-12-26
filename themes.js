@@ -238,9 +238,9 @@ const POCHA={
    if(right){shrub(x0+8,y+12);shrub(x1-9,y+12)}if(right){ginkgo(x1-15,y+56);post(x0+3,y+62)}else lamp(x0+3,y+128)};
   /* down the left, a Korean street: shops, a pavement with a yellow guide path, a stream with lanterns, and a park */
   {const Z=leftEdge(kx),gut=Z<60?7:10,end=(road<h?road:h+90)-6,lit=(...a)=>lights.push(a),y0=ky+(ky>54?60:46),s=q()*6|0,A=[];if(Z>17){
-   slabs(R,g,0,Z,Math.max(0,ky>54?ky+2:0),Math.min(h,road-4),['#6a6478','#8a8498','#7e788c','#a09aae']);bumps(R,g,Z-(Z<60?5:8),Math.max(0,ky>54?ky+2:0),5,Math.min(h,road-4)-(ky>54?ky+2:0));R(g,'#b4aec0',Z-1,0,2,Math.min(h,road-4));R(g,'#4a4458',Z+1,0,1,Math.min(h,road-4));
+   slabs(R,g,0,Z,Math.max(0,ky>54?ky+2:0),Math.min(h,road-4),['#4e4866','#645e7c','#5a5472','#746e8c']);
    /* a crossing where the pavement meets the road */
-   if(road<h&&Z>50){bumps(R,g,Z-44,road-9,41,5);for(let a=Z-42;a<Z-8;a+=9)R(g,'#d8d4e0',a,road+3,5,h-road)}
+   if(road<h&&Z>50){for(let a=Z-42;a<Z-8;a+=9)R(g,'#d8d4e0',a,road+3,5,h-road)}
    streetRow(R,g,0,Z-gut,y0,KTOWN,s,-1,lit);
    furnish(R,g,0,Z-gut,y0+27,[['scooter',24],['board',13],['bench',28],['pot',12],['stop',38],['hydrant',10],['bike',26]],s,-1,lit);
    const sy=y0+82;
@@ -498,10 +498,10 @@ Object.assign(BLOSSOM,{
   pave(0,ky+(wide?0:H),wide?kx+W+30:w,wide?h:Math.min(low,66));if(wide&&!top)pave(kx+W,0,30,ky+4);
   const edge=frontAt(h,ky,H,74),alley=[];
   if(wide){ /* an alley: a paved path, then shops with a cherry tree and a red lamp between each two */
-   const x=kx+W+30,v=top?ky+4:0,end=(edge??h+90)-4,sw=52;pave(x-1,v,w-x+1,h-v);R(g,'#3a3650',x-1,v,2,h-v);R(g,'#7a7698',x+1,v,1,h-v);
+   const x=kx+W+30,v=top?ky+4:0,end=(edge??h+90)-4,sw=52;pave(x-1,v,w-x+1,h-v);;
    {const s=q()*7|0,tree=(a,b,k)=>litTree(R,g,a,b,k),Z=leftEdge(kx),y0=top?ky+60:ky+46,t0=top?ky+2:0,H2=Math.min(h,(edge??h)-2);
-    slabs(R,g,x+3,w,v,H2,['#4c4866','#66627e','#5c5874','#7c7894']);alley.push([-9,()=>japanSide(R,g,x+7,w,y0,end,s,1,tree)]);for(const u of[y0+30])if(u<=end)alley.push([u,()=>redLamp(R,g,x+7,u)]);
-    if(Z>17){alley.push([-10,()=>{slabs(R,g,0,Z,t0,H2,['#4c4866','#66627e','#5c5874','#7c7894']);R(g,'#d8d4e8',Z-5,t0,2,H2-t0);R(g,'#8a86a4',Z-1,t0,2,H2-t0);for(let y=t0+58;y<H2-6;y+=92){R(g,'#2a2638',Z-20,y,11,6);R(g,'#6a6680',Z-19,y+1,9,4);R(g,'#2a2638',Z-17,y+2,5,1)}}],[-8,()=>japanSide(R,g,0,Z-(Z<60?5:8),y0,end,s+2,-1,tree)])}}
+    slabs(R,g,x-1,w,v,H2,['#4c4866','#66627e','#5c5874','#7c7894']);alley.push([-9,()=>japanSide(R,g,x+7,w,y0,end,s,1,tree)]);for(const u of[y0+30])if(u<=end)alley.push([u,()=>redLamp(R,g,x+7,u)]);
+    if(Z>17){alley.push([-10,()=>{slabs(R,g,0,Z,t0,H2,['#4c4866','#66627e','#5c5874','#7c7894']);for(let y=t0+58;y<H2-6;y+=92){R(g,'#2a2638',Z-20,y,11,6);R(g,'#6a6680',Z-19,y+1,9,4);R(g,'#2a2638',Z-17,y+2,5,1)}}],[-8,()=>japanSide(R,g,0,Z-(Z<60?5:8),y0,end,s+2,-1,tree)])}}
 }
   /* a koi canal along the bottom, behind a low hedge. In a tall window there is a terrace above it: trees, benches and lamps, each with space around it */
   if(edge!=null){water(R,g,0,edge,w,h-edge,q);g.globalAlpha=.62;R(g,'#1d5a86',0,edge,w,h-edge);g.globalAlpha=.3;for(let y=edge+7;y<h;y+=9)for(let x=(y*7)%23;x<w;x+=37)R(g,'#8fd0f0',x,y,11,1);g.globalAlpha=1;R(g,'#8a80a8',0,edge-2,w,3);R(g,'#5c5878',0,edge+1,w,2);
