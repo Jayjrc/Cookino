@@ -86,7 +86,7 @@ const FOODS={
 
 /* ───────── Korean kitchen: a pocha tent on a neon street at night ─────────
    All shop signs and posters are invented. Hangul pixels come from the Galmuri9 font (SIL Open Font License 1.1). */
-const KO={"!":[0,256,256,256,256,256,256,0,256,256],"A":[0,128,128,320,320,320,992,544,544,544],"B":[0,960,544,544,544,960,544,544,544,960],"H":[0,544,544,544,544,992,544,544,544,544],"I":[0,512,512,512,512,512,512,512,512,512],"K":[0,544,576,576,640,768,640,576,576,544],"M":[0,544,544,864,864,672,672,544,544,544],"N":[0,544,800,800,672,672,608,608,544,544],"U":[0,544,544,544,544,544,544,544,544,448],"Y":[0,544,544,320,320,128,128,128,128,128],"국":[0,508,4,4,4,1022,32,508,4,4],"김":[0,996,36,36,68,900,0,508,260,508],"노":[0,256,256,256,256,508,32,32,1022,0],"다":[0,996,516,516,516,518,516,516,996,4],"떡":[0,1012,580,604,580,1012,0,508,4,4],"래":[0,1002,42,42,1002,526,522,522,1002,10],"만":[0,996,548,550,548,996,4,256,256,508],"맛":[0,996,548,550,548,996,4,32,80,396],"묵":[0,508,260,508,0,1022,32,508,4,4],"밥":[0,548,998,548,996,0,260,508,260,508],"방":[0,548,996,550,548,996,0,248,260,248],"볶":[0,260,508,260,508,32,1022,0,508,36],"분":[0,260,508,260,508,0,1022,32,256,508],"빙":[0,548,996,548,548,996,0,248,260,248],"수":[0,32,80,136,260,0,1022,32,32,32],"시":[0,132,132,132,132,324,324,548,548,4],"식":[0,132,132,132,324,548,0,508,4,4],"야":[0,452,548,550,548,548,550,548,452,4],"어":[0,452,548,548,572,548,548,548,452,4],"이":[0,452,548,548,548,548,548,548,452,4],"있":[0,452,548,548,548,452,0,136,340,546],"장":[0,996,132,134,324,548,0,248,260,248],"전":[0,996,132,156,324,548,4,256,256,508],"집":[0,996,132,324,548,0,260,508,260,508],"차":[0,452,4,996,132,134,324,324,548,4],"치":[0,452,4,996,132,132,324,324,548,4],"킨":[0,996,36,996,68,900,4,256,256,508],"파":[0,1012,292,292,292,294,292,292,1012,4],"포":[0,508,136,136,136,508,32,32,1022,0],"화":[0,132,1012,4,452,550,452,132,1012,4],"ラ":[0,504,0,0,1020,4,8,8,48,192],"ー":[0,0,0,0,1020,0,0,0,0,0],"メ":[0,8,8,136,80,48,48,72,132,768],"ン":[0,0,768,130,2,4,4,8,48,448],"お":[0,72,1012,66,248,324,578,578,578,396],"い":[0,0,520,516,516,514,514,578,322,384],"し":[0,256,256,256,256,256,260,260,264,240],"た":[0,128,1016,128,188,256,256,288,576,572],"こ":[0,0,504,0,0,0,256,512,512,508],"や":[0,288,300,210,914,130,156,64,64,64],"き":[0,32,508,16,1022,8,252,260,256,248],"だ":[0,138,1002,128,188,256,256,288,576,572],"ん":[0,64,64,128,128,320,418,290,548,536],"ご":[0,10,490,0,0,0,256,512,512,508],"で":[0,0,1020,32,74,138,128,128,64,56],"も":[0,128,1008,128,128,1008,132,132,132,120],"ち":[0,64,1020,128,128,504,260,4,4,248],"か":[0,128,136,996,146,146,144,272,272,608]};
+const KO={"C":[0,480,512,512,512,512,512,512,512,480],"P":[0,960,544,544,544,960,512,512,512,512],"く":[0,4,8,48,192,256,192,48,8,4],"ざ":[0,42,1018,16,16,504,520,512,512,504],"す":[0,16,1022,16,240,272,272,240,16,224],"と":[0,256,268,176,192,256,512,512,256,252],"ほ":[0,638,520,638,520,520,568,588,586,560],"ゆ":[0,16,636,658,786,658,658,636,16,96],"り":[0,304,328,388,260,260,260,4,8,112],"カ":[0,64,64,1022,66,66,130,130,258,540],"コ":[0,0,1020,4,4,4,4,4,4,1020],"ニ":[0,0,504,0,0,0,0,0,1020,0],"ビ":[0,266,266,268,496,256,256,256,256,254],"レ":[0,256,256,256,256,260,260,264,304,448],"交":[0,32,1022,136,260,650,80,32,80,910],"司":[0,1022,2,1010,2,1010,530,530,1010,14],"寿":[0,64,1022,64,1022,136,1022,328,584,24],"本":[0,32,32,1022,112,168,292,762,32,32],"湯":[0,636,324,124,580,510,64,510,554,598],"番":[0,508,168,1022,168,508,806,508,292,508],"花":[0,136,1022,136,160,292,824,290,290,316],"薬":[0,1022,168,626,340,626,80,1022,168,806],"酒":[0,638,292,126,602,358,66,382,322,638],"미":[0,996,548,548,548,548,548,548,996,4],"버":[0,548,548,548,1020,548,548,548,996,4],"붕":[0,260,508,260,508,1022,32,248,260,248],"빵":[0,676,996,678,676,996,0,248,260,248],"서":[0,132,132,132,156,324,324,548,548,4],"스":[0,32,32,80,136,260,0,0,1022,0],"실":[0,132,132,324,548,0,508,124,384,508],"약":[0,452,550,548,550,452,0,508,4,4],"용":[0,248,260,248,136,1022,0,248,260,248],"우":[0,248,260,260,248,0,1022,32,32,32],"은":[0,248,260,248,0,1022,0,256,256,508],"의":[0,452,548,548,548,452,4,4,1012,4],"점":[0,996,132,156,324,548,0,508,260,508],"질":[0,996,132,324,548,0,508,124,384,508],"찜":[0,996,324,324,676,676,0,508,260,508],"책":[0,138,1002,142,330,554,0,510,2,2],"체":[0,458,10,1002,138,186,330,330,554,10],"카":[0,996,36,36,996,70,68,132,772,4],"페":[0,1002,330,330,346,330,330,330,1002,10],"편":[0,996,348,324,348,996,4,256,256,508],"행":[0,138,1002,462,554,458,0,252,258,252],"호":[0,32,1022,0,248,260,248,32,1022,0],"!":[0,256,256,256,256,256,256,0,256,256],"A":[0,128,128,320,320,320,992,544,544,544],"B":[0,960,544,544,544,960,544,544,544,960],"H":[0,544,544,544,544,992,544,544,544,544],"I":[0,512,512,512,512,512,512,512,512,512],"K":[0,544,576,576,640,768,640,576,576,544],"M":[0,544,544,864,864,672,672,544,544,544],"N":[0,544,800,800,672,672,608,608,544,544],"U":[0,544,544,544,544,544,544,544,544,448],"Y":[0,544,544,320,320,128,128,128,128,128],"국":[0,508,4,4,4,1022,32,508,4,4],"김":[0,996,36,36,68,900,0,508,260,508],"노":[0,256,256,256,256,508,32,32,1022,0],"다":[0,996,516,516,516,518,516,516,996,4],"떡":[0,1012,580,604,580,1012,0,508,4,4],"래":[0,1002,42,42,1002,526,522,522,1002,10],"만":[0,996,548,550,548,996,4,256,256,508],"맛":[0,996,548,550,548,996,4,32,80,396],"묵":[0,508,260,508,0,1022,32,508,4,4],"밥":[0,548,998,548,996,0,260,508,260,508],"방":[0,548,996,550,548,996,0,248,260,248],"볶":[0,260,508,260,508,32,1022,0,508,36],"분":[0,260,508,260,508,0,1022,32,256,508],"빙":[0,548,996,548,548,996,0,248,260,248],"수":[0,32,80,136,260,0,1022,32,32,32],"시":[0,132,132,132,132,324,324,548,548,4],"식":[0,132,132,132,324,548,0,508,4,4],"야":[0,452,548,550,548,548,550,548,452,4],"어":[0,452,548,548,572,548,548,548,452,4],"이":[0,452,548,548,548,548,548,548,452,4],"있":[0,452,548,548,548,452,0,136,340,546],"장":[0,996,132,134,324,548,0,248,260,248],"전":[0,996,132,156,324,548,4,256,256,508],"집":[0,996,132,324,548,0,260,508,260,508],"차":[0,452,4,996,132,134,324,324,548,4],"치":[0,452,4,996,132,132,324,324,548,4],"킨":[0,996,36,996,68,900,4,256,256,508],"파":[0,1012,292,292,292,294,292,292,1012,4],"포":[0,508,136,136,136,508,32,32,1022,0],"화":[0,132,1012,4,452,550,452,132,1012,4],"ラ":[0,504,0,0,1020,4,8,8,48,192],"ー":[0,0,0,0,1020,0,0,0,0,0],"メ":[0,8,8,136,80,48,48,72,132,768],"ン":[0,0,768,130,2,4,4,8,48,448],"お":[0,72,1012,66,248,324,578,578,578,396],"い":[0,0,520,516,516,514,514,578,322,384],"し":[0,256,256,256,256,256,260,260,264,240],"た":[0,128,1016,128,188,256,256,288,576,572],"こ":[0,0,504,0,0,0,256,512,512,508],"や":[0,288,300,210,914,130,156,64,64,64],"き":[0,32,508,16,1022,8,252,260,256,248],"だ":[0,138,1002,128,188,256,256,288,576,572],"ん":[0,64,64,128,128,320,418,290,548,536],"ご":[0,10,490,0,0,0,256,512,512,508],"で":[0,0,1020,32,74,138,128,128,64,56],"も":[0,128,1008,128,128,1008,132,132,132,120],"ち":[0,64,1020,128,128,504,260,4,4,248],"か":[0,128,136,996,146,146,144,272,272,608]};
 /* writes pixel Hangul. vert stacks the letters. Returns the size used. */
 const hangul=(R,g,t,x,y,c,vert,gap)=>{let at=0;[...t].forEach((ch,i)=>{const px=at;at+=vert?0:ch<'~'?ch===' '?4:ch==='I'?5:7:gap||10;(KO[ch]||[]).forEach((row,r)=>{for(let b=0;b<10;b++)if(row>>(9-b)&1)R(g,c,x+px+b,y+(vert?i*10:0)+r,1,1)})})};
 const glow=(g,c,x,y,w,h,n=3)=>{for(let i=n;i>0;i--){g.fillStyle=c;g.globalAlpha=.1;g.fillRect(Math.round(x-i*2),Math.round(y-i*2),w+i*4,h+i*4)}g.globalAlpha=1};
@@ -100,6 +100,86 @@ const frontAt=(h,ky,H,deep=52)=>{const low=h-ky-H,y=ky+H+(globalThis.dinersBelow
 const clamp2=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* the left side: columns of scenery from beside the tables (or the kitchen, when the tables are below it) out to the edge */
 const leftCols=kx=>{const o=[];let z=globalThis.dinersBelow?kx-12:kx-78;if(z>=20){const w=Math.min(52,Math.max(34,z-1));o.push([z-w|0,w]);for(z-=w+9;z>=52;z-=61)o.push([z-52|0,52])}return o};
+/* ───────── town streets for the Korean and Japanese kitchens: joined-up rows of different buildings, pavements and street furniture.
+   Every shop is a kind of shop, such as a pharmacy or a convenience store. None is a real one. lit(colour,x,y,w,h) makes something glow ───────── */
+const wordW=t=>[...t].reduce((n,c)=>n+(c<'~'?c==='I'?5:7:10),0);
+const signBand=(R,g,t,x,y,w,bg,fg,lit)=>{const O='#1a1420';R(g,O,x,y-1,w,14);R(g,bg,x+1,y,w-2,12);R(g,'#ffffff38',x+1,y,w-2,1);const n=wordW(t);if(n<=w-2)hangul(R,g,t,x+(w-n>>1),y+1,fg);lit(bg.length&&parseInt(bg.slice(1),16)>0xd00000&&bg[3]>'d'?'#807060':bg,x+1,y,w-2,12)};
+const blade=(R,g,t,x,y,bg,fg,lit)=>{const O='#1a1420',h=[...t].length*10+4;R(g,O,x,y,14,h+2);R(g,bg,x+1,y+1,12,h);R(g,'#ffffff40',x+1,y+1,1,h);hangul(R,g,t,x+2,y+2,fg,1);lit(bg,x+1,y+1,12,h)};
+const building=(R,g,x,y,w,b,lit)=>{
+ x|=0;y|=0;w|=0;const O='#1a1420',ups=b.up||[],G=30,h=G+ups.length*18+(b.attic?16:0),top=y-h,wall=b.c[0],dark=b.c[1];
+ R(g,'#0004',x,y-1,w,4);R(g,O,x,top,w,h);R(g,wall,x+1,top+1,w-2,h-1);R(g,'#ffffff22',x+1,top+1,1,h-1);R(g,dark,x+w-3,top+1,2,h-1);
+ if(b.brick)for(let r=top+3;r<y-G;r+=4)for(let a=x+2+(r>>2&1)*4;a<x+w-4;a+=8)R(g,dark,a,r,5,1);
+ /* roof */
+ if(b.tile){for(let k=0;k<3;k++){const o=5-k*2;R(g,O,x-o+1,top-12+k*4,w+o*2-2,5);for(let a=x-o+2;a<x+w+o-2;a+=4)R(g,(a>>2)%2?'#4a5478':'#5d6990',a,top-11+k*4,Math.min(4,x+w+o-2-a),3);R(g,'#8a96c0',x-o+2,top-11+k*4,w+o*2-4,1)}}
+ else{R(g,O,x-1,top-4,w+2,6);R(g,'#8f8a9c',x,top-3,w,4);R(g,'#b8b4c4',x,top-3,w,1);if(b.tank){R(g,O,x+6,top-14,14,11);R(g,'#3f9a78',x+7,top-13,12,9);R(g,'#7fd0ae',x+7,top-13,12,2)}else if(w>36){R(g,O,x+w-18,top-10,12,7);R(g,'#c4c8d4',x+w-17,top-9,10,5);R(g,'#7c8294',x+w-15,top-8,4,3)}}
+ /* upstairs: a business on every floor, with its sign under lit windows */
+ ups.forEach((u,i)=>{const Y=y-G-18*(i+1)+(b.attic?0:0);if(u&&wordW(u[0])<=w-4){signBand(R,g,u[0],x+2,Y+4,w-4,u[1],u[2],lit)}else for(let a=x+5,k=0;a<x+w-9;a+=10,k++){const on=(k*7+i*3+w)%4;R(g,O,a,Y+3,8,11);R(g,on?'#ffd98a':'#3a4468',a+1,Y+4,6,9);R(g,O,a+4,Y+4,1,9);if(on)lit('#ffc060',a+1,Y+4,6,9)}});
+ if(b.attic)for(let a=x+5,k=0;a<x+w-9;a+=10,k++){R(g,O,a,top+4,8,9);R(g,(k+w)%3?'#ffd98a':'#3a4468',a+1,top+5,6,7);if((k+w)%3)lit('#ffc060',a+1,top+5,6,7)}
+ /* the ground floor */
+ const s=b.s,F=y-17,k=b.k;
+ if(k==='mart'){ /* a bright glass front with full shelves */
+  R(g,O,x+1,F-1,w-2,17);R(g,'#f4fbff',x+2,F,w-4,15);for(let r=0;r<3;r++)for(let a=x+4;a<x+w-15;a+=3)R(g,['#e2452f','#f2b632','#4c9a4a','#3f7fe0','#ff8ac8','#ffffff'][(a+r*5)%6],a,F+2+r*4,2,3);R(g,O,x+w-14,F,1,15);R(g,'#c8ecff',x+w-13,F,10,15);R(g,O,x+w-8,F,1,15);R(g,'#ffffff',x+w-12,F+1,1,13);
+  signBand(R,g,s[0],x,y-31,w,s[1],s[2],lit);R(g,b.stripe[0],x+1,y-20,w-2,1);R(g,b.stripe[1],x+1,y-19,w-2,1);lit('#5a7480',x+2,F,w-4,15);R(g,'#ffffff30',x+2,y,w-4,3)}
+ else if(k==='drug'){R(g,O,x+1,F-1,w-2,17);R(g,'#eafff2',x+2,F,w-4,15);for(let a=x+4;a<x+w-14;a+=4)for(let r=0;r<2;r++)R(g,['#ffffff','#7fd0a0','#ffb0a0'][(a+r)%3],a,F+3+r*6,3,4);R(g,O,x+w-12,F,1,15);R(g,'#c8f4dc',x+w-11,F,8,15);signBand(R,g,s[0],x,y-31,w,s[1],s[2],lit);const X=x+w-13;R(g,O,X-1,y-45,13,13);R(g,'#ffffff',X,y-44,11,11);R(g,'#1fa85a',X+4,y-43,3,9);R(g,'#1fa85a',X+1,y-40,9,3);lit('#2f8a58',X,y-44,11,11);lit('#4a7060',x+2,F,w-4,15)}
+ else if(k==='bath'){R(g,O,x+4,F-3,w-8,20);R(g,'#ffcf80',x+5,F-2,w-10,18);const n=Math.max(2,Math.floor((w-12)/12)),q=(w-12)/n;for(let i=0;i<n;i++){R(g,O,x+5+i*q,F-4,q+1,13);R(g,s[1],x+6+i*q,F-3,q-1,11);R(g,'#ffffff40',x+6+i*q,F-3,q-1,1)}hangul(R,g,s[0],x+(w-wordW(s[0])>>1),F-3,s[2]);lit('#ffb050',x+5,F-2,w-10,18)}
+ else if(k==='bar'){ /* dark wood, a split curtain and a row of red lanterns */
+  R(g,O,x+4,F-1,14,18);R(g,'#ffcf80',x+5,F,12,16);for(let i=0;i<3;i++){R(g,s[1],x+5+i*4,F,3,7);R(g,'#ffffff40',x+5+i*4,F,3,1)}R(g,O,x+21,F+1,w-25,10);R(g,'#ffc870',x+22,F+2,w-27,8);for(let a=x+24;a<x+w-5;a+=3)R(g,'#7a4a2a',a,F+2,1,8);signBand(R,g,s[0],x+1,y-31,w-2,s[1],s[2],lit);
+  for(let a=x+22;a<x+w-6;a+=8){R(g,O,a-1,F-3,7,9);R(g,'#f0402c',a,F-2,5,7);R(g,'#ffb090',a+1,F-1,1,5);R(g,'#ffe0a0',a+2,F+1,2,2);lit('#ff6040',a,F-2,5,7)}lit('#ffb050',x+5,F,12,16)}
+ else{ /* a small eatery, a cafe or a bookshop: an awning, a door and a wide window */
+  R(g,O,x+w-15,F-1,12,18);R(g,'#6a4028',x+w-14,F,10,16);R(g,'#ffd98a',x+w-12,F+2,6,7);R(g,O,x+3,F+1,w-20,11);R(g,'#ffdf9a',x+4,F+2,w-22,9);R(g,'#fff3cc',x+4,F+2,w-22,2);if(k==='book')for(let a=x+5;a<x+w-19;a+=2)R(g,['#c8442f','#3f7fe0','#4c9a4a','#f2b632','#8a56b8'][a%5],a,F+6,1,5);else if(k==='cafe'){for(let a=x+7;a<x+w-20;a+=9){R(g,O,a,F+6,5,5);R(g,'#ffffff',a+1,F+7,3,3)}}else for(let a=x+6;a<x+w-20;a+=6)R(g,'#e08a40',a,F+7,4,3);
+  signBand(R,g,s[0],x,y-31,w,s[1],s[2],lit);for(let a=x+1;a<x+w-1;a+=5)R(g,((a-x)/5|0)%2?'#fff3dc':s[1],a,y-19,Math.min(5,x+w-1-a),4);lit('#ffc060',x+4,F+2,w-22,9)}
+ if(b.blade)blade(R,g,b.blade[0],x+w-4,top+4,b.blade[1],b.blade[2],lit)};
+/* a joined row, built outwards from the kitchen side. dir -1 goes left from x1, 1 goes right from x0 */
+const streetRow=(R,g,x0,x1,y,list,seed,dir,lit)=>{let i=seed;const room=x1-x0;for(let x=dir<0?x1:x0,first=1;dir<0?x>x0-2:x<x1+2;i++,first=0){let b=list[i%list.length],w=first?Math.min(b.w,Math.max(26,room)):b.w;if(first&&wordW(b.s[0])>w-2){const f=list.filter(q=>wordW(q.s[0])<=w-2);if(f.length)b=f[seed%f.length]}building(R,g,dir<0?x-w:x,y,w,b,lit);x+=dir*w}};
+/* things that stand on the pavement. x is the middle, y the ground */
+const FURN={
+ vend(R,g,x,y,i,lit){const O='#1a1420',c=['#d8342a','#f4f6fa','#2f6fd0'][i%3];R(g,'#0004',x-8,y-1,17,3);R(g,O,x-8,y-27,16,28);R(g,c,x-7,y-26,14,26);R(g,'#eafcff',x-6,y-24,12,12);for(let r=0;r<2;r++)for(let a=0;a<4;a++)R(g,['#e2452f','#4c9a4a','#f2b632','#3f7fe0','#7a4a2a'][(a+r*2+i)%5],x-5+a*3,y-23+r*6,2,4);R(g,O,x-5,y-7,10,4);R(g,'#ffffff50',x-7,y-26,1,26);lit('#6a8490',x-6,y-24,12,12)},
+ bike(R,g,x,y,i){const c=['#3f9ab0','#c8483a','#e8c040'][i%3];['..............oo..', '.....oooo.....o...', '......oo......o...', '......cccccccccc..', '.....cc..c...c.c..', '..oooc...c..c.oooo', '.o..co...c.c.o..co', 'o..c..o..cc.o..c..o', 'o..cccccccc.o..c..o', 'o.....o..o..o.....o', '.o...o.......o...o.', '..ooo.........ooo..'].forEach((r,j)=>{for(let k=0;k<r.length;k++)if(r[k]!=='.')R(g,r[k]==='o'?'#1a1420':c,x-10+k,y-12+j,1,1)})},
+ scooter(R,g,x,y,i){const O='#1a1420',c=['#e2502f','#3f7fe0'][i%2];R(g,'#0004',x-11,y,24,2);for(const a of[-9,5]){R(g,O,x+a,y-6,7,7);R(g,'#8a8a9a',x+a+2,y-4,3,3)}R(g,O,x-9,y-12,18,7);R(g,c,x-8,y-11,16,5);R(g,O,x+6,y-19,3,9);R(g,O,x+4,y-20,7,2);R(g,O,x-11,y-21,11,10);R(g,'#f4f0e6',x-10,y-20,9,8);R(g,c,x-10,y-17,9,2)},
+ bench(R,g,x,y){const O='#1a1420';R(g,'#0004',x-13,y,27,2);R(g,O,x-13,y-11,27,5);R(g,'#b0764a',x-12,y-10,25,3);R(g,O,x-13,y-6,27,4);R(g,'#d8a06a',x-12,y-5,25,2);R(g,O,x-10,y-2,3,3);R(g,O,x+8,y-2,3,3)},
+ board(R,g,x,y,i,lit){const O='#1a1420';R(g,'#0004',x-6,y,13,2);R(g,O,x-6,y-15,12,16);R(g,'#2a2e3a',x-5,y-14,10,12);R(g,'#ffe0a0',x-3,y-12,6,1);R(g,'#ffffff',x-3,y-10,4,1);R(g,'#ff9ac0',x-3,y-8,6,1);R(g,'#ffffff',x-3,y-6,5,1);lit('#ffe0a0',x-5,y-14,10,12)},
+ pot(R,g,x,y){leafy(R,g,x,y-9,6,['#14202c','#2c4a3c','#4a7a48','#a8c860']);R(g,'#1a1420',x-5,y-5,11,7);R(g,'#8a5a48',x-4,y-4,9,5)},
+ /* a street cart: Korean filled pancakes, or Japanese fish cakes and stew */
+ cart(R,g,x,y,i,lit){const O='#1a1420',t=['호떡','붕어빵'][i%2];R(g,'#0004',x-19,y-1,39,4);R(g,O,x-18,y-15,37,15);R(g,'#c8502f',x-17,y-14,35,12);R(g,'#ffffff30',x-17,y-14,35,1);R(g,'#8f98a8',x-17,y-17,35,4);for(let a=0;a<5;a++){R(g,O,x-15+a*7,y-19,5,4);R(g,'#e8a848',x-14+a*7,y-18,3,2)}for(const a of[-18,16]){R(g,O,x+a,y-34,3,20)}for(const a of[-13,8]){R(g,O,x+a,y-4,6,6);R(g,'#8a8a9a',x+a+2,y-2,2,2)}
+  R(g,O,x-22,y-44,45,13);for(let a=0;a<43;a+=6)R(g,(a/6)%2?'#fff3dc':'#e2452f',x-21+a,y-43,Math.min(6,43-a),11);const w=wordW(t)+4;R(g,O,x-w/2,y-43,w,11);hangul(R,g,t,x-w/2+2,y-43,'#ffe8b0');for(let q=0;q<3;q++)R(g,'#ffffff30',x-8+q*7,y-28-q*2,2,5);lit('#ffb050',x-17,y-30,35,13)},
+ stop(R,g,x,y,i,lit){const O='#1a1420';R(g,'#0004',x-17,y-1,36,3);R(g,O,x-17,y-34,35,4);R(g,'#4a5a78',x-16,y-33,33,2);for(const a of[-16,14])R(g,O,x+a,y-30,3,31);R(g,'#bfe4f440',x-13,y-29,27,20);R(g,'#dff4ff60',x-13,y-29,27,1);R(g,O,x-11,y-9,23,3);R(g,'#c88a50',x-10,y-8,21,1);signBand(R,g,'버스',x-13,y-46,27,'#2f6fd0','#ffffff',lit);R(g,'#ffffff',x+4,y-27,8,13);R(g,'#5a8ac8',x+5,y-26,6,4);lit('#5a7484',x+4,y-27,8,13)},
+ hydrant(R,g,x,y){R(g,'#1a1420',x-4,y-12,8,13);R(g,'#e2452f',x-3,y-11,6,11);R(g,'#ff8a70',x-3,y-11,2,11);R(g,'#1a1420',x-6,y-8,12,3)},
+ post(R,g,x,y){R(g,'#1a1420',x-6,y-20,12,21);R(g,'#d8342a',x-5,y-19,10,17);R(g,'#ff8a70',x-5,y-19,2,17);R(g,'#1a1420',x-3,y-14,6,2);R(g,'#ffffff',x-3,y-10,6,4)},
+ pole(R,g,x,y){const O='#1a1420';R(g,O,x-2,y-74,5,75);R(g,'#7c7686',x-1,y-74,3,74);R(g,'#a8a2b2',x-1,y-74,1,74);for(const b of[-70,-62])R(g,O,x-11,y+b,23,3);R(g,O,x+3,y-58,8,11);R(g,'#8f98a8',x+4,y-57,6,9);for(const b of[-12,-8]){R(g,'#e8c030',x-1,y+b,3,2)}}};
+const furnish=(R,g,x0,x1,y,list,seed,dir,lit)=>{let i=seed,x=dir<0?x1:x0;for(;;){const[k,w]=list[i%list.length],m=x+dir*w/2;if(dir<0?m-w/2<x0-8:m+w/2>x1+8)break;typeof k==='string'?FURN[k](R,g,m|0,y+(i%2),i,lit):k(m|0,y);x+=dir*(w+6);i++;if(i>seed+24)break}};
+/* pavements: pale slabs, a kerb on the kitchen side, and the yellow guide path of raised bumps */
+const slabs=(R,g,x0,x1,y0,y1,[a,b,c,d])=>{R(g,a,x0,y0,x1-x0,y1-y0);for(let y=y0,r=0;y<y1;y+=9,r++)for(let x=x0-(r%2)*7;x<x1;x+=14){const p=Math.max(x0,x),e=Math.min(x1,x+13)-p;if(e>0){R(g,(x*3+r*5)%7<2?c:b,p,y,e,Math.min(8,y1-y));R(g,d,p,y,e,1)}}};
+const bumps=(R,g,x0,y0,w,h)=>{R(g,'#b8902c',x0,y0,w,h);for(let y=y0;y<y0+h;y+=3)for(let x=x0;x<x0+w;x+=3)R(g,'#f0cc50',x,y,2,2)};
+const wires=(R,g,x0,x1,y)=>{for(const[o,d]of[[0,5],[3,8],[8,4]])for(let x=x0;x<x1;x+=2)R(g,'#14101c',x,y+o+Math.sin((x-x0)/62%1*Math.PI)*d,2,1)};
+const KTOWN=[
+ {k:'mart',w:50,s:['편의점','#1f7a5a','#ffffff'],stripe:['#ffffff','#f2b632'],c:['#d8d4dc','#a8a2b0'],up:[0]},
+ {k:'eat',w:44,s:['분식','#e2502f','#fff3cf'],c:['#b86a52','#8a4a38'],brick:1,up:[['PC방','#2848b8','#c8f0ff'],['노래방','#8a2a9c','#ffe0f8']],tank:1},
+ {k:'drug',w:40,s:['약국','#1f8a4a','#ffffff'],c:['#c8ccd8','#9298a8'],attic:1},
+ {k:'cafe',w:42,s:['카페','#3a2a24','#ffe0b0'],c:['#8a7468','#64524a'],up:[0]},
+ {k:'eat',w:46,s:['치킨','#f2b632','#6a1c08'],c:['#a8a4b8','#7c7890'],up:[['찜질방','#c8382c','#ffffff'],0],tank:1},
+ {k:'book',w:40,s:['서점','#2f5f9c','#ffffff'],c:['#c8a884','#967a58'],brick:1,attic:1}];
+const JTOWN=[
+ {k:'mart',w:52,s:['コンビニ','#2f8a5a','#ffffff'],stripe:['#ffffff','#f08a2c'],c:['#dcdce6','#a8a8b8']},
+ {k:'bar',w:52,s:['いざかや','#5a2418','#ffe0a0'],c:['#5a4034','#3a2820'],attic:1,tile:1},
+ {k:'drug',w:44,s:['くすり','#fff8f8','#d83a5a'],c:['#d8c8b8','#a8967f'],up:[0]},
+ {k:'eat',w:42,s:['すし','#2f4f8a','#ffffff'],c:['#8a6a4a','#64482f'],tile:1},
+ {k:'book',w:40,s:['本や','#3f6a4a','#fff3cf'],c:['#a88a70','#7a604a'],up:[0]},
+ {k:'bath',w:50,s:['ゆ','#2f5fa8','#ffffff'],c:['#e0d4c0','#a8987c'],attic:1,tile:1},
+ {k:'bar',w:52,s:['やきとり','#a8281c','#fff0c0'],c:['#4a4050','#302838'],tile:1}];
+/* where the left-hand street ends: beside the tables, or beside the kitchen when the tables are below it */
+const leftEdge=kx=>globalThis.dinersBelow?kx-10:kx-78;
+/* a Shinto gate with a small shrine path */
+const torii=(R,g,x,y,lit)=>{x|=0;y|=0;const O='#1a1420';R(g,'#0004',x-17,y-1,35,4);for(const a of[-13,9]){R(g,O,x+a,y-32,5,33);R(g,'#d8382c',x+a+1,y-32,3,32);R(g,'#ff7a5a',x+a+1,y-32,1,32);R(g,O,x+a-1,y-3,7,4)}R(g,O,x-18,y-39,37,7);R(g,'#d8382c',x-17,y-37,35,4);R(g,'#2a2430',x-18,y-40,37,3);R(g,O,x-14,y-29,29,5);R(g,'#d8382c',x-13,y-28,27,3);R(g,O,x-3,y-34,7,8);R(g,'#ffe0a0',x-2,y-33,5,6);for(const a of[-22,20]){R(g,O,x+a-3,y-16,8,17);R(g,'#a8a2b2',x+a-2,y-15,6,15);R(g,'#ffe08a',x+a-1,y-12,4,4);lit('#ffd070',x+a-1,y-12,4,4)}};
+/* one side of the Japanese town, from x0 to x1. dir -1 builds towards the left of the picture, 1 towards the right */
+const japanSide=(R,g,x0,x1,y0,end,seed,dir,tree)=>{
+ if(x1-x0<18)return;const lit=(c,x,y,w,h)=>glow(g,c,x,y,w,h,3),near=dir<0?x1:x0,A=[];
+ const row=(y,s)=>y<=end&&A.push([y,()=>streetRow(R,g,x0,x1,y,JTOWN,s,dir,lit)]),fur=(y,L,s)=>y<=end&&A.push([y,()=>furnish(R,g,x0,x1,y,L,s,dir,lit)]);
+ row(y0,seed);fur(y0+25,[['vend',17],['vend',16],['bike',26],['board',13],['pot',12],['bench',28]],seed*2);
+ row(y0+92,seed+4);
+ A.push([y0+118,()=>{if(y0+118>end)return;R(g,'#5a5470',x0,y0+113,x1-x0,2);furnish(R,g,x0,x1,y0+118,[['board',13],[(x,y)=>FURN.pole(R,g,x,y),12],['bike',26],['post',13],['vend',17],['pot',12]],seed+1,dir,lit)}]);
+ if(y0+140<=end){const y=Math.min(end,y0+146);A.push([y,()=>furnish(R,g,x0,x1,y,[[(x,y)=>tree(x,y,x&1),34],['bench',28],[(x,y)=>torii(R,g,x,y,lit),46],[(x,y)=>tree(x,y,x&1),36]],0,dir,lit)])}
+ row(y0+210,seed+8);fur(y0+232,[['bike',26],['vend',17],['pot',12],['board',13]],seed);
+ A.sort((a,b)=>a[0]-b[0]).forEach(a=>a[1]());if(x1-x0>60)wires(R,g,x0,x1,y0+48)};
 const POCHA={
  frame:['#17171f','#24242e','#3a3a48'],plainWall:true,
  roof(R,g,W,c,d){ /* striped awning in the team colour, over a white light bar */
@@ -156,9 +236,23 @@ const POCHA={
   /* both sides */
   const side=(x0,x1,right)=>{const sw=x1-x0;if(sw<40)return;const bw=Math.min(sw-2,54);let y=ky+34;for(;y<ky+H*(right?.5:.2);y+=58)shop(x0+(sw-bw>>1),y,bw);y-=58;const mid=x0+sw/2;
    if(right){shrub(x0+8,y+12);shrub(x1-9,y+12)}if(right){ginkgo(x1-15,y+56);post(x0+3,y+62)}else lamp(x0+3,y+128)};
-  /* down the left: only a shop or two, with ginkgo trees, a pond and a pavilion between */
-  leftCols(kx).forEach(([x,cw],c)=>{const end=(road<h?road:h+90)-7,m=x+cw/2,A=[['shop',0],['tree',49],['pond',41],['tree',62],['pavilion',52],['tree',49],['pond',45]],B=[['tree',0],['pavilion',52],['tree',49],['shop',58],['tree',49],['pond',41],['tree',62]];let y=ky+(ky>54?62:50);
-   for(const[k,gap]of c%2?B:A){y+=gap;if(y+(k==='pond'?18:0)>end)break;if(k==='shop'){for(let j=0;j<SHOPS.length&&SHOPS[n%SHOPS.length][0].length*10+8>cw;j++)n++;shop(x,y,cw)}else if(k==='tree'){ginkgo(m-1,y);if(cw>45){shrub(x+4,y+3);shrub(x+cw-5,y+3)}}else if(k==='pavilion')pavilion(m,y);else pond(m,y,Math.min(22,cw/2-4)|0)}});
+  /* down the left, a Korean street: shops, a pavement with a yellow guide path, a stream with lanterns, and a park */
+  {const Z=leftEdge(kx),gut=Z<60?7:10,end=(road<h?road:h+90)-6,lit=(...a)=>lights.push(a),y0=ky+(ky>54?60:46),s=q()*6|0,A=[];if(Z>17){
+   slabs(R,g,0,Z,Math.max(0,ky>54?ky+2:0),Math.min(h,road-4),['#6a6478','#8a8498','#7e788c','#a09aae']);bumps(R,g,Z-(Z<60?5:8),Math.max(0,ky>54?ky+2:0),5,Math.min(h,road-4)-(ky>54?ky+2:0));R(g,'#b4aec0',Z-1,0,2,Math.min(h,road-4));R(g,'#4a4458',Z+1,0,1,Math.min(h,road-4));
+   /* a crossing where the pavement meets the road */
+   if(road<h&&Z>50){bumps(R,g,Z-44,road-9,41,5);for(let a=Z-42;a<Z-8;a+=9)R(g,'#d8d4e0',a,road+3,5,h-road)}
+   streetRow(R,g,0,Z-gut,y0,KTOWN,s,-1,lit);
+   furnish(R,g,0,Z-gut,y0+27,[['scooter',24],['board',13],['bench',28],['pot',12],['stop',38],['hydrant',10],['bike',26]],s,-1,lit);
+   const sy=y0+82;
+   if(sy+30<end){ /* the stream runs across, between stone walls, with stepping stones and lanterns */
+    const X=Z-gut;R(g,'#4a4458',0,sy-3,X+3,32);for(let a=0;a<X;a+=9)for(const b of[0,24]){R(g,(a/9)%3?'#a8a094':'#8f887e',a,sy+b-2,8,4);R(g,'#c8c0b2',a,sy+b-2,8,1)}R(g,'#173a5c',0,sy+3,X,18);R(g,'#0f2a48',0,sy+3,X,3);for(let i=0;i<X/5;i++)R(g,['#ff6a5a','#ffc050','#5ac8a0','#ff8ac8','#8fd0f0'][i%5],(i*23)%X,sy+7+(i*5)%12,3+i%3,1);
+    for(let a=X-30;a>4;a-=72)for(let k=0;k<4;k++){R(g,'#1a1420',a+(k%2)*3-1,sy+3+k*5,10,5);R(g,'#b8b2a8',a+(k%2)*3,sy+3+k*5,8,3)}
+    for(let a=8;a<X-4;a+=26)for(let k=0;k<5;k++)R(g,k%2?'#4e8a48':'#79b45a',a+k*2,sy-5-(k*3)%5,1,8);R(g,'#1a1420',X,sy-10,4,40);R(g,'#8a5a3c',X+1,sy-9,2,38);
+    A.push([sy+2,()=>{for(let a=0;a<X;a+=2)R(g,'#1a1420',a,sy-16+Math.sin(a/38%1*Math.PI)*5,2,1);for(let a=X-9,i=0;a>2;a-=13,i++){const c=['#ff4a3a','#ffc030','#3fcf6a','#ff5ab0'][i%4],b=(sy-15+Math.sin(a/38%1*Math.PI)*5)|0;R(g,'#1a1420',a-1,b,8,8);R(g,c,a,b+1,6,6);R(g,'#ffffff90',a+1,b+2,1,4);R(g,'#ffe8c0',a+2,b+8,2,3);lights.push([c,a,b+1,6,6])}}]);
+    furnish(R,g,0,X,sy-9,[['cart',44],[(x,y)=>ginkgo(x,y),34],['bench',28],[(x,y)=>lamp(x,y),12]],s%2*2,-1,lit)}
+   A.forEach(a=>a[1]());
+   const py=Math.min(end,y0+142);if(py>sy+40)furnish(R,g,0,Z-gut,py,[[(x,y)=>ginkgo(x,y),34],['bench',28],[(x,y)=>pavilion(x,y),44],[(x,y)=>ginkgo(x,y),34],[(x,y)=>lamp(x,y),12]],0,-1,lit);
+   if(y0+206<=end)streetRow(R,g,0,Z-gut,y0+206,KTOWN,s+3,-1,lit)}}
   side(kx+W+7,w,1);
   if(road<h&&kx<46){lamp(5,road-6);lamp(w-7,road-6)}
   if(!globalThis.dinersBelow&&kx>=46&&low>96){const y=road-13;for(let i=0;i<Math.floor(w/104);i++){const x=30+i*104;table(x,y,i%2?BLUE:RED);if(i%2)lamp(x+58,y+3);else{crate(x+44,y+2,i%4?'#3f6fc0':'#c8463a');shrub(x+68,y+4)}}}
@@ -405,9 +499,10 @@ Object.assign(BLOSSOM,{
   const edge=frontAt(h,ky,H,74),alley=[];
   if(wide){ /* an alley: a paved path, then shops with a cherry tree and a red lamp between each two */
    const x=kx+W+30,v=top?ky+4:0,end=(edge??h+90)-4,sw=52;pave(x-1,v,w-x+1,h-v);R(g,'#3a3650',x-1,v,2,h-v);R(g,'#7a7698',x+1,v,1,h-v);
-   for(let y=top?ky+64:ky+50,i=q()*5|0;y<=end;y+=98,i++){alley.push([y,()=>alleyShop(R,g,x+5,y,sw,i)]);if(w-x>sw+26)alley.push([y,()=>alleyShop(R,g,x+5+sw+9,y,sw,i+2)]);
-    const u=y+47;if(u<=end){alley.push([u,()=>{for(let a=x+4;a<w+6;a+=9)leafy(R,g,a+4,u-4,5,['#14202c','#2c4a3c','#4a7a48','#c8d060']);R(g,'#4a4664',x+3,u+1,w-x,2)}],[u+.1,()=>litTree(R,g,x+27,u,i%2)],[u+.2,()=>redLamp(R,g,x+7,u+2)]);for(let a=x+27+46;a<w+14;a+=46)alley.push([u+.1,()=>litTree(R,g,a,u,(i+1)%2)])}}
-   leftCols(kx).forEach(([a,cw],c)=>{for(let y=top?ky+64:ky+50,i=c*2+1;y<=end;y+=98,i++){alley.push([y,()=>alleyShop(R,g,a,y,cw,i)]);const u=y+47;if(u<=end)alley.push([u,()=>{for(let b=a;b<a+cw-4;b+=9)leafy(R,g,b+4,u-4,5,['#14202c','#2c4a3c','#4a7a48','#c8d060']);R(g,'#4a4664',a,u+1,cw,2)}],[u+.1,()=>litTree(R,g,a+cw-26,u,i%2)],[u+.2,()=>{const X=a+cw-11;g.save();g.translate(2*X+2,0);g.scale(-1,1);redLamp(R,g,X,u+2);g.restore()}])}})}
+   {const s=q()*7|0,tree=(a,b,k)=>litTree(R,g,a,b,k),Z=leftEdge(kx),y0=top?ky+60:ky+46,t0=top?ky+2:0,H2=Math.min(h,(edge??h)-2);
+    slabs(R,g,x+3,w,v,H2,['#4c4866','#66627e','#5c5874','#7c7894']);alley.push([-9,()=>japanSide(R,g,x+7,w,y0,end,s,1,tree)]);for(const u of[y0+30])if(u<=end)alley.push([u,()=>redLamp(R,g,x+7,u)]);
+    if(Z>17){alley.push([-10,()=>{slabs(R,g,0,Z,t0,H2,['#4c4866','#66627e','#5c5874','#7c7894']);R(g,'#d8d4e8',Z-5,t0,2,H2-t0);R(g,'#8a86a4',Z-1,t0,2,H2-t0);for(let y=t0+58;y<H2-6;y+=92){R(g,'#2a2638',Z-20,y,11,6);R(g,'#6a6680',Z-19,y+1,9,4);R(g,'#2a2638',Z-17,y+2,5,1)}}],[-8,()=>japanSide(R,g,0,Z-(Z<60?5:8),y0,end,s+2,-1,tree)])}}
+}
   /* a koi canal along the bottom, behind a low hedge. In a tall window there is a terrace above it: trees, benches and lamps, each with space around it */
   if(edge!=null){water(R,g,0,edge,w,h-edge,q);g.globalAlpha=.62;R(g,'#1d5a86',0,edge,w,h-edge);g.globalAlpha=.3;for(let y=edge+7;y<h;y+=9)for(let x=(y*7)%23;x<w;x+=37)R(g,'#8fd0f0',x,y,11,1);g.globalAlpha=1;R(g,'#8a80a8',0,edge-2,w,3);R(g,'#5c5878',0,edge+1,w,2);
    for(let i=0;i<w/46;i++){const x=12+i*46+(i*17)%19,y=edge+9+(i*23)%Math.max(4,h-edge-16);R(g,'#1c3a3a',x-1,y,11,5);R(g,'#3f8a5a',x,y,9,4);R(g,'#7ac07a',x+1,y,5,1);R(g,'#1c3a3a',x+5,y+2,3,2);if(i%2){R(g,'#ff9ac8',x+2,y-2,4,3);R(g,'#ffe0f0',x+3,y-2,2,1)}}}
@@ -458,6 +553,12 @@ japanese:{n:'Japanese',place:'Ramen bar under the night blossoms',tree:'none',la
    "=" is a Pass counter, which can be reached from both sides. The only way round is along the bottom. */
 /* teams of one or two get two halves instead: cook, plate and serve on the left, prep and drinks on the right */
 const DUO_MAP=['#####OO#NN#a#b#c#','#.........=.....d','#.........B.....#','#...PPP...B.....e','#...###...B.....#','#.........=.....f','V.........k.....#','V...............g','#VV##X##DD#h#i#j#'];
+/* Normal with two or three chefs: a kitchen in two halves, one for each cuisine. "|" is a door that only opens for empty hands, so food has to be passed or thrown.
+   move: the counters that slide when the surprise comes, as [x, y, width, height, how far across, how far down] */
+const SPLITS=[
+ {map:['#####OO#NN#a#b#c#','#.........=.....d','#.........=.....X','#...PPP...|..B..e','#...###...=..B..#','#.........D..B..f','V.........D.....#','V.........k.....g','#VV##X#####h#i#j#'],move:[[4,3,3,2,2,0],[13,3,1,3,-1,0]]},
+ {map:['#PPP#OO#NN#a#b#c#','#.........=.....d','#.........D..B..X','#..####...D..B..e','#.........=..B..#','#.........|.....f','V.........=.....#','V.........k.....g','#VV##X#####h#i#j#'],move:[[3,3,4,1,0,2],[13,2,1,3,0,2]]},
+ {map:['#OO#NN#PPP#a#b#c#','#.........=.....d','#.........=..B..X','#..##.....k..B..e','#..##.....=..B..#','#.........D.....f','V.........D.....#','V.........|.....g','#VV##X#####h#i#j#'],move:[[3,3,2,2,3,0],[13,2,1,3,-1,0]]}];
 const STATION_MAP=['#PPP#OO#NN#a#b#c#','#...=.....=.....d','D...=.....B.....#','D...=.....B.....e','#...=.....B.....#','#...=.....B.....f','V...=.....k.....#','V...............g','#VV####X###h#i#j#'];
 
 /* The menu. Each block is one cuisine and one stage: five dishes from easiest to hardest, and a drink.

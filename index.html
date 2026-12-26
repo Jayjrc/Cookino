@@ -46,7 +46,7 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
 .teams{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .team{border:3px solid var(--dark);border-radius:4px;padding:10px;display:grid;gap:6px;align-content:start;background:#ffd97a}.team.b{background:#b5cdf6}
 .team b{font-size:18px}.slot{display:flex;gap:6px;align-items:center;min-height:36px;padding:2px 6px;background:#fff8;border-radius:3px;overflow:hidden;white-space:nowrap}.slot img{height:32px}
-#code{font-size:38px;line-height:1;font-weight:700;letter-spacing:3px}
+#here{padding:8px 10px;border:3px solid var(--dark);border-radius:4px;background:#e6f4d0;font-weight:600;line-height:1.25}#here.new{background:#ffd84f;animation:pop .3s ease-out}.slot.open{opacity:.6;font-style:italic}#code{font-size:38px;line-height:1;font-weight:700;letter-spacing:3px}
 .score{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 14px;border:3px solid var(--dark);border-radius:4px;background:#ffd97a}.score.b{background:#b5cdf6}.score strong{font-size:38px;line-height:1}
 @media(min-width:821px){#menu>.stage{position:sticky;top:0;height:calc(100vh - 48px);align-self:start}}
 @media(max-width:820px){#menu{grid-template-columns:minmax(0,1fr);grid-template-rows:230px auto;gap:12px;padding:16px}#menu .stage{order:-1}#card{align-self:start;width:100%;max-width:560px;justify-self:center}#card h1{font-size:42px}}
@@ -75,7 +75,7 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
     <div class="team"><b>Sunflower</b><div id="s0" style="display:contents"></div><button id="t0">Join</button></div>
     <div class="team b"><b>Blueberry</b><div id="s1" style="display:contents"></div><button id="t1">Join</button></div>
    </div>
-   <div class="gms" id="gm2" role="group" aria-label="Game mode"></div><div class="row" id="hostopts"><div class="row" style="flex:1 1 100%"><label class="g" for="menu20">Appetizer<select id="menu20"></select></label><label class="g" for="menu21">Main<select id="menu21"></select></label><label class="g" for="menu22">Dessert<select id="menu22"></select></label></div><label class="g" for="diff2">Difficulty<select id="diff2"></select></label><button class="plain g" id="size" style="align-self:end"></button></div>
+   <p id="here" role="status"></p><div class="gms" id="gm2" role="group" aria-label="Game mode"></div><div class="row" id="hostopts"><div class="row" style="flex:1 1 100%"><label class="g" for="menu20">Appetizer<select id="menu20"></select></label><label class="g" for="menu21">Main<select id="menu21"></select></label><label class="g" for="menu22">Dessert<select id="menu22"></select></label></div><label class="g" for="diff2">Difficulty<select id="diff2"></select></label><button class="plain g" id="size" style="align-self:end"></button></div>
    <button id="start">Start cooking</button>
    <button class="plain" id="npcgo" hidden>NPCs fill empty spots: on</button>
    <p class="note" id="lmsg" role="status"></p>
@@ -119,7 +119,7 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
 .tk .d{height:40px}.tk .i{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;min-height:20px}.tk .i img{height:28px}
 .bar{width:100%;height:8px;background:#d9b878;border:2px solid var(--dark)}.bar i{display:block;height:100%;background:#6db23c}
 #sign{padding:6px 12px;text-align:center;min-width:112px}#clock{font-size:32px;line-height:1;font-weight:700}
-.pts{display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:600;padding:0 6px;margin-top:3px;border-radius:2px;background:#ffcf5c}.pts.b{background:#a9c5f5}
+.pts{display:flex;justify-content:space-between;gap:12px;font-size:17px;font-weight:600;padding:0 6px;margin-top:3px;border-radius:2px;background:#ffcf5c}.pts.b{background:#a9c5f5}#course.combo{background:#ffb8dc;border-radius:2px;font-weight:700;padding:0 4px}
 #hud .stage{flex:1;margin:-22px 0 0}@media(min-width:1000px){#hud .stage{margin:-156px 190px -14px 8px}#tickets{flex-direction:column;overflow:visible}.tk{flex:none}}
 #bot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;height:48px}
 #tip{padding:8px 14px;background:var(--paper);border:3px solid var(--dark);border-radius:4px;font-size:18px}
@@ -158,18 +158,18 @@ li em{font-style:normal;color:#fff;font-size:11px;font-weight:700;border-radius:
 @media(max-width:640px){#tickets{gap:4px;height:126px}.tk{padding:4px 2px;font-size:13px}.tk .d{height:32px}.tk .i img{height:21px}#sign{min-width:86px;padding:4px 6px}#clock{font-size:25px}.pts{font-size:14px;gap:4px;padding:0 3px}}
 @media(pointer:coarse){#touch{display:flex;justify-content:space-between;align-items:flex-end;touch-action:none}.keys{display:none}
 #stick{width:130px;height:130px;border-radius:50%;background:#43230f66;border:4px solid #fff3cf;pointer-events:auto;touch-action:none;position:relative}#nub{position:absolute;left:36px;top:36px;width:50px;height:50px;border-radius:50%;background:#fff3cf}
-#pads{display:flex;gap:10px;align-items:flex-end}#pads button{width:76px;height:76px;border-radius:50%;padding:0;touch-action:none}#pads #bd{width:58px;height:58px}}
+#pads{display:flex;gap:10px;align-items:flex-end}#pads button{width:76px;height:76px;border-radius:50%;padding:0;touch-action:none}#pads #bd,#pads #bt{width:58px;height:58px;font-size:15px}#padcol{display:grid;gap:6px}}
 </style>
 <div id="hud" hidden>
  <div id="top"><div id="tickets"></div><div class="panel" id="sign"><div id="clock"></div><div id="course"></div><div class="pts"><span>Sun</span><span id="h0"></span></div><div class="pts b" id="hb"><span>Blue</span><span id="h1"></span></div></div></div>
  <div class="stage"></div>
  <div id="rival"><canvas id="mini"></canvas><p id="rlab"></p></div>
- <div id="touch"><div id="stick"><div id="nub"></div></div><div id="pads"><button id="bd" class="plain">Dash</button><button id="bw" class="plain">Cook</button><button id="bg">Grab</button></div></div>
+ <div id="touch"><div id="stick"><div id="nub"></div></div><div id="pads"><div id="padcol"><button id="bt" class="plain">Throw</button><button id="bd" class="plain">Dash</button></div><button id="bw" class="plain">Cook</button><button id="bg">Grab</button></div></div>
  <div id="tip" role="status"></div>
  <div class="panel" id="call" aria-hidden="true" hidden></div>
- <div id="bot"><div class="keys"><kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab and serve <kbd>F</kbd>chop, cook, drinks <kbd>Q</kbd>switch dish or stop <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipe</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="vol2" aria-expanded="false">Volume</button><button class="plain sq" id="exit">Leave</button></div></div>
+ <div id="bot"><div class="keys"><kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab and serve <kbd>F</kbd>chop, cook, drinks <kbd>R</kbd>throw <kbd>Q</kbd>switch or stop <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipe</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="vol2" aria-expanded="false">Volume</button><button class="plain sq" id="exit">Leave</button></div></div>
  <div id="big"></div>
- <div class="panel" id="splash" hidden><h1 id="sname"></h1><p id="splace"></p><div id="smenu"></div><p id="show"><b id="smode"></b> Harder dishes take more work and score more. Switch your <span id="swap">dish</span> with <kbd>Q</kbd>. <kbd>E</kbd>grabs and serves. <kbd>F</kbd>chops, cooks and makes drinks.<br><b>Points:</b> the dish, plus up to half again for good cooking, plus extra for quick service and streaks. Drinks are small extras.<span id="teamtip" hidden><br><b>Together:</b> the dish list shows who is on each dish and what they are doing. Press a dish’s number to help with it, or <kbd>H</kbd> to ask for help.</span></p></div>
+ <div class="panel" id="splash" hidden><h1 id="sname"></h1><p id="splace"></p><div id="smenu"></div><p id="show"><b id="smode"></b> Harder dishes take more work and score more. Switch your <span id="swap">dish</span> with <kbd>Q</kbd>. <kbd>E</kbd>grabs and serves. <kbd>F</kbd>chops, cooks and makes drinks.<br><b>Points:</b> the dish, plus up to half again for good cooking, plus extra for quick service and streaks. Drinks are small extras.<span id="teamtip" hidden><br><b>Together:</b> dishes two chefs make build a combo. A party of two tables pays a big bonus if both dishes arrive close together. <kbd>H</kbd> asks for help.<span id="hardtip"> The hardest dish needs a second chef to hold the pot, and watch out for surprises.</span></span></p></div>
  <div id="side"><div id="pick" role="group" aria-label="Dish to make"></div><div class="panel" id="recipe" aria-label="Recipe"></div></div>
  <div class="panel" id="game" role="dialog" aria-labelledby="gt" hidden><h1 id="gt"></h1><p id="gh" aria-live="polite"></p><canvas id="gcv" aria-hidden="true"></canvas><div class="row"><button class="g" id="gb">E</button><button class="g" id="ga"></button><button class="plain" id="gx">Stop</button></div></div>
 </div>
@@ -188,8 +188,11 @@ let bots=[]; /* the NPC chefs in this match */
 let GM=0; /* the game mode being played or drawn right now */
 const digit=c=>c>='0'&&c<='9';
 /* two stations are enough for one or two chefs. SEAT: which station does a kind of job (0 prep, 1 cook, 2 serve) */
-const DUO=()=>GM===2&&!!S&&S.md<3,SEAT=c=>DUO()&&c===2?1:c;
-const at=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return'#';const c=(GM===2?DUO()?DUO_MAP:STATION_MAP:TH.map)[y][x];return(c>='a'&&c<='k'?slots()[c.charCodeAt(0)-97]:!'ONB'.includes(c)||tools().includes(c))?c:'#'};
+const DUO=()=>GM===2&&!!S&&S.md<3,SPLIT=()=>GM===1&&!!S&&S.md>1,TWO=()=>DUO()||SPLIT(),SEAT=c=>TWO()&&c===2?1:c;
+/* the split kitchen: which half somebody is in, 0 prep on the right, 1 cooking on the left. The wall is column 10 */
+const WALL=10,sideOf=x=>x>WALL*16+8?0:1;
+function splitAt(x,y){const m=SPLITS[TH.cu];if(S.mv)for(const[a,b,w,h,dx,dy]of m.move){const u=x-dx,v=y-dy;if(u>=a&&u<a+w&&v>=b&&v<b+h)return m.map[v][u];if(x>=a&&x<a+w&&y>=b&&y<b+h)return'.'}return m.map[y][x]}
+const at=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return'#';const c=SPLIT()?splitAt(x,y):(GM===2?DUO()?DUO_MAP:STATION_MAP:TH.map)[y][x];return(c>='a'&&c<='k'?slots()[c.charCodeAt(0)-97]:!'ONB'.includes(c)||tools().includes(c))?c:'#'};
 /* a stage shows only the cooking pots, frying pans and boards its three dishes need */
 const tools=()=>TH.tools??=(Object.keys(TH.cook.O).length?'O':'')+(Object.keys(TH.cook.N).length?'N':'')+(TH.menu.some(r=>steps(r).some(q=>/^[a-z]$/.test(q)))?'B':'');
 const slots=()=>TH.slots??=[...new Set(TH.menu.flatMap(steps).filter(k=>k.length===1).map(k=>k.toUpperCase()))]; /* what is in this stage's crates, easy dish first */
@@ -199,15 +202,31 @@ const CUISINE=['Filipino','Korean','Japanese'],COURSE=['Appetizer','Main course'
    secs: the timer for each course. burn: seconds before cooked food burns. order: how long a table waits. gap: seconds between new orders. miss: points lost when a table gives up, ask and lose: the same as order and miss, for the Orders mode. Harder dishes get longer.
    Hands-on jobs: cuts to chop, sides to fry, turns of the spoon and par seconds for each, beat: E and F presses and beatPar seconds for each, notes: letters to press, spd speed, win size of the target */
 const DIFF=[
- {n:'Easy',  secs:[165,200,180],burn:32,order:150,gap:22,miss:5, ask:125,lose:15,cuts:3,sides:2,turns:2,par:2.6,beat:4,beatPar:.42,notes:3,spd:.55,win:.15},
- {n:'Medium',secs:[130,165,150],burn:22,order:120,gap:18,miss:10,ask:88,lose:25,cuts:4,sides:2,turns:3,par:2.2,beat:6,beatPar:.34,notes:4,spd:.8, win:.11},
- {n:'Hard',  secs:[105,135,125],burn:15,order:95, gap:14,miss:15,ask:62,lose:35,cuts:5,sides:3,turns:4,par:1.8,beat:8,beatPar:.27,notes:5,spd:1.1,win:.075}];
+ {n:'Easy',  secs:[165,200,180],burn:28,order:150,gap:22,miss:5, ask:125,lose:15,cuts:3,sides:2,turns:2,par:2.6,beat:4,beatPar:.42,notes:3,spd:.55,win:.15},
+ {n:'Medium',secs:[130,165,150],burn:16,order:120,gap:18,miss:10,ask:88,lose:25,cuts:4,sides:2,turns:3,par:2.2,beat:6,beatPar:.34,notes:4,spd:.8, win:.11},
+ {n:'Hard',  secs:[105,135,125],burn:11,order:95, gap:14,miss:15,ask:62,lose:35,cuts:5,sides:3,turns:4,par:1.8,beat:8,beatPar:.27,notes:5,spd:1.1,win:.075}];
 /* The two ways to play. [name, short note, what to tell the players] */
 const MODES=[['Free choice','You pick what to cook. Tables take any of the three dishes.','Cook any of the three dishes. Every table is happy with any of them.'],
  ['Normal','Each table asks for a dish. Too slow, and they leave and you lose points.','Each table asks for a certain dish by name. The faster you serve it, the more you earn. Too slow, and they leave and you lose points.'],
  ['Stations','Pick prep, cook or serve, and pass food along. Teamwork earns extra.','Pick a station: prep, cook or serve. Pass food over the counters and finish each dish together. More chefs on a dish means a bigger teamwork bonus.']];
 /* the modes players can choose. Free choice, mode 0, is archived: add 0 here to bring it back */
 const OPENMODES=[1,2];
+/* ===== Teams, pace and surprises =====
+   CROWD: how long a table waits with 1, 2 or 3 chefs, compared with playing alone. RAMP: how much faster orders come by the end of a stage.
+   PARTY: how often two tables order together, and TOGETHER: how many seconds apart both dishes may be served for the bonus.
+   EVN: surprises in each stage. RUSH: how long a rush lasts. FIREOUT: when an ignored fire burns out, and FIRECOST what it costs */
+const CROWD=[1,1,.8,.66],RAMP=[.15,.4,.5],PARTY=[.15,.3,.4],TOGETHER=[45,35,28],EVN=[0,2,3],RUSH=18,WARN=4,FIREOUT=24,FIRECOST=20;
+/* the last cooking step of the hardest dish takes two chefs, on Medium and Hard */
+const heavy=(ty,i)=>{if(!S||S.md<2||!S.df)return false;const d=TH.cook[ty]?.[i],c=cooks(TH.menu[2]).at(-1);return!!d&&c?.d===d&&!TH.menu.slice(0,2).some(r=>cooks(r).some(q=>q.d===d))};
+/* slide the counters of the split kitchen, with whatever stands on them */
+function slide(S){const mv=SPLITS[TH.cu].move,to=S.mv?0:1;for(const T of S.T){const K=Object.create(null);for(const k in T.k){let x=k%MW,y=Math.floor(k/MW);for(const[a,b,w,h,dx,dy]of mv){const u=S.mv?x-dx:x,v=S.mv?y-dy:y;if(u>=a&&u<a+w&&v>=b&&v<b+h){x+=to?dx:-dx;y+=to?dy:-dy;break}}K[y*MW+x]=T.k[k]}T.k=K}S.mv=to}
+function light(T,st){if(!T.f){T.f=[st,0];delete T.k[st]}}
+/* the surprises: 1 a fire on the stove, 2 a rush of customers, 3 moving counters */
+function surprises(S,D,prog,dt){
+ if(S.ev){S.ev[1]-=dt;if(S.ev[1]<=0){if(S.ev[0]===3&&SPLIT())slide(S);S.ev=null}}
+ const n=EVN[S.df];if(!S.gm||S.en>=n||S.ev||S.t<14||prog<(S.en+1)/(n+1))return;
+ const kinds=SPLIT()?[1,2,3]:[1,2],k=kinds[(Math.floor(rng(S.sd+S.cs*71+5)*kinds.length)+S.en)%kinds.length];S.en++;S.ev=[k,k===2?RUSH:WARN];
+ if(k===1){const o=[];for(let i=0;i<MW*MH;i++)if('ON'.includes(at(i%MW,Math.floor(i/MW))))o.push(i);if(o.length)for(const T of S.T)light(T,o[Math.floor(rng(S.sd+S.cs*13+S.en)*o.length)])}}
 const lv=S=>DIFF[S.df],BREAK=16,OPEN=S=>S.gm&&S.md===1?2:3;
 /* ===== Points =====
    POINTS: what a dish is worth by its level, the same in every stage. Cooking it perfectly adds half as much again.
@@ -234,10 +253,10 @@ const steps=r=>[...cooks(r).flatMap(m=>[...m.c].filter(x=>!digit(x)).concat(m.ty
 const rng=n=>{let t=Math.imul(n^0x6d2b79f5,1597334677);t^=t>>>15;t=Math.imul(t,2246822519);t^=t>>>13;return(t>>>0)/4294967296};
 /* s points, d dishes, m tables lost, c streak, o open orders, k what is on each station, b where the points came from, z the last few things served,
    g points in each stage, best the top dish: its points, which of the three, and the stage */
-const newTeam=()=>({s:0,d:0,m:0,c:0,oi:0,ot:0,o:[],k:Object.create(null),b:[0,0,0,0,0,0,0],z:[],g:[0,0,0],best:[0,0,0]});
+const newTeam=()=>({s:0,d:0,m:0,c:0,oi:0,ot:0,o:[],k:Object.create(null),b:[0,0,0,0,0,0,0],z:[],g:[0,0,0],best:[0,0,0],cb:0,f:null,fl:null}); /* cb: the team combo. f: a station on fire and for how long. fl: the last throw */
 /* np: whether NPCs fill the empty spots. mu, tu, mm: which kitchen track, which timer, presenting and ending track, and which menu track everyone hears. The host picks.
    mx: the stage each course uses, an index into THEMES. pk: the host's cuisine for each course, -1 for a surprise */
-const newState=(md,df,seed,mx=[0,32,64],pk=[-1,-1,-1],gm=0)=>({np:0,mu:1,tu:1,mm:1,gm,mx,th:mx[0],pk,df,cs:0,e:1,q:0,ph:'l',t:DIFF[df].secs[0],cd:10,md,sd:seed,T:[newTeam(),newTeam()],P:Object.create(null)});
+const newState=(md,df,seed,mx=[0,32,64],pk=[-1,-1,-1],gm=0)=>({np:0,mv:0,ev:null,en:0,mu:1,tu:1,mm:1,gm,mx,th:mx[0],pk,df,cs:0,e:1,q:0,ph:'l',t:DIFF[df].secs[0],cd:10,md,sd:seed,T:[newTeam(),newTeam()],P:Object.create(null)});
 
 /* a part that is the whole dish by itself is plated as you pick it up */
 const dressed=k=>k.length===1&&TH.menu.some(r=>r.k===k)?PLATE+k:k;
@@ -249,9 +268,19 @@ function act(S,id,st,kd=0,q=0){ /* kd: 0 pick up or put down, 1 prepared, 2 cook
  const T=S.T[p.t],K=T.k,ty=at(st%MW,Math.floor(st/MW)),s=K[st],h=p.h,bit=1<<Math.max(0,Object.keys(S.P).filter(i=>S.P[i].t===p.t).sort().indexOf(id)),hold=(i,m)=>{p.h=i;p.q=mix(m,[0,0,bit])},drop=()=>{p.h='';p.q=[0,0,0]},set=(i,m)=>{K[st]={i,g:0,q:m||[0,0,0]}};
  const did=(i,v=1)=>{(p.st??=[0,0,0,0,0,0,0])[i]+=v},well=()=>{did(5,q);did(6)},credit=(m,sum,dish)=>{const ids=Object.keys(S.P).filter(i=>S.P[i].t===p.t).sort().filter((_,i)=>m&(1<<i));for(const i of ids){const s=S.P[i].st??=[0,0,0,0,0,0,0];s[0]+=sum/ids.length;if(dish)s[1]++}};
  if(kd===1){if(h||!canChop(S,p.t,st))return'no';s.i=s.i.toLowerCase();s.g=0;s.q=mix(s.q,[q,1,bit]);did(2);well();return'chop'}
- if(kd===2){if(!(ty==='O'||ty==='N')||!s||!TH.cook[ty][s.i]||s.g>=1)return'no';s.g=1;s.q=mix(s.q,[q,1,bit]);did(3);well();return'chop'}
+ if(kd===2){if(T.f&&T.f[0]===st)return'fire';if(!(ty==='O'||ty==='N')||!s||!TH.cook[ty][s.i]||s.g>=1)return'no';s.g=1;s.q=mix(s.q,[q,1,bit]);did(3);well();return'chop'}
  if(kd===4){if(ty!=='D'||h)return'no';hold(DRINK,[q,1]);did(4);well();return'drink'}
  if(kd===3&&ty!=='V')return'no';
+ if(kd===10){if(!T.f||T.f[0]!==st)return'no';T.f=null;did(2);return'out'}
+ if(kd===9){if(!s||ty!=='O'&&ty!=='N')return'no';s.q=mix(s.q,[0,0,bit]);return'hold'}
+ if(kd>=5){ /* throw what you hold, 5 down, 6 left, 7 right, 8 up. An empty-handed teammate in the way catches it. If not, it lands on the first free counter, or in a pot it fits */
+  if(!h||!single(h))return'no';const[dx,dy]=[[0,1],[-1,0],[1,0],[0,-1]][kd-5],ps=peers().filter(q=>q.id!==id&&S.P[q.id]?.t===p.t&&!S.P[q.id].h);let to=st,kind=0,land=-1;
+  for(let i=1;i<10;i++){const x=st%MW+dx*i,y=Math.floor(st/MW)+dy*i;if(x<0||y<0||x>=MW||y>=MH)break;to=y*MW+x;const c=ps.find(q=>Math.abs(num(q.p.x,0,999,-99)/16-.5-x)<=1&&Math.abs(num(q.p.y,0,999,-99)/16-.5-y)<=1);
+   if(c){const m=1<<Math.max(0,Object.keys(S.P).filter(i=>S.P[i].t===p.t).sort().indexOf(c.id));S.P[c.id].h=h;S.P[c.id].q=mix(p.q,[0,0,m]);kind=1;break}
+   const u=at(x,y),k=K[to];if(i>1&&land<0&&!(T.f&&T.f[0]===to)&&('#=B'.includes(u)&&!k||(u==='O'||u==='N')&&!(k&&TH.cook[u][k.i])&&fitsCook(u,add(k?k.i:'',h))))land=to}
+  if(!kind&&land>=0){to=land;const k=K[to];K[to]={i:add(k?k.i:'',h),g:0,q:mix(k?.q,p.q)};kind=2}
+  T.fl=[(T.fl?.[0]||0)+1,st,to,h,kind];drop();return'throw'}
+ if(T.f&&T.f[0]===st)return'fire';
  const cr=crate(ty);
  if(cr){if(!h){hold(cr);return'take'}if(h===cr){drop();return'put'}return'no'}
  if(ty==='D'){if(h!==DRINK)return'no';drop();return'bin'}
@@ -266,7 +295,11 @@ function act(S,id,st,kd=0,q=0){ /* kd: 0 pick up or put down, 1 prepared, 2 cook
   if(h===DRINK){const o=T.o.find(o=>o.w===1);if(!o)return'nodrink';const b=drinkWorth(),c=Math.round(b*.5*mark(p.q));o.w=2;o.t=Math.min(o.m,o.t+20);credit(p.q[2],give(S,T,o.n,9,[b,c,0,0,0]),0);drop();return'serve'}
   const i=TH.menu.findIndex(r=>h===PLATE+r.k);if(i<0)return'no';
   const j=T.o.findIndex(o=>!S.gm||o.r===i);if(j<0)return'unwanted';if(kd!==3)return'finish';
-  const o=T.o.splice(j,1)[0],b=worth(TH.menu[i]),sum=give(S,T,o.n,i,[b,Math.round(b*.5*mark(mix(p.q,[q,1]))),Math.round((S.gm?b*.5:FAST)*o.t/o.m),T.c*STREAK,S.gm===2?Math.round(b*TEAMUP[[1,2,4].filter(v=>p.q[2]&v).length]):0]);well();credit(p.q[2],sum,1);if(sum>T.best[0])T.best=[sum,i,S.th];T.c=Math.min(T.c+1,5);T.d++;drop();return'serve'}
+  const o=T.o.splice(j,1)[0],b=worth(TH.menu[i]),hands=[1,2,4].filter(v=>p.q[2]&v).length;let w=S.gm===2||S.gm&&S.md>1?Math.round(b*TEAMUP[hands]):0,fl=0;
+  /* the team combo grows with every dish that two or more chefs made: 10% more each time, up to 40% */
+  if(S.gm&&S.md>1&&hands>1){T.cb=Math.min(5,T.cb+1);w+=Math.round(b*.1*(T.cb-1))}
+  if(o.g){const m=T.o.find(x=>x.g===o.g);if(m)m.gt=TOGETHER[S.df];else if(o.gt>0){w+=b;fl=1}}
+  const sum=give(S,T,o.n,i,[b,Math.round(b*.5*mark(mix(p.q,[q,1]))),Math.round((S.gm?b*.5:FAST)*o.t/o.m)+(S.ev?.[0]===2?Math.round(b*.25):0),T.c*STREAK,w],fl);well();credit(p.q[2],sum,1);if(sum>T.best[0])T.best=[sum,i,S.th];T.c=Math.min(T.c+1,5);T.d++;drop();return'serve'}
  if(ty==='O'||ty==='N'){
   const done=s&&TH.cook[ty][s.i];
   if(s&&s.g>=2){if(h)return'no';hold(BURNT);delete K[st];return'take'}
@@ -282,10 +315,10 @@ function act(S,id,st,kd=0,q=0){ /* kd: 0 pick up or put down, 1 prepared, 2 cook
   return'no'}
  return''}
 /* add the points for a dish or drink, and remember the last few so every screen can show them */
-const give=(S,T,n,r,g)=>{let sum=0;g.forEach((v,i)=>{sum+=v;T.b[r===9?4:i===4?6:i]+=v});T.s+=sum;T.g[S.cs]+=sum;T.z.push([n,r,...g]);if(T.z.length>6)T.z.shift();return sum};
+const give=(S,T,n,r,g,fl)=>{let sum=0;g.forEach((v,i)=>{sum+=v;T.b[r===9?4:i===4?6:i]+=v});T.s+=sum;T.g[S.cs]+=sum;T.z.push(fl?[n,r,...g,fl]:[n,r,...g]);if(T.z.length>6)T.z.shift();return sum};
 const canChop=(S,t,st)=>st>=0&&at(st%MW,Math.floor(st/MW))==='B'&&S.T[t].k[st]&&!!TH.ing[S.T[t].k[st].i]?.cut;
 
-const clean=S=>{for(const T of S.T){T.k=Object.create(null);T.o=[];T.ot=0;T.z=[]}for(const i in S.P){S.P[i].h='';S.P[i].q=[0,0]}};
+const clean=S=>{for(const T of S.T){T.k=Object.create(null);T.o=[];T.ot=0;T.z=[];T.f=null;T.fl=null}S.mv=0;S.ev=null;S.en=0;for(const i in S.P){S.P[i].h='';S.P[i].q=[0,0]}};
 /* ph: l lobby, c countdown, p playing, b break between courses, e end */
 function tick(S,dt,host,work){
  const D=DIFF[S.df];CS=S.cs;
@@ -293,24 +326,33 @@ function tick(S,dt,host,work){
  if(S.ph==='b'){S.cd-=dt;if(S.cd<=0&&host)S.ph='p';return}
  if(S.ph!=='p')return;
  S.t=Math.max(0,S.t-dt);if(S.t<=0){if(host){clean(S);S.cd=BREAK;if(S.cs<2){S.cs++;CS=S.cs;S.th=S.mx[S.cs];TH=THEMES[S.th];S.t=D.secs[S.cs];S.ph='b'}else S.ph='e'}return}
+ const prog=1-S.t/D.secs[S.cs],rushed=S.ev?.[0]===2;if(host)surprises(S,D,prog,dt);
  for(const T of S.T){
   for(const st in T.k){const s=T.k[st],ty=at(st%MW,Math.floor(st/MW));if((ty==='N'||ty==='O')&&s.g>=1&&TH.cook[ty][s.i])s.g=Math.min(2,s.g+dt/D.burn)}
-  for(const o of T.o)o.t-=dt;
+  if(T.f){T.f[1]+=dt;if(host&&T.f[1]>=FIREOUT){T.f=null;const l=Math.min(T.s,FIRECOST);T.s-=l;T.b[5]-=l;T.g[S.cs]-=l}}
+  for(const o of T.o){o.t-=dt;if(o.gt>0)o.gt=Math.max(0,o.gt-dt)}
   if(host){
-   T.o=T.o.filter(o=>{if(o.t>0)return true;{const l=Math.min(T.s,S.gm?D.lose:D.miss);T.s-=l;T.b[5]-=l;T.g[S.cs]-=l}T.m++;T.c=0;return false});
-   T.ot-=dt;if(T.o.length<OPEN(S)&&(T.ot<=0||T.o.length<(S.gm&&S.md===1?1:2))){/* two tables in three would also like a drink */{const r=Math.floor(rng(S.sd+T.oi*104729+S.cs*37)*3),m=S.gm?Math.round(D.ask*(.75+TH.menu[r].lv*.1)):D.order;T.o.push({n:T.oi,r,m,w:rng(S.sd+T.oi*7919+S.cs*131)<.67?1:0,t:m})};T.oi++;T.ot=D.gap-S.md*1.5}}}}
+   T.o=T.o.filter(o=>{if(o.t>0)return true;{const l=Math.min(T.s,S.gm?D.lose:D.miss);T.s-=l;T.b[5]-=l;T.g[S.cs]-=l}T.m++;T.c=0;T.cb=0;return false});
+   const slow=S.gm?1-RAMP[S.df]*prog:1,least=S.gm&&S.md===1?1:S.gm&&(rushed||S.md>2&&S.df&&prog>.4)?3:2;T.ot-=dt;
+   /* when a party is next, keep the seats free until two tables can come together */
+   const party=S.gm&&S.md>1&&T.oi>1&&rng(S.sd+T.oi*104729+S.cs*37+5*6151)<PARTY[S.df];
+   if(T.o.length<=OPEN(S)-(party?2:1)&&(T.ot<=0||T.o.length<least)){/* two tables in three would also like a drink */
+    const make=(r,g,k)=>{const n=T.oi++,m=S.gm?Math.round(D.ask*CROWD[S.md]*(.6+.4*slow)*(.9+TH.menu[r].lv*.06)*k):D.order;T.o.push({n,r,m,w:rng(S.sd+n*7919+S.cs*131)<.67?1:0,t:m,g,gt:0})},n=T.oi,roll=k=>rng(S.sd+n*104729+S.cs*37+k*6151),r=Math.floor(roll(0)*3);
+    /* a party: two tables together, with two different dishes */
+    if(party){make(r,n+1,1.25);make((r+1+Math.floor(roll(6)*2))%3,n+1,1.25)}else make(r,0,1);
+    T.ot=rushed?3:Math.max(3,(D.gap-S.md*1.5)*slow*CROWD[S.md])}}}}
 
 /* wire format: short arrays, and never trusted on the way in */
 const r2=v=>Math.round(v*100)/100;
-const pack=S=>({np:S.np,B:bots.map(b=>[b.id,b.k,b.t,b.role,b.pick,Math.round(b.x),Math.round(b.y),b.d,b.m,b.w,b.go??-1]),mu:S.mu,tu:S.tu,mm:S.mm,gm:S.gm,mx:S.mx,pk:S.pk,e:S.e,q:S.q,ph:S.ph,t:r2(S.t),cd:r2(S.cd),md:S.md,df:S.df,cs:S.cs,sd:S.sd,T:S.T.map(T=>[T.s,T.d,T.m,T.c,T.oi,r2(T.ot),T.o.map(o=>[o.n,o.w,r2(o.t),o.r,o.m]),Object.keys(T.k).map(k=>[+k,T.k[k].i,r2(T.k[k].g),...(T.k[k].q||[0,0,0])]),T.b,T.z,T.g,T.best]),P:Object.keys(S.P).map(k=>[k,S.P[k].t,S.P[k].h,S.P[k].a,...(S.P[k].q||[0,0,0]),(S.P[k].st||[]).map(r2)])});
+const pack=S=>({np:S.np,mv:S.mv,ev:S.ev&&[S.ev[0],r2(S.ev[1])],en:S.en,B:bots.map(b=>[b.id,b.k,b.t,b.role,b.pick,Math.round(b.x),Math.round(b.y),b.d,b.m,b.w,b.go??-1,b.tj??-1,b.hd??-1]),mu:S.mu,tu:S.tu,mm:S.mm,gm:S.gm,mx:S.mx,pk:S.pk,e:S.e,q:S.q,ph:S.ph,t:r2(S.t),cd:r2(S.cd),md:S.md,df:S.df,cs:S.cs,sd:S.sd,T:S.T.map(T=>[T.s,T.d,T.m,T.c,T.oi,r2(T.ot),T.o.map(o=>o.g?[o.n,o.w,r2(o.t),o.r,o.m,o.g,r2(o.gt||0)]:[o.n,o.w,r2(o.t),o.r,o.m]),Object.keys(T.k).map(k=>[+k,T.k[k].i,r2(T.k[k].g),...(T.k[k].q||[0,0,0])]),T.b,T.z,T.g,T.best,T.cb,T.f&&[T.f[0],r2(T.f[1])],T.fl]),P:Object.keys(S.P).map(k=>[k,S.P[k].t,S.P[k].h,S.P[k].a,...(S.P[k].q||[0,0,0]),(S.P[k].st||[]).map(r2)])});
 const item=v=>typeof v==='string'&&/^([A-Za-z0-9!$]|@[A-Za-z0-9]{0,4}|[A-Za-z0-9]{2,4})$/.test(v)?v:'';
 const int=(v,a,b)=>Math.round(num(v,a,b)),arr=(v,n)=>Array.isArray(v)?v.slice(0,n):[];
 function unpack(g){
  if(!g||typeof g!=='object')return null;
  const S=newState(g.md===3?3:g.md===1?1:2,int(g.df,0,2),int(g.sd,0,1e9),[0,1,2].map(i=>int(arr(g.mx,3)[i],0,THEMES.length-1)),[0,1,2].map(i=>int(arr(g.pk,3)[i]??-1,-1,2)),int(g.gm,0,2));
- S.np=g.np===1?1:0;S.B=arr(g.B,6).filter(b=>Array.isArray(b)&&/^~\d$/.test(b[0])).map(b=>Object.assign(newNpc(b[0],int(b[1],0,11),b[2]===1?1:0),{role:int(b[3],0,2),pick:int(b[4],0,2),x:num(b[5],0,MW*16,120),y:num(b[6],0,MH*16,120),d:int(b[7],0,3),m:b[8]?1:0,w:int(b[9],-1,MW*MH-1),go:int(b[10],-1,MW*MH-1)}));S.mu=int(g.mu,1,3);S.tu=int(g.tu,1,3);S.mm=int(g.mm,1,3);S.e=int(g.e,1,1e6);S.q=int(g.q,0,1e12);S.cs=int(g.cs,0,2);S.th=S.mx[S.cs];S.ph='lcpbe'.includes(g.ph)&&g.ph?String(g.ph)[0]:'l';S.t=num(g.t,0,600);S.cd=num(g.cd,-5,20);
- S.T=[0,1].map(i=>{const a=arr(arr(g.T,2)[i],12),T=newTeam();T.s=int(a[0],0,99999);T.d=int(a[1],0,999);T.m=int(a[2],0,999);T.c=int(a[3],0,5);T.oi=int(a[4],0,9999);T.ot=num(a[5],-5,60);T.b=newTeam().b.map((_,j)=>int(arr(a[8],7)[j]??0,-99999,99999));T.g=[0,1,2].map(j=>int(arr(a[10],3)[j]??0,-99999,99999));{const v=arr(a[11],3);T.best=[int(v[0],0,9999),int(v[1],0,2),int(v[2],0,THEMES.length-1)]}T.z=arr(a[9],6).map(z=>[0,1,2,3,4,5,6].map(j=>int(arr(z,7)[j],0,j===1?9:9999)));
-  T.o=arr(a[6],4).map(o=>({n:int(arr(o,3)[0],0,9999),w:int(arr(o,3)[1],0,2),r:int(arr(o,5)[3],0,2),m:num(arr(o,5)[4],1,300,100),t:num(arr(o,3)[2],0,300)}));
+ S.np=g.np===1?1:0;S.B=arr(g.B,6).filter(b=>Array.isArray(b)&&/^~\d$/.test(b[0])).map(b=>Object.assign(newNpc(b[0],int(b[1],0,11),b[2]===1?1:0),{role:int(b[3],0,2),pick:int(b[4],0,2),x:num(b[5],0,MW*16,120),y:num(b[6],0,MH*16,120),d:int(b[7],0,3),m:b[8]?1:0,w:int(b[9],-1,MW*MH-1),go:int(b[10],-1,MW*MH-1),tj:int(b[11],-1,MW*MH-1),hd:int(b[12],-1,MW*MH-1)}));S.mv=g.mv===1?1:0;S.en=int(g.en,0,9);S.ev=Array.isArray(g.ev)?[int(g.ev[0],1,3),num(g.ev[1],0,60)]:null;S.mu=int(g.mu,1,3);S.tu=int(g.tu,1,3);S.mm=int(g.mm,1,3);S.e=int(g.e,1,1e6);S.q=int(g.q,0,1e12);S.cs=int(g.cs,0,2);S.th=S.mx[S.cs];S.ph='lcpbe'.includes(g.ph)&&g.ph?String(g.ph)[0]:'l';S.t=num(g.t,0,600);S.cd=num(g.cd,-5,20);
+ S.T=[0,1].map(i=>{const a=arr(arr(g.T,2)[i],15),T=newTeam();T.cb=int(a[12],0,5);if(Array.isArray(a[13]))T.f=[int(a[13][0],0,MW*MH-1),num(a[13][1],0,99)];if(Array.isArray(a[14])&&item(a[14][3]))T.fl=[int(a[14][0],0,1e6),int(a[14][1],0,MW*MH-1),int(a[14][2],0,MW*MH-1),item(a[14][3]),int(a[14][4],0,2)];T.s=int(a[0],0,99999);T.d=int(a[1],0,999);T.m=int(a[2],0,999);T.c=int(a[3],0,5);T.oi=int(a[4],0,9999);T.ot=num(a[5],-5,60);T.b=newTeam().b.map((_,j)=>int(arr(a[8],7)[j]??0,-99999,99999));T.g=[0,1,2].map(j=>int(arr(a[10],3)[j]??0,-99999,99999));{const v=arr(a[11],3);T.best=[int(v[0],0,9999),int(v[1],0,2),int(v[2],0,THEMES.length-1)]}T.z=arr(a[9],6).map(z=>[0,1,2,3,4,5,6,7].slice(0,Math.max(7,Math.min(8,arr(z,8).length))).map(j=>int(arr(z,8)[j],0,j===1?9:9999)));
+  T.o=arr(a[6],4).map(o=>({n:int(arr(o,3)[0],0,9999),w:int(arr(o,3)[1],0,2),r:int(arr(o,5)[3],0,2),m:num(arr(o,5)[4],1,300,100),t:num(arr(o,3)[2],0,300),g:int(arr(o,7)[5]??0,0,9999),gt:num(arr(o,7)[6],0,99)}));
   for(const k of arr(a[7],MW*MH)){const v=arr(k,6),st=int(v[0],0,MW*MH-1),i=item(v[1]);if(i)T.k[st]={i,g:num(v[2],0,2),q:[num(v[3],0,99),int(v[4],0,99),int(v[5],0,7)]}}return T});
  for(const p of arr(g.P,6)){const a=arr(p,8);if(typeof a[0]==='string')S.P[a[0].slice(0,64)]={t:a[1]===1?1:0,h:item(a[2]),a:int(a[3],0,1e9),q:[num(a[4],0,99),int(a[5],0,99),int(a[6],0,7)],st:[0,1,2,3,4,5,6].map(j=>num(arr(a[7],7)[j],0,99999))}}
  return S}
@@ -434,6 +476,9 @@ function shell(tm){
  for(let r=0;r<4;r++)for(let i=-1;i<KW/8+1;i++){const x=i*8+(r%2)*4;R(g,TEAMD[tm],x,r*5,8,6);R(g,r===3?TEAMD[tm]:TEAM[tm],x+1,r*5,6,4);R(g,'#ffffff55',x+1,r*5,6,1)}
  R(g,PAL.o,0,20,KW,1);R(g,'#4a241244',X,Y-32,MW*16,4);
  return shells[id]=c}
+/* the swinging door between the two halves */
+const doorArt=(g,x,y,open)=>{const O=PAL.o;R(g,O,x,y-8,3,24);R(g,O,x+13,y-8,3,24);R(g,'#c98a55',x+1,y-7,1,22);R(g,'#c98a55',x+14,y-7,1,22);if(open){R(g,O,x+2,y-5,4,16);R(g,'#5fb8b0',x+3,y-4,2,14);R(g,O,x+10,y-5,4,16);R(g,'#5fb8b0',x+11,y-4,2,14)}else{R(g,O,x+2,y-3,12,13);R(g,'#5fb8b0',x+3,y-2,10,11);R(g,'#8fdcd4',x+3,y-2,10,1);R(g,O,x+7,y-3,1,13);R(g,'#fff3cf',x+4,y+1,2,3);R(g,'#fff3cf',x+10,y+1,2,3)}};
+const flames=(g,x,y,k,now)=>{for(let i=0;i<7;i++){const h=(6+(i*5+Math.floor(now/90))%7)*k,X=x+1+i*2;R(g,'#e2452f',X,y-h,3,h+2);R(g,'#ff9a2e',X,y-h*.7,2,h*.7+1);if(i%2)R(g,'#ffe26a',X,y-h*.4,2,h*.4+1)}};
 function stationArt(g,ch,x,y,st,s){
  y-=6;
  const D=TH.wood,cr=crate(ch);
@@ -451,11 +496,13 @@ function stationArt(g,ch,x,y,st,s){
  if(s&&(ch==='#'||ch==='='||ch==='B'||ch==='P'))thing(g,s.i,x+1,y+1)}
 const ZONE=['#5fae3a','#f07a2a','#4a8ae0']; /* prep, cook, serve */
 function kitchen(g,tm,S,chefs,target,now){
- g.drawImage(shell(tm),0,0);TH.live?.(R,g,OX,OY,MW*16,calm?0:now);if(GM===2)(DUO()?[[1,9,1],[11,5,0]]:[[1,3,2],[5,5,1],[11,5,0]]).forEach(([x,w,s])=>{const on=g===kx&&s===role,c=ZONE[s];g.globalAlpha=on?.42:.2;R(g,c,OX+x*16,OY+16,w*16,112);g.globalAlpha=1;if(on){R(g,c,OX+x*16,OY+16,w*16,2);R(g,c,OX+x*16,OY+126,w*16,2);R(g,c,OX+x*16,OY+16,2,112);R(g,c,OX+x*16+w*16-2,OY+16,2,112)}});if(g===kx)TRAIL.forEach((t,i)=>{const b=(Math.floor(now/140)-i)%6===0?1:0,x=OX+t%MW*16+8,y=OY+Math.floor(t/MW)*16+8;R(g,'#43230f',x-3-b,y-3-b,6+b*2,6+b*2);R(g,'#ffd84f',x-2-b,y-2-b,4+b*2,4+b*2)});const K=S?S.T[tm].k:{};
+ g.drawImage(shell(tm),0,0);TH.live?.(R,g,OX,OY,MW*16,calm?0:now);if(GM===2||SPLIT())(TWO()?[[1,9,1],[11,5,0]]:[[1,3,2],[5,5,1],[11,5,0]]).forEach(([x,w,s])=>{const on=GM===2&&g===kx&&s===role,c=ZONE[s];g.globalAlpha=GM===1?.1:on?.42:.2;R(g,c,OX+x*16,OY+16,w*16,112);g.globalAlpha=1;if(on){R(g,c,OX+x*16,OY+16,w*16,2);R(g,c,OX+x*16,OY+126,w*16,2);R(g,c,OX+x*16,OY+16,2,112);R(g,c,OX+x*16+w*16-2,OY+16,2,112)}});if(g===kx)TRAIL.forEach((t,i)=>{const b=(Math.floor(now/140)-i)%6===0?1:0,x=OX+t%MW*16+8,y=OY+Math.floor(t/MW)*16+8;R(g,'#43230f',x-3-b,y-3-b,6+b*2,6+b*2);R(g,'#ffd84f',x-2-b,y-2-b,4+b*2,4+b*2)});const K=S?S.T[tm].k:{};
  for(let y=0;y<MH;y++){
-  for(let x=0;x<MW;x++){const ch=at(x,y);if(ch==='.')continue;const st=y*MW+x;stationArt(g,ch,OX+x*16,OY+y*16,st,K[st]);
+  for(let x=0;x<MW;x++){const ch=at(x,y);if(ch==='.')continue;const st=y*MW+x;if(ch==='|'){doorArt(g,OX+x*16,OY+y*16,chefs.some(c=>Math.hypot(c.x-x*16-8,c.y-y*16-8)<20&&!c.h));continue}stationArt(g,ch,OX+x*16,OY+y*16,st,K[st]);
    if(st===target){const X=OX+x*16,Y=OY+y*16-6;g.fillStyle='#fffbe0';for(const[a,b,w,h]of[[0,0,5,1],[0,0,1,5],[11,0,5,1],[15,0,1,5],[0,15,5,1],[0,11,1,5],[11,15,5,1],[15,11,1,5]])g.fillRect(X+a,Y+b,w,h);g.fillStyle='#fffbe033';g.fillRect(X,Y,16,16)}}
   for(const c of chefs)if(clamp(Math.floor(c.y/16),0,MH-1)===y)chef(g,OX+c.x,OY+c.y,c.d,c.m?1+Math.floor(now/110)%4:0,c.k,tm,c.h,c.w)}
+ {const T=S&&GM&&S.T[tm]&&S.T[tm].k===K?S.T[tm]:null;if(T?.f)flames(g,OX+T.f[0]%MW*16,OY+Math.floor(T.f[0]/MW)*16+4,1.1,now);
+  if(T&&S.ev?.[0]===3&&SPLIT()){const on=Math.floor(now/200)%2;for(const[a,b,w,h,dx,dy]of SPLITS[TH.cu].move){const u=S.mv?0:1;g.globalAlpha=on?.6:.25;R(g,'#ff5a3a',OX+(a+dx*u)*16,OY+(b+dy*u)*16,w*16,h*16);g.globalAlpha=1}}}
  for(const st in K){const s=K[st],x=OX+st%MW*16,y=OY+Math.floor(st/MW)*16-6,ch=at(st%MW,Math.floor(st/MW));
   const bar=(v,c)=>{R(g,PAL.o,x+1,y-5,14,4);R(g,'#fff3cf',x+2,y-4,12,2);R(g,c,x+2,y-4,Math.round(12*clamp(v,0,1)),2)};
   if(ch==='B'&&s.g>0)bar(s.g,'#6db23c');
@@ -502,7 +549,7 @@ const takeTrack=i=>{const n=turnOf[i];turnOf[i]=after(n);save();return n};
 let menuTune=1;
 const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,a:[volM,volF]}))}catch{}};
 const nick=v=>(typeof v==='string'?v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,12):'')||'Chef';
-const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(S?.gm===2?role:pick),nx:hint?.st??-1,hl:helpR,hp:performance.now()<helpT?1:0,ac:pend.slice(-8)});
+const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(S?.gm===2?role:pick),nx:hint?.st??-1,hl:helpR,hp:performance.now()<helpT?1:0,tj:G&&G.need&&!G.alone?G.st:-1,hd:G&&G.t==='grip'&&G.hold?G.st:-1,ac:pend.slice(-8)});
 function peers(){
  const own=asMe||mine(),L=!room?[{id:'solo',me:true,p:own}]:room.peers().filter(p=>p.kind==='viewer').map(p=>({id:p.peer,me:p.sameTab,p:p.sameTab?own:p.presence||{}})).filter(p=>(p.me||p.p.v===1)&&!isNpc(p.id));
  L.push(...bots.map(b=>({id:b.id,me:false,p:npcP(b)})));if(asBot)for(const p of L)p.me=p.id===asBot;return L}
@@ -536,7 +583,7 @@ function step(){
    for(const id in S.P){if(by.has(id))gone.delete(id);else{if(!gone.has(id))gone.set(id,now);if(now-gone.get(id)>3000){delete S.P[id];gone.delete(id)}}}
    if(room&&S.ph!=='e')for(const p of ps){const t=p.p.tm;if((t===0||t===1)&&!S.P[p.id]&&!isNpc(p.id)&&humans(t).length<S.md)S.P[p.id]={t,h:'',a:maxAct(p)}}
    if(S.ph!=='e')staff();
-   for(const p of ps){const q=S.P[p.id];if(!q||p.me)continue;for(const a of arr(p.p.ac,8)){const n=int(arr(a,2)[0],0,1e9);if(n>q.a){act(S,p.id,int(arr(a,2)[1],0,MW*MH-1),int(arr(a,4)[2]??0,0,4),num(arr(a,4)[3],0,1));q.a=n}}}}}
+   for(const p of ps){const q=S.P[p.id];if(!q||p.me)continue;for(const a of arr(p.p.ac,8)){const n=int(arr(a,2)[0],0,1e9);if(n>q.a){act(S,p.id,int(arr(a,2)[1],0,MW*MH-1),int(arr(a,4)[2]??0,0,10),num(arr(a,4)[3],0,1));q.a=n}}}}}
  const ph=S.ph;tick(S,dt,host,id=>id===meId?me.w:int(by.get(id)?.p.w,-1,MW*MH-1));if(S.ph!==ph)phase(ph);
  if(host&&bots.length)npcs(dt);
  publish()}
@@ -551,7 +598,7 @@ function phase(was){
  if(S.ph==='p'&&was==='c')beep([660,880],.09);
  if(S.ph==='c'){callKey='';pick=0;auto=true;chosen=false;pend=[]}if(S.ph==='b'){auto=true;chosen=false;me.w=-1;sfx('whoosh')}
  if(S.ph==='p'&&was==='b')beep([660,880],.09);
- mode=S.ph==='l'?'lobby':S.ph==='e'?'end':'play';ui()}
+ mode=S.ph==='l'?'lobby':S.ph==='e'?'end':'play';ui();guiBtn()}
 function start(){if(!host||!S)return;const P=S.P,e=S.e,q=S.q,n=newState(S.md,S.df,Math.floor(Math.random()*1e9),nextMix(S.pk),S.pk,S.gm);n.P=P;for(const i in P){P[i].h='';P[i].q=[0,0];P[i].st=[0,0,0,0,0,0,0]}n.e=e;n.q=q;n.ph='c';n.np=S.np;S=n;bots=[];staff();phase('l');publish(true)}
 /* a surprise round uses all three cultures, one for each stage. Each stage draws three of its five dishes, never the same three twice running */
 const PERM=[[1,2,0],[2,0,1],[0,1,2],[1,0,2],[2,1,0],[0,2,1]];let turn=int(saved.r,0,999),used=Array.from({length:9},(_,i)=>int(arr(saved.v,9)[i]??-1,-1,7));
@@ -572,10 +619,14 @@ const newCode=()=>Array.from({length:4},()=>'BCDFGHJKMNPRSTVWXZ'[Math.random()*1
 
 /* ───────── playing ───────── */
 const keys=new Set(),stick={x:0,y:0};let dash=0,dashCd=0,note='',noteT=0,target=-1;
-const solid=(x,y)=>at(Math.floor(x/16),Math.floor(y/16))!=='.';
+const tileAt=(x,y)=>at(Math.floor(x/16),Math.floor(y/16)),inDoor=()=>[[-5,-4],[5,-4],[-5,3],[5,3]].some(([a,b])=>tileAt(me.x+a,me.y+b)==='|');
+const solid=(x,y)=>{const c=tileAt(x,y);return c==='|'?!!S.P[meId]?.h&&!inDoor():c!=='.'};
+/* the middle of the nearest open floor tile, for anyone standing where a counter has just moved */
+const openNear=(x,y)=>{let b=null,d=1e9;for(let j=0;j<MH;j++)for(let i=0;i<MW;i++)if(at(i,j)==='.'&&sideOf(i*16+8)===sideOf(x)){const e=Math.hypot(i*16+8-x,j*16+8-y);if(e<d){d=e;b=[i*16+8,j*16+8]}}return b||[x,y]};
 const free=(x,y)=>!solid(x-5,y-4)&&!solid(x+5,y-4)&&!solid(x-5,y+3)&&!solid(x+5,y+3);
 function move(dt){
  if(G){me.m=0;me.w=G.st;return}
+ if(SPLIT()&&!free(me.x,me.y)&&!inDoor())[me.x,me.y]=openNear(me.x,me.y);
  const k=(...a)=>a.some(q=>keys.has(q));
  let x=(k('d','arrowright')?1:0)-(k('a','arrowleft')?1:0)+stick.x,y=(k('s','arrowdown')?1:0)-(k('w','arrowup')?1:0)+stick.y;
  const l=Math.hypot(x,y);me.m=l>.2?1:0;dashCd-=dt;dash-=dt;
@@ -585,8 +636,10 @@ function move(dt){
    if(free(me.x+sx,me.y))me.x+=sx;else if(!y)for(const o of[-6,6])if(free(me.x+sx,me.y+o)){me.y+=Math.sign(o)*v/n*.7;break}
    if(free(me.x,me.y+sy))me.y+=sy;else if(!x)for(const o of[-6,6])if(free(me.x+o,me.y+sy)){me.x+=Math.sign(o)*v/n*.7;break}}}
  const[dx,dy]=[[0,1],[-1,0],[1,0],[0,-1]][me.d];target=-1;
- for(const o of[0,-5,5]){const cx=Math.floor((me.x+dx*13+(dy?o:0))/16),cy=Math.floor((me.y+dy*13+(dx?o:0))/16);if(cx>=0&&cy>=0&&cx<MW&&cy<MH&&at(cx,cy)!=='.'){target=cy*MW+cx;break}}
+ for(const o of[0,-5,5]){const cx=Math.floor((me.x+dx*13+(dy?o:0))/16),cy=Math.floor((me.y+dy*13+(dx?o:0))/16);if(cx>=0&&cy>=0&&cx<MW&&cy<MH&&!'.|'.includes(at(cx,cy))){target=cy*MW+cx;break}}
+ if(me.m&&SPLIT()&&S.P[meId]?.h&&!inDoor()&&performance.now()>doorNote&&tileAt(me.x+dx*13,me.y+dy*13)==='|'){doorNote=performance.now()+4000;flash('The door needs empty hands. Pass or throw it over')}
  me.w=-1}
+let doorNote=0;
 function flash(t){note=t;noteT=performance.now()+1600}
 function send(st,kd=0,q=0){const r=act(S,meId,st,kd,q);seq++;pend.push([seq,st,kd,q]);if(host){S.P[meId].a=seq;pend=[]}publish(true);return r}
 function grab(){
@@ -600,16 +653,16 @@ function grab(){
  /^(no|nodrink|unwanted|handsfull)$/.test(r)?beep([160],.05):r&&sfx('ingredient_pop')}
 function chop(){
  if(mode!=='play'||S.ph!=='p'||G||target<0||!S.P[meId])return;
- const p=S.P[meId],s=S.T[p.t].k[target],ty=at(target%MW,Math.floor(target/MW)),t=ty==='D'?'drink':canChop(S,p.t,target)?'prep':(ty==='O'||ty==='N')&&s&&TH.cook[ty][s.i]&&s.g<1?(ty==='O'?'pot':'pan'):'';
+ const p=S.P[meId],s=S.T[p.t].k[target],ty=at(target%MW,Math.floor(target/MW)),t=S.T[p.t].f?.[0]===target?'fire':ty==='D'?'drink':canChop(S,p.t,target)?'prep':(ty==='O'||ty==='N')&&s&&TH.cook[ty][s.i]&&s.g<1?(ty==='O'?'pot':'pan'):'';
  if(!t)return;if(p.h){flash('Free your hands first');return}openGame(t,target)}
 
 /* ───────── hands-on jobs. Easy dishes take short ones, hard dishes take longer ones and more of them ─────────
    chop: F over the line. beat: E and F in turn. stir: arrows in a circle. flip: F at the right moment.
    pour: hold F, then let go. notes: press the letter, E or F, as it reaches the ring. */
 let G=null;const gc=$('gcv'),gg=gc.getContext('2d');gc.width=160;gc.height=84;
-const HOW={chop:'Press F when the knife is over the dotted line',beat:'Press E, then F, then E, then F. Keep it quick',stir:'Press the arrow key that lights up yellow, round and round',flip:'Press F when the marker reaches the yellow stripe',pour:'Hold F to pour. Let go at the green line',notes:'Press the letter when it reaches the ring'};
-const HOWT={chop:'Tap when the knife is over the dotted line',beat:'Tap the two buttons in turn. Keep it quick',stir:'Drag round in circles',flip:'Tap when the marker reaches the yellow stripe',pour:'Hold to pour. Let go at the green line',notes:'Tap the matching button when it reaches the ring'};
-const ACT={chop:'Cut',flip:'Flip',pour:'Hold to pour',beat:'F',notes:'F',stir:''};
+const HOW={chop:'Press F when the knife is over the dotted line',beat:'Press E, then F, then E, then F. Keep it quick',stir:'Press the arrow key that lights up yellow, round and round',flip:'Press F when the marker reaches the yellow stripe',pour:'Hold F to pour. Let go at the green line',notes:'Press the letter when it reaches the ring',grip:'Keep F held down until your teammate is done'};
+const HOWT={chop:'Tap when the knife is over the dotted line',beat:'Tap the two buttons in turn. Keep it quick',stir:'Drag round in circles',flip:'Tap when the marker reaches the yellow stripe',pour:'Hold to pour. Let go at the green line',notes:'Tap the matching button when it reaches the ring',grip:'Keep holding until your teammate is done'};
+const ACT={chop:'Cut',flip:'Flip',pour:'Hold to pour',beat:'F',notes:'F',stir:'',grip:'Hold'};
 const VERBS={shave:'crank',whisk:'whisk',shape:'knead',marinate:'rub',bread:'rub'};
 const coarse=()=>matchMedia('(pointer:coarse)').matches;
 /* the level of the dish a part belongs to: this chef's own dish if it uses the part, or the easiest one that does */
@@ -619,11 +672,13 @@ function jobs(t,st){
  if(t==='prep'){const f=TH.ing[s.i],l=levelOf(s.i.toLowerCase()),title=VERB[f.cut][0]+' the '+f.n;return[f.cut==='chop'?{t:'chop',title,n:Math.max(2,L.cuts+(l>3?1:l<2?-1:0)),item:s.i}:{t:'beat',title,skin:VERBS[f.cut],n:L.beat+l*2,item:s.i,c:f.c}]}
  if(t==='pot'){const d=TH.cook.O[s.i],o=TH.out[d],l=levelOf(d);return[{t:'stir',title:o.say,skin:'pot',n:Math.max(1,L.turns-2+Math.ceil(l/2)),item:s.i,c:o.c}]}
  if(t==='pan'){const d=TH.cook.N[s.i],o=TH.out[d],l=levelOf(d);return[l>3?{t:'notes',title:o.say,skin:'pan',n:L.notes+l-3,item:s.i,c:o.c}:{t:'flip',title:o.say,n:L.sides+(l>2?1:0),item:s.i,c:o.c}]}
+ if(t==='fire')return[{t:'beat',title:'Put out the fire!',skin:'fire',n:L.beat+3,item:'~',c:['#ff9a2e','#e2452f','#ffe26a']}];
+ if(t==='grip')return[{t:'grip',title:'Hold the '+(at(st%MW,Math.floor(st/MW))==='O'?'pot':'pan')+' steady',n:1,item:s.i,c:TH.out[TH.cook[at(st%MW,Math.floor(st/MW))][s.i]]?.c}];
  if(t==='serve'){const h=S.P[meId].h,l=TH.menu.find(r=>h===PLATE+r.k).lv,p={t:'pour',title:'Finishing touch',item:h},g={t:'notes',title:'Garnish the plate',skin:'plate',n:L.notes-1+Math.max(0,l-3),item:h};return l<3?[p]:l<5?[g]:[p,g]}
  return TH.drink.act.map(([t,title,skin])=>({t,title,skin:skin||(t==='pour'?'cup':''),n:{chop:2,beat:L.beat+4,stir:Math.max(1,L.turns-2),notes:L.notes-1}[t]||1,item:'~',c:TH.drink.c}))}
 function openGame(kind,st){
- const T=S.P[meId].t;if(peers().some(p=>!p.me&&S.P[p.id]?.t===T&&p.p.w===st&&at(st%MW,Math.floor(st/MW))!=='V')){flash('A teammate is already on it');return}
- G={kind,st,L:lv(S),list:jobs(kind,st),at:-1,marks:0,was:kind==='serve'?S.P[meId].h:kind==='drink'?'':S.T[T].k[st].i};me.w=st;keys.clear();nextJob();$('game').hidden=false;$('touch').style.visibility='hidden';publish(true)}
+ const T=S.P[meId].t,M=peers().filter(p=>!p.me&&S.P[p.id]?.t===T&&p.p.w===st&&at(st%MW,Math.floor(st/MW))!=='V');if(M.length){if(M.some(p=>p.p.tj===st)&&!M.some(p=>p.p.hd===st))kind='grip';else{flash('A teammate is already on it');return}}
+ G={kind,st,L:lv(S),list:jobs(kind,st),at:-1,marks:0,was:kind==='serve'?S.P[meId].h:kind==='drink'?'':S.T[T].k[st]?.i};{const s=S.T[T].k[st];G.need=(kind==='pot'||kind==='pan')&&heavy(at(st%MW,Math.floor(st/MW)),s.i)&&mates(T).length>0;G.wait=0}if(kind==='grip')send(st,9);me.w=st;keys.clear();nextJob();$('game').hidden=false;$('touch').style.visibility='hidden';publish(true)}
 function nextJob(){
  const j=G.list[++G.at],L=G.L;Object.assign(G,{t:j.t,title:j.title,skin:j.skin||'',n:j.n||1,item:j.item,c:j.c,T:0,i:0,sum:0,tries:0,x:0,v:0,ph:0,lock:.2,a:-Math.PI/2,turn:0,hold:false,aim:.6+Math.random()*.22,slip:0,jump:0,over:0,hit:0,key:'e'});
  if(G.t==='notes')G.notes=Array.from({length:G.n},(_,i)=>({k:Math.random()<.5?'e':'f',at:1.5+i*(.95-L.spd*.28),r:0}));
@@ -631,10 +686,10 @@ function nextJob(){
  $('ga').hidden=G.t==='stir';$('ga').textContent=ACT[G.t]+(coarse()||ACT[G.t]==='F'?'':' (F)');$('gb').hidden=G.t!=='beat'&&G.t!=='notes';$('gx').textContent=coarse()?'Stop':'Stop (Q)'}
 function closeGame(){hiss('');if(!G)return;G=null;me.w=-1;$('game').hidden=true;$('touch').style.visibility='';keys.clear()}
 const close=d=>clamp(1.35-d*.7,0,1); /* d: distance from the target, 1 at the edge of the window */
-function endGame(q){if(G.over)return;G.over=.5;G.q=q=clamp(q,0,1);$('gh').textContent=(q>.9?'Perfect!':q>.65?'Nice work!':q>.35?'Good enough':'A bit messy')+' '+Math.round(q*100)+'%';sfx(q>.65?'correct':'ui_back',.4)}
+function endGame(q){if(G.over)return;G.over=.5;G.q=q=clamp(q,0,1)*(G.alone?.6:1);$('gh').textContent=(q>.9?'Perfect!':q>.65?'Nice work!':q>.35?'Good enough':'A bit messy')+' '+Math.round(q*100)+'%';sfx(q>.65?'correct':'ui_back',.4)}
 /* k: which of the two keys, e or f */
 function press(k='f'){
- if(!G||G.over)return;const L=G.L;
+ if(!G||G.over||G.fr)return;const L=G.L;if(G.t==='grip'){G.hold=true;return}
  if(G.t==='beat'){if(k===G.key){G.i++;G.hit=.1;G.key=k==='e'?'f':'e';beep([k==='e'?300:380],.02);if(G.i>=G.n)endGame(1.25-G.T/G.n/L.beatPar*.4-G.tries*.05)}else{G.tries++;beep([140],.03)}return}
  if(G.t==='notes'){let b=null,e=9;for(const o of G.notes)if(!o.r){const d=Math.abs(o.at-G.T);if(d<e){e=d;b=o}}if(!b||e>.42)return;const w=.1+L.win*.9;
   if(b.k!==k||e>w){b.r=-1;G.slip=.25;beep([140])}else{b.r=1;G.sum+=close(e/w);G.hit=.18;beep([b.k==='e'?520:660],.04)}return}
@@ -642,10 +697,10 @@ function press(k='f'){
  if(G.lock>0)return;
  if(G.t==='chop'){const d=Math.abs(G.x-(G.i+1)/(G.n+1))/L.win;G.tries++;if(d<=1){G.sum+=close(d);G.i++;G.lock=.12;sfx('chop_single');if(G.i>=G.n)endGame(G.sum/G.tries)}else{G.lock=.3;G.slip=.3;beep([140])}}
  if(G.t==='flip'){const d=Math.abs(G.v-.7)/(L.win*1.1);G.sum+=d<=1?close(d):clamp(.5-(d-1)*.3,0,.5);nextSide()}}
-function release(){if(G&&G.t==='pour'&&G.hold&&!G.over){G.hold=false;const d=Math.abs(G.v-G.aim)/L2();endGame(d<=1?close(d):clamp(.5-(d-1)*.2,0,.5))}}
+function release(){if(G&&G.t==='grip')G.hold=false;if(G&&G.t==='pour'&&G.hold&&!G.over){G.hold=false;const d=Math.abs(G.v-G.aim)/L2();endGame(d<=1?close(d):clamp(.5-(d-1)*.2,0,.5))}}
 const L2=()=>G.L.win*.7;
 function nextSide(){G.i++;G.jump=.35;G.v=0;beep([300,420],.04);if(G.i>=G.n)endGame(G.sum/G.n)}
-function spin(d){if(!G||G.t!=='stir'||G.over)return;G.a+=d;G.turn+=d;if(G.turn<0)G.turn=0;if(G.turn>=G.n*Math.PI*2)endGame(clamp(1.5-G.T/(G.n*G.L.par)*.5-G.tries*.05,.2,1))}
+function spin(d){if(!G||G.t!=='stir'||G.over||G.fr)return;G.a+=d;G.turn+=d;if(G.turn<0)G.turn=0;if(G.turn>=G.n*Math.PI*2)endGame(clamp(1.5-G.T/(G.n*G.L.par)*.5-G.tries*.05,.2,1))}
 const DIRS=['arrowup','arrowright','arrowdown','arrowleft'],WS=['w','d','s','a'];
 const nextDir=()=>((Math.round((G.a+Math.PI/2)/(Math.PI/2))+1)%4+4)%4;
 /* Q or Escape stops the job. The food stays where it is. A job that is already done still counts */
@@ -659,15 +714,17 @@ const cap=(g,k,x,y,on)=>{R(g,PAL.o,x-8,y-8,17,17);R(g,on?'#ffd84f':'#e6d3ae',x-7
 const pieces=(cx,cy,r,z)=>{const it=G.item[0]===PLATE||G.item==='~'?'':G.item;[...it].forEach((c,i,a)=>{const w=G.a*.9+i*Math.PI*2/a.length+1;big(c,cx+Math.cos(w)*r-5*z,cy+Math.sin(w)*r*.8-4*z,z)})};
 function game(dt){
  if(!G)return;const g=gg,L=G.L,p=S.P[meId],k=p&&S.T[p.t].k[G.st];
- if(!p||S.ph!=='p'||(G.kind==='serve'?p.h!==G.was:G.kind==='drink'?p.h:!k||k.i!==G.was))return closeGame();
- if(G.over){G.over-=dt;if(G.over<=0){G.marks+=G.q;if(G.at<G.list.length-1)nextJob();else{const{st,kind,marks,list}=G;closeGame();const kd={prep:1,pot:2,pan:2,serve:3,drink:4}[kind],r=send(st,kd,r2(marks/list.length));if(r==='serve'){auto=true;chosen=false;sfx('dish_complete');sfx('coin_reward',.4)}else if(r==='drink'||(r==='chop'&&kd===2))sfx('oven_ding',.4);if(r==='unwanted')flash('That customer has left');return}}}
- else{G.T+=dt;G.lock-=dt;G.slip-=dt;G.hit-=dt;
+ if(!p||S.ph!=='p'||(G.kind==='serve'?p.h!==G.was:G.kind==='drink'?p.h:G.kind==='fire'?!G.over&&S.T[p.t].f?.[0]!==G.st:!k||k.i!==G.was||G.kind==='grip'&&(k.g>=1||!mates(p.t).some(q=>q.p.tj===G.st))))return closeGame();
+ /* a big pot waits for a teammate. If nobody comes, one chef can still do it, but not as well */
+ if(G.need&&!G.alone&&!G.over){const on=mates(p.t).some(q=>q.p.hd===G.st),was=G.fr;G.fr=!on;if(!on&&(G.wait+=dt)>10){G.alone=true;G.fr=false}const w=G.fr?'Big job! A teammate must hold the '+(G.kind==='pot'?'pot':'pan')+' with F. '+Math.ceil(10-G.wait):G.alone?'Nobody came, so do it alone. '+(coarse()?HOWT:HOW)[G.t]:(coarse()?HOWT:HOW)[G.t];if($('gh').textContent!==w)$('gh').textContent=w}else G.fr=false
+ if(G.over){G.over-=dt;if(G.over<=0){G.marks+=G.q;if(G.at<G.list.length-1)nextJob();else{const{st,kind,marks,list}=G;closeGame();const kd={prep:1,pot:2,pan:2,serve:3,drink:4,fire:10}[kind],r=send(st,kd,r2(marks/list.length));if(r==='serve'){auto=true;chosen=false;sfx('dish_complete');sfx('coin_reward',.4)}else if(r==='drink'||(r==='chop'&&kd===2))sfx('oven_ding',.4);if(r==='unwanted')flash('That customer has left');return}}}
+ else if(!G.fr){G.T+=dt;G.lock-=dt;G.slip-=dt;G.hit-=dt;
   if(G.t==='chop'&&G.lock<=0){G.ph+=dt*L.spd;G.x=Math.abs(1-G.ph%2)*1.1-.05}
   if(G.t==='flip'){if(G.jump>0)G.jump-=dt;else{G.v+=dt*L.spd*.5;if(G.v>=1)nextSide()}}
   if(G.t==='pour'&&G.hold){G.v+=dt*L.spd*.7;if(G.v>=1)release()}
   if(G.t==='beat'&&G.T>G.n*L.beatPar*4)endGame(.2);
   if(G.t==='notes'){const w=.1+L.win*.9;for(const o of G.notes)if(!o.r&&G.T-o.at>w)o.r=-1;if(G.notes.every(o=>o.r))endGame(G.sum/G.n)}}
- g.imageSmoothingEnabled=false;R(g,'#8f5638',0,0,160,84);for(let i=0;i<5;i++)R(g,'#7d4a2f',0,i*18+16,160,1);
+ g.imageSmoothingEnabled=false;R(g,G.fr?'#5a4634':'#8f5638',0,0,160,84);for(let i=0;i<5;i++)R(g,'#7d4a2f',0,i*18+16,160,1);
  const O=PAL.o,q=G.c||['#e9e2d0','#cfc6b0','#ffffff'],dots=(n,i)=>{for(let j=0;j<n;j++)R(g,j<i?'#6db23c':'#0005',80-n*4+j*8,78,6,4)};
  if(G.t==='chop'){R(g,O,18,22,124,54);R(g,'#f3d59a',20,24,120,46);R(g,'#dfb56e',20,70,120,4);
   const W=80,x0=40,c=spr(G.item),y=70-c.height*5,n=G.n+1;
@@ -675,7 +732,8 @@ function game(dt){
   if(!G.over){const t=x0+(G.i+1)/n*W,w=L.win*W;g.fillStyle='#ffffff66';g.fillRect(t-w,18,w*2,54);for(let i=0;i<9;i++)R(g,'#fff',t,18+i*6,1,3)}
   const kx=x0+G.x*W,ky=G.slip>0?4:G.lock>0&&G.i?26:4;R(g,O,kx-2,ky,5,34);R(g,'#e6eef4',kx-1,ky+12,3,21);R(g,'#8d5430',kx-1,ky+1,3,11);dots(G.n,G.i)}
  if(G.t==='beat'){const u=G.i/G.n,s=G.key==='f'?-1:1,j=G.hit>0?1:0;
-  if(G.skin==='crank'){R(g,O,52,4,56,10);R(g,'#5f9ad0',54,6,52,6);R(g,O,56,14,48,24);const h=Math.round(22*(1-u*.7));R(g,'#dff4fb',58,15,44,h);R(g,'#a8dcf2',58,15,8,h);R(g,O,50,37,60,5);R(g,'#8fa0b0',52,38,56,3);R(g,O,106,8,14,4);R(g,O,116,s>0?2:10,8,8);R(g,PAL.r,118,s>0?4:12,4,4);R(g,O,52,68,56,7);R(g,'#fffaf0',54,69,52,4);const m=Math.round(24*u);for(let i=0;i<m;i++)R(g,i%3?'#eafaff':'#a8dcf2',80-Math.round(22-i*.8),68-i,Math.round(44-i*1.6),1);if(j)for(let i=0;i<8;i++)R(g,'#fff',62+i*5,44+i*7%18,2,2)}
+  if(G.skin==='fire'){R(g,O,40,52,80,24);R(g,'#565064',42,54,76,20);for(let i=0;i<13;i++){const f=(1-u)*(26+(i*7+Math.floor(G.T*12))%14);R(g,'#e2452f',44+i*5.6,54-f,6,f+4);R(g,'#ff9a2e',45+i*5.6,54-f*.7,4,f*.7+4);R(g,'#ffe26a',46+i*5.6,54-f*.35,2,f*.35+4)}if(j)for(let i=0;i<12;i++)R(g,'#ffffff',(s>0?48:62)+i*4,20+(i*11)%30,4,3)}
+  else if(G.skin==='crank'){R(g,O,52,4,56,10);R(g,'#5f9ad0',54,6,52,6);R(g,O,56,14,48,24);const h=Math.round(22*(1-u*.7));R(g,'#dff4fb',58,15,44,h);R(g,'#a8dcf2',58,15,8,h);R(g,O,50,37,60,5);R(g,'#8fa0b0',52,38,56,3);R(g,O,106,8,14,4);R(g,O,116,s>0?2:10,8,8);R(g,PAL.r,118,s>0?4:12,4,4);R(g,O,52,68,56,7);R(g,'#fffaf0',54,69,52,4);const m=Math.round(24*u);for(let i=0;i<m;i++)R(g,i%3?'#eafaff':'#a8dcf2',80-Math.round(22-i*.8),68-i,Math.round(44-i*1.6),1);if(j)for(let i=0;i<8;i++)R(g,'#fff',62+i*5,44+i*7%18,2,2)}
   else if(G.skin==='knead'){R(g,O,24,60,112,14);R(g,'#f3d59a',26,62,108,8);for(let i=0;i<12;i++)R(g,'#fff8e4',30+i*8.7,60+i%3,3,1);const w=26+(j?8:0)-u*4,h=20-(j?7:0);disc(g,80+s*2,60-h,w+2,O,h/w);disc(g,80+s*2,60-h,w,q[1],h/w);disc(g,79+s*2,59-h,w-2,q[0],(h-2)/(w-2));R(g,q[2],66,56-h*1.5,12,2);for(const a of[-1,1]){const d=a===s?-10:0,X=80+a*(w-6);R(g,O,X-7,38+d-h/2,15,12);R(g,'#f3c9a0',X-6,39+d-h/2,13,10);R(g,'#fff6e4',X-6,20+d,13,16)}}
   else if(G.skin==='squeeze'){const a=j?3:0;for(const d of[-1,1]){disc(g,80+d*(24-a),26,17,O);disc(g,80+d*(24-a),26,15,TH.drink.fruit[1]);disc(g,80+d*(24-a),26,11,TH.drink.fruit[3]);for(let i=0;i<6;i++)R(g,TH.drink.fruit[1],80+d*(24-a)+Math.cos(i*1.05)*6,26+Math.sin(i*1.05)*6,2,2)}if(j)for(let i=0;i<5;i++)R(g,q[0],72+i*4,40+i*5%14,2,4);R(g,O,58,52,44,24);R(g,'#d5eef7',60,52,40,22);const h=Math.round(20*u);R(g,q[0],60,74-h,40,h)}
   else if(G.skin==='sift'){R(g,O,46,18+j*2,68,14);R(g,'#dfe7ee',48,20+j*2,64,10);R(g,q[0],52,20+j*2,Math.round(56*(1-u)),5);for(let i=0;i<14;i++)R(g,q[i%2],54+(i*17)%54,34+(i*11+G.T*60)%26,1,2);R(g,O,44,62,72,13);R(g,'#4a4450',46,62,68,11);R(g,q[0],48+22*(1-u),60,64*u+2,4)}
@@ -683,6 +741,7 @@ function game(dt){
    if(G.skin==='rub'){big(G.item,58+s*3,24,4);for(let i=0;i<u*16;i++)R(g,i%2?'#8a4b26':'#dc9a3a',62+(i*13)%36,30+(i*7)%26,2,2);R(g,O,76+s*14,16+j*8,18,12);R(g,'#f3c9a0',77+s*14,17+j*8,16,10)}
    else{const X=80+s*14;for(let i=0;i<4;i++)R(g,O,X-6+i*4,30,2,24);R(g,O,X-7,52,15,2);R(g,O,X-2,2,6,30);R(g,'#c98a55',X-1,3,4,28)}}
   cap(g,'e',14,40-(G.key==='e'?2:0),G.key==='e');cap(g,'f',146,40-(G.key==='f'?2:0),G.key==='f');R(g,O,38,77,84,6);R(g,'#fff3cf',39,78,82,4);R(g,'#6db23c',39,78,82*u,4)}
+ if(G.t==='grip'){const w=G.hold?0:Math.round(Math.sin(performance.now()/60)*3);disc(g,80+w,44,34,O);disc(g,80+w,44,32,'#a9b5c2');disc(g,80+w,44,27,q[1]);disc(g,80+w,44,25,q[0]);for(const a of[-1,1]){const X=80+w+a*(G.hold?38:50);R(g,O,X-9,34,19,16);R(g,'#e2452f',X-8,35,17,14);R(g,'#ffffff',X-8,46,17,3)}R(g,O,50,78,60,5);R(g,G.hold?'#6db23c':'#e2452f',51,79,58,3)}
  if(G.t==='stir'){const cx=80,cy=42;disc(g,cx,cy,40,O);disc(g,cx,cy,38,'#a9b5c2');disc(g,cx,cy,35,'#6b7584');disc(g,cx,cy,32,q[1]);disc(g,cx,cy,30,q[0]);
   for(let i=0;i<14;i++){const a=i*2.4+G.a*.8,r=8+i%4*6;R(g,q[i%2?2:1],cx+Math.cos(a)*r-1,cy+Math.sin(a)*r-1,3,2)}pieces(cx,cy,15,2);
   const sx=cx+Math.cos(G.a)*20,sy=cy+Math.sin(G.a)*20;for(let i=0;i<14;i++)R(g,i%7===0?O:'#c98a55',sx+i*2.4,sy-i*2.4,4,4);R(g,O,sx-5,sy-4,11,9);R(g,'#c98a55',sx-4,sy-3,9,7);
@@ -711,10 +770,19 @@ function urgent(){const p=S.P[meId];if(S.gm!==1||S.ph!=='p'||!p||G||p.h)return;c
 /* switch the dish you are making. Nothing already cooked is lost */
 function choose(i){helpR=-1;if(mode!=='play'||!S||G)return;if(S.gm===2){if(i===role||i>=PO().length)return;role=i;pickKey='';callKey='';sfx('ui_tap',.4);publish(true);return}if(i===pick)return;pick=i;auto=false;chosen=true;recKey='';pickKey='';sfx('ui_tap',.4);if(S.ph==='p'){const w=mates(S.P[meId]?.t).filter(q=>int(q.p.dp,0,2)===i).map(short);helpT=0;flash(w.length&&S.gm===1?'Helping '+list(w)+' with '+TH.menu[i].n:'Now making '+TH.menu[i].n)}publish(true)}
 const toggle=()=>choose(((S?.gm===2?role:pick)+1)%(S?.gm===2?PO().length:3));
+function toss(){
+ if(mode!=='play'||S.ph!=='p'||G||!S.P[meId])return;const h=S.P[meId].h;if(!h){flash('Pick up an ingredient first, then throw it');return}if(!single(h)){flash('You can only throw single ingredients');return}
+ send(Math.floor(me.y/16)*MW+Math.floor(me.x/16),5+me.d);sfx('whoosh',.5)}
+let flySeen=[0,0];const flying=[];
+/* show the last throw on this team's side, for everybody */
+function flights(g,T,view,now){
+ const f=T.fl;if(f&&f[0]!==flySeen[view]){if(flySeen[view]>0||f[0]===1){flying.push({f,a:now});if(f[4]===1&&S.P[meId]?.h===f[3]&&Math.hypot(f[2]%MW*16+8-me.x,Math.floor(f[2]/MW)*16+8-me.y)<30)flash('You caught the '+plain(f[3])+'!');else if(!f[4])flash('Nobody caught the '+plain(f[3])+'!');sfx(f[4]?'ingredient_pop':'oops',.4)}flySeen[view]=f[0]}if(!f)flySeen[view]=0;
+ for(let i=flying.length;i--;){const{f,a}=flying[i],u=(now-a)/360;if(u>1){flying.splice(i,1);continue}const x0=f[1]%MW*16,y0=Math.floor(f[1]/MW)*16,x1=f[2]%MW*16,y1=Math.floor(f[2]/MW)*16;thing(g,f[3],Math.round(OX+x0+(x1-x0)*u+1),Math.round(OY+y0+(y1-y0)*u-8-Math.sin(u*Math.PI)*22))}}
 function rush(){if(!G&&dashCd<=0){dash=.16;dashCd=.6;beep([260],.03)}}
 function tip(){
  if(!document.hasFocus()&&!matchMedia('(pointer:coarse)').matches)return['','Click the game to use your keyboard'];if(performance.now()<noteT)return['',note];if(!S.P[meId])return['','Watching this round'];CS=S.cs;if(S.ph==='c')return['','Get ready! You can move now'];if(S.ph==='b')return['','Take a breather. '+COURSE[S.cs]+' is next'];if(S.ph!=='p'||target<0)return['','Walk up to a counter'];
  const p=S.P[meId],h=p.h,s=S.T[p.t].k[target],ty=at(target%MW,Math.floor(target/MW));
+ if(S.T[p.t].f?.[0]===target)return h?['','Fire! Put that down first']:['F','Put out the fire!'];{const q=mates(p.t).find(q=>q.p.tj===target);if(q)return h?['',short(q)+' needs a hand. Free yours first']:['F','Hold it steady for '+short(q)]}
  if(ty==='D')return h===DRINK?['E','Pour it away']:h?['','Free your hands to make a drink']:['F','Make '+nameOf(DRINK)];
  const cr=crate(ty),pl=h[0]===PLATE;
  if(cr)return h===cr?['E','Put it back']:h?['','Put that down first']:['E','Take '+nameOf(cr)];
@@ -811,7 +879,7 @@ function seatThem(T,key,ph,now){
   if((s.st==='eat'&&now-s.since>5200)||(s.st==='cross'&&now-s.since>1500)){s.st='idle';s.at=now;s.who=(s.who+1+(Math.random()*20|0))%64}}
  for(const o of T.o){let s=seats.find(s=>s.st==='wait'&&s.n===o.n);
   if(!s){s=seats.filter(s=>s.st==='idle').sort((a,b)=>a.at-b.at)[0]||seats.filter(s=>s.st==='eat'||s.st==='cross').sort((a,b)=>a.since-b.since)[0];if(!s)continue;if(s.st!=='idle'){s.at=now;s.who=(s.who+7)%64}s.st='wait';s.n=o.n;s.cup=o.w===2?2:0}
-  s.t=o.t/o.m;s.sec=o.t;s.w=o.w;s.ask=o.r;if(o.w===2&&!s.cup){s.cup=1;runs.push({i:seats.indexOf(s),cup:1})}}}
+  s.t=o.t/o.m;s.sec=o.t;s.w=o.w;s.ask=o.r;s.g=o.g||0;s.gt=o.gt||0;if(o.w===2&&!s.cup){s.cup=1;runs.push({i:seats.indexOf(s),cup:1})}}}
 /* where the three tables stand: down the left side on a wide screen, above the kitchen on a narrow one */
 const besideKitchen=()=>SIDE;
 const seatAt=i=>SIDE?[ox-45,oy+60+i*61]:[Math.round(ox+KW*[.34,.615,.89][i]),oy+KH+48];
@@ -862,6 +930,7 @@ const myOrder=()=>{const p=S?.P[meId];if(p&&S.gm===1){const m=crewMap(p.t).by;fo
 function orderCards(now,d){
  const mineN=myOrder()?.n,crewN=S.P[meId]&&S.gm===1&&mates(S.P[meId].t).length?crewMap(S.P[meId].t).by:null,side=besideKitchen(),W=(side?Math.min(86,ox-8):72)*hi,H=26*hi,z0=clamp(5.8*hi,10.5*d,17*d),font=z=>cx.font=`700 ${z}px "Pixelify Sans",sans-serif`,box=(c,x,y,w,h)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
  cx.textBaseline='middle';
+ {const g=seats.map((s,i)=>s.st==='wait'&&s.g?[i,s.g]:0).filter(Boolean);if(g.length>1&&g[0][1]===g[1][1]){const[a,b]=[seatAt(g[0][0]),seatAt(g[1][0])];cx.fillStyle='#ff8ac8';const T=(x,y,w,h)=>cx.fillRect(Math.round(x*hi),Math.round(y*hi),Math.round(w*hi),Math.round(h*hi));side?T(a[0]-2,Math.min(a[1],b[1])-10,4,Math.abs(a[1]-b[1])):T(Math.min(a[0],b[0]),a[1]-4,Math.abs(a[0]-b[0]),4)}}
  seats.forEach((s,i)=>{if(s.st!=='wait'||now-s.at<900)return;
   const[sx,sy]=seatAt(i),q=s.t,late=q<.25,slow=q<.5,own=s.n===mineN,beat=!calm&&late&&Math.floor(now/160)%2,X=clamp(sx*hi-W/2,hi,cv.width-W-hi)+(beat?hi:0),Y=(sy-(side?50:52))*hi,b=1.4*hi;
   box('#43230f',X-b,Y-b,W+b*2,H+b*2);box('#43230f',sx*hi-3*hi,Y+H,6*hi,3*hi);
@@ -872,9 +941,9 @@ function orderCards(now,d){
   /* its name, on two lines if it needs them */
   const words=(S.gm?TH.menu[s.ask].n:'Any dish').split(' ');let z=z0*1.12,L;for(;;){font(z);L=[''];for(const w of words){const t=(L[L.length-1]+' '+w).trim();if(cx.measureText(t).width<=tw||!L[L.length-1])L[L.length-1]=t;else L.push(w)}if(z<=z0*.62||L.length<3&&L.every(t=>cx.measureText(t).width<=tw))break;z*=.94}
   cx.textAlign='left';cx.fillStyle='#43230f';L.slice(0,3).forEach((t,n)=>cx.fillText(t,tx,Y+hi+z*.6+n*z*1.02));
-  const zt=Math.min(z0*.92,H*.24);font(zt);cx.fillStyle=late?'#9c1408':slow?'#a34a00':'#4a7a22';{const T=Math.ceil(s.sec),yt=Y+H-4.5*hi-zt*.55;if(Y+hi+Math.min(3,L.length)*z*1.02<=yt-zt*.4)cx.fillText((late?'Hurry! ':'')+(T<60?T+'s':Math.floor(T/60)+':'+String(T%60).padStart(2,'0')),tx,yt)}
+  const zt=Math.min(z0*.92,H*.24);font(zt);cx.fillStyle=late?'#9c1408':slow?'#a34a00':'#4a7a22';{const T=Math.ceil(s.sec),yt=Y+H-4.5*hi-zt*.55;if(Y+hi+Math.min(3,L.length)*z*1.02<=yt-zt*.4)cx.fillText(s.gt>0?'Bonus: '+Math.ceil(s.gt)+'s!':(late?'Hurry! ':'')+(T<60?T+'s':Math.floor(T/60)+':'+String(T%60).padStart(2,'0')),tx,yt)}
   box('#43230f',X+hi,Y+H-4*hi,W-2*hi,3*hi);box('#e6d3ae',X+1.6*hi,Y+H-3.4*hi,W-3.2*hi,1.8*hi);box(late?'#e02a18':slow?'#ee9a2b':'#6db23c',X+1.6*hi,Y+H-3.4*hi,(W-3.2*hi)*clamp(q,0,1),1.8*hi);
-  if(side){font(z0*.8);const on=crewN?.get(s.n)||[],pals=on.filter(q=>!q.me),t='Table '+(i+1)+(crewN?on.length?': '+(on.length>pals.length?'you'+(pals.length?' + '+pals.map(short).join(' + '):''):pals.map(short).join(' + ')):': nobody yet!':own&&S.gm?', yours':''),w=cx.measureText(t).width+z0*.7,yy=Y-b-z0*.35;box('#43230f',X-b,yy-z0*.6,w,z0*1.2);cx.fillStyle=own&&S.gm?'#ffd84f':crewN?pals[0]?.hue||'#ff9a80':'#fff3cf';cx.fillText(t,X-b+z0*.35,yy)}
+  if(side){font(z0*.8);const on=crewN?.get(s.n)||[],pals=on.filter(q=>!q.me),t=(s.g?'Party! ':'')+'Table '+(i+1)+(s.g?'':crewN?on.length?': '+(on.length>pals.length?'you'+(pals.length?' + '+pals.map(short).join(' + '):''):pals.map(short).join(' + ')):': nobody yet!':own&&S.gm?', yours':''),w=cx.measureText(t).width+z0*.7,yy=Y-b-z0*.35;box('#43230f',X-b,yy-z0*.6,w,z0*1.2);cx.fillStyle=s.g?'#ffb0dc':own&&S.gm?'#ffd84f':crewN?pals[0]?.hue||'#ff9a80':'#fff3cf';cx.fillText(t,X-b+z0*.35,yy)}
   cx.textAlign='center'});
  cx.textBaseline='alphabetic'}
 /* tables speak up as they wait: a polite bell at half time, a grumble at a quarter, an alarm in the last seconds */
@@ -987,29 +1056,30 @@ function finale(now){
  if(mv)lines.push('And the MVP is…',mv.n+'! What a chef!');const n=mv&&T>=MVP?5:mv&&T>=WIN+3.1?4:T>=WIN?3:T>=5.1?2:T>=2.9?1:T>=1.9?0:-1;if(n>=0&&pull<.9){const from=[1.9,2.9,5.1,WIN,WIN+3.1,MVP][n],full=lines[n],t=full.slice(0,Math.ceil((T-from)*32)),z=(n===3||n===5?(small?19:30):small?15:21)*px;cx.font=`700 ${z}px "Pixelify Sans",sans-serif`;cx.textAlign='center';cx.textBaseline='middle';
   const bw=cx.measureText(full).width+z*1.4,bh=z*1.9,bx=cxm*h2-bw/2,by=(fy-58)*h2-bh,b=3*px;cx.fillStyle='#2a1210';cx.fillRect(bx-b,by-b,bw+b*2,bh+b*2);cx.fillRect(cxm*h2-9*px,by+bh,18*px,11*px);cx.fillStyle=n===3||n===5?'#ffe27a':'#fffaf0';cx.fillRect(bx,by,bw,bh);cx.fillRect(cxm*h2-6*px,by+bh-1,12*px,8*px);cx.fillStyle='#43230f';cx.fillText(t,cxm*h2,by+bh/2+z*.05);cx.textBaseline='alphabetic'}
  if(T<over-.2&&T>.8)put(coarse()?'Tap to skip':'Click to skip',w/2,h-6,15,'#e8d8c0')}
-let ft=performance.now(),lastTick=0,TRAIL=[];
+let evSeen='',ft=performance.now(),lastTick=0,TRAIL=[];
 function frame(now){
  if(mode==='end'&&S&&endAt){ft=now;TH=THEMES[S.th];CS=S.cs;GM=0;finale(now);requestAnimationFrame(frame);return}
  const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;const play=mode==='play'&&S,ti=S&&mode==='end'?Math.floor(S.th/8):Math.floor(now/7000)%TOUR.length;CS=play?S.cs:0;GM=play?S.gm:0;TH=THEMES[play?S.th:TOUR[ti].i];layout();
  const view=play?(S.P[meId]?.t??0):0;let list=TOUR[ti].list;
- if(play){if(S.ph!=='e'&&S.P[meId])move(dt);else target=-1;urgent();if(S.gm===2){const c=S.ph==='p'&&S.P[meId]&&!G?crew():null;if(c){if(c.r){pick=TH.menu.indexOf(c.r);jobN=c.n??-1}else if(c.st<0||!S.P[meId].h)jobN=-1}hint=guide&&!G?c:null}else hint=guide&&!G?guideNow():null;game(dt);hiss(G?.kind==='pot'?'boil_loop':G?.kind==='pan'?'sizzle_loop':G?.skin==='whisk'?'whisk':'');{const q=S.ph==='p'?Math.ceil(S.t):0;if(q!==lastTick&&q>0&&q<=5)sfx('timer_tick',.35);lastTick=q}const ps=peers();list=chefs(view,ps,dt);
+ if(play){if(S.ph!=='e'&&S.P[meId])move(dt);else target=-1;urgent();if(S.gm===2){const c=S.ph==='p'&&S.P[meId]&&!G?crew():null;if(c){if(c.r){pick=TH.menu.indexOf(c.r);jobN=c.n??-1}else if(c.st<0||!S.P[meId].h)jobN=-1}hint=guideOn()&&!G?duty()||c:null}else hint=guideOn()&&!G?duty()||guideNow():null;if(!guideOn())helpR=-1;game(dt);hiss(G?.kind==='pot'?'boil_loop':G?.kind==='pan'?'sizzle_loop':G?.skin==='whisk'?'whisk':'');{const q=S.ph==='p'?Math.ceil(S.t):0;if(q!==lastTick&&q>0&&q<=5)sfx('timer_tick',.35);lastTick=q}const ps=peers();list=chefs(view,ps,dt);
   if(vs()&&mini.offsetParent){kitchen(mx,1-view,S,chefs(1-view,ps,dt),-1,now)}}
- TRAIL=play&&hint&&hint.st>=0&&hint.st!==target?trail(hint.st).slice(1):[];
- kitchen(kx,view,play?S:TOUR[ti].S,list,play&&S.P[meId]?target:-1,now);
+ TRAIL=play&&hint&&hint.st>=0&&(hint.st!==target||farSide(hint))?trail(hint.st,hint.side).slice(1):[];
+ kitchen(kx,view,play?S:TOUR[ti].S,list,play&&S.P[meId]?target:-1,now);if(play)flights(kx,S.T[view],view,now);
  lx.drawImage(bg,0,0);TH.ambient?.(R,lx,lo.width,lo.height,ox,oy,KW,KH,calm?4000:now);{const W=play?S:TOUR[ti].S,T=W.T[view];seatThem(T,play?view+'.'+S.sd+'.'+S.cs:'tour'+ti,play?S.ph:'p',now);if(play&&S.ph==='p'&&S.P[meId])nag(T,view+'.'+S.sd+'.'+S.cs,now);walkWaiter(now,dt);const hold=play&&S.P[meId]?.h||'',mk0=hold===DRINK||TH.menu.some(r=>hold===PLATE+r.k)?tableFor(T,hold):0;dine(lx,T,W.df,now,mk0);lx.drawImage(kb,ox,oy);drawWaiter(lx,now,mk0>0)}
  cx.imageSmoothingEnabled=false;cx.drawImage(lo,0,0,lo.width*hi,lo.height*hi);
  const d=(devicePixelRatio||1)*hi/sc;cx.textAlign='center';cx.lineJoin='round';
  const text=(t,x,y,s,c)=>{cx.font=`600 ${s*d}px "Pixelify Sans",sans-serif`;cx.lineWidth=5*d;cx.strokeStyle='#43230f';cx.strokeText(t,x,y);cx.fillStyle=c;cx.fillText(t,x,y)};
  if(play&&(room||bots.length)){const crewN=S.P[meId]&&S.ph==='p'?crewMap(view).all:[],tagsAt=[];for(const c of list){const q=crewN.find(q=>q.id===c.id),x=(ox+OX+c.x)*hi;let y=(oy+OY+c.y-31)*hi;if(!q||c.me){text(c.n,x,y,14,c.me?'#fff':'#ffe9a8');if(c.me&&now<helpT)text('Help!',x,y-15*d,17,'#ff9a80');continue}
-  const t=doing(q);cx.font=`600 ${12*d}px "Pixelify Sans",sans-serif`;const w=cx.measureText(t).width/2+4*d,X=clamp(x,w,cv.width-w);for(let k=0;k<3;k++)for(const o of tagsAt)if(Math.abs(o.X-X)<o.w+w+6*d&&Math.abs(o.y-y)<32*d)y=o.y-32*d;tagsAt.push({X,w,y});text(c.n,X,y-13*d,14,q.hue);cx.font=`600 ${12*d}px "Pixelify Sans",sans-serif`;cx.fillStyle='#43230f';cx.fillRect(X-w,y-10*d,w*2,15*d);cx.fillStyle='#fff3cf';cx.fillText(t,X,y+1.5*d);if(q.p.hp)text('Help!',x,y-28*d,19,Math.floor(now/250)%2?'#ff9a80':'#ffe26a')}}
- if(play){const T=S.T[view];if(seen&&seen.v===view){for(const z of T.z){const id=z[0]+'.'+z[1];if(seen.z.has(id))continue;const[,q,b,c,f,k,w=0]=z;pops.push({t:'+'+(b+c+f+k+w),c:'#ffe26a',a:now,big:1},{t:(q===9?TH.drink.n:TH.menu[q]?.n)+' '+b,c:'#fff3cf',a:now,y:1},{t:'Good cooking +'+c,c:'#c8f0a0',a:now,y:2});if(q<9)pops.push({t:'Quick +'+f+(k?', streak +'+k:''),c:'#a8dcf8',a:now,y:3});if(z[6])pops.push({t:'Teamwork +'+z[6],c:'#ffc0e0',a:now,y:4})}
+  const t=doing(q);cx.font=`600 ${12*d}px "Pixelify Sans",sans-serif`;const w=cx.measureText(t).width/2+4*d,X=clamp(x,w,cv.width-w);for(let k=0;k<3;k++)for(const o of tagsAt)if(Math.abs(o.X-X)<o.w+w+6*d&&Math.abs(o.y-y)<32*d)y=o.y-32*d;tagsAt.push({X,w,y});text(c.n,X,y-13*d,14,q.hue);cx.font=`600 ${12*d}px "Pixelify Sans",sans-serif`;if(t){const sos=t==='NEEDS A HAND!';cx.fillStyle=sos&&Math.floor(now/250)%2?'#e2452f':'#43230f';cx.fillRect(X-w,y-10*d,w*2,15*d);cx.fillStyle='#fff3cf';cx.fillText(t,X,y+1.5*d)}if(q.p.hp)text('Help!',x,y-28*d,19,Math.floor(now/250)%2?'#ff9a80':'#ffe26a')}}
+ if(play){const T=S.T[view];if(seen&&seen.v===view){for(const z of T.z){const id=z[0]+'.'+z[1];if(seen.z.has(id))continue;const[,q,b,c,f,k,w=0]=z;pops.push({t:'+'+(b+c+f+k+w),c:'#ffe26a',a:now,big:1},{t:(q===9?TH.drink.n:TH.menu[q]?.n)+' '+b,c:'#fff3cf',a:now,y:1},{t:'Good cooking +'+c,c:'#c8f0a0',a:now,y:2});if(q<9)pops.push({t:'Quick +'+f+(k?', streak +'+k:''),c:'#a8dcf8',a:now,y:3});if(z[6])pops.push({t:(z[7]?'Party served together! +':'Teamwork +')+z[6],c:'#ffc0e0',a:now,y:4});if(q<9&&T.cb>1)pops.push({t:'Team combo x'+T.cb,c:'#ffd0f0',a:now,y:5})}
    if(T.m>seen.m){pops.push({t:'A table left',c:'#ffb09a',a:now,big:1},{t:'−'+(S.gm?DIFF[S.df].lose:DIFF[S.df].miss)+' points',c:'#ffb09a',a:now,y:1});sfx('oops');chime('left')}}seen={v:view,m:T.m,z:new Set(T.z.map(z=>z[0]+'.'+z[1]))}}
   if(play&&S.ph!=='e'){const z=clamp(sc/(devicePixelRatio||1)*5.6,10,17)*d;cx.textBaseline='middle';signs((t,x,y,lit,dim)=>{if(dim)cx.globalAlpha=.62;cx.font=`600 ${z}px "Pixelify Sans",sans-serif`;const w=cx.measureText(t).width+z*.8,H=z*1.4,X=clamp((ox+x)*hi,w/2+2*d,Math.min(cv.width,(ox+KW)*hi)-w/2-2*d),Y=(oy+y)*hi;cx.fillStyle='#43230f';cx.fillRect(X-w/2-2*d,Y-H/2-2*d,w+4*d,H+4*d);cx.fillStyle=lit?'#ffd84f':'#fff3cf';cx.fillRect(X-w/2,Y-H/2,w,H);cx.fillStyle='#43230f';cx.fillText(t,X,Y+z*.04);cx.globalAlpha=1});cx.textBaseline='alphabetic'}
- if(play&&hint&&hint.st>=0&&(hint.st!==target||hint.st>=MW)){const up=hint.st<MW,bob=calm?0:Math.sin(now/170)*2,u=hi;cx.save();cx.translate(Math.round((ox+OX+hint.st%MW*16+8)*hi),Math.round((oy+OY+Math.floor(hint.st/MW)*16+(up?18+bob:-9+bob))*hi));if(up)cx.scale(1,-1);
+ if(play&&hint&&hint.st>=0){const up=hint.st<MW,bob=calm?0:Math.sin(now/170)*2,u=hi;cx.save();cx.translate(Math.round((ox+OX+hint.st%MW*16+8)*hi),Math.round((oy+OY+Math.floor(hint.st/MW)*16+(up?18+bob:-9+bob))*hi));if(up)cx.scale(1,-1);
   for(const[c,e]of[['#43230f',1],['#ffd84f',0]]){cx.fillStyle=c;cx.fillRect(-(2+e)*u,-(12+e)*u,(4+2*e)*u,(6+e)*u);for(let i=-e;i<6;i++)cx.fillRect(-(6-Math.max(0,i)+e)*u,-(6-i)*u,2*(6-Math.max(0,i)+e)*u,u)}cx.fillStyle='#43230f';cx.fillRect(-u,0,2*u,u);cx.restore()}
  if(play&&S.ph==='p')orderCards(now,d);
+ if(play&&S.ph==='p'){const T=S.T[view],ev=S.ev,m=T.f?['Fire on the stove! Put it out with F','#ff9a5a']:ev?.[0]===2?['Rush hour! Dishes pay 25% more: '+Math.ceil(ev[1])+'s','#ffe26a']:ev?.[0]===3?['The counters are about to move!','#ffb09a']:null,k=ev?ev[0]+'.'+S.en:'';if(k!==evSeen){evSeen=k;if(ev)chime(ev[0]===2?'order':'alarm')}if(m&&(calm||Math.floor(now/350)%4))text(m[0],(ox+KW/2)*hi,(oy+OY+30)*hi,24,m[1])}
  /* the station names, painted on the floor */
- if(play&&S.gm===2&&S.ph!=='e'){cx.textBaseline='middle';(DUO()?[[6,1],[13.5,0]]:[[2.5,2],[7.5,1],[13.5,0]]).forEach(([x,s])=>{const on=s===role;cx.globalAlpha=on?.95:.6;text(PO()[s][0].toUpperCase(),(ox+OX+x*16)*hi,(oy+OY+6.95*16)*hi,clamp(hi*6/d,12,24),on?'#ffe26a':'#fff3cf')});cx.globalAlpha=1;cx.textBaseline='alphabetic'}
+ if(play&&(S.gm===2||SPLIT())&&S.ph!=='e'){cx.textBaseline='middle';(TWO()?[[S.gm===1?4.5:6,1],[13.5,0]]:[[2.5,2],[7.5,1],[13.5,0]]).forEach(([x,s])=>{const on=S.gm===2?s===role:s===sideOf(me.x);cx.globalAlpha=on?.95:.6;text(PO()[s][0].toUpperCase(),(ox+OX+x*16)*hi,(oy+OY+6.95*16)*hi,clamp(hi*6/d,12,24),on?'#ffe26a':'#fff3cf')});cx.globalAlpha=1;cx.textBaseline='alphabetic'}
  if(play&&TH.wow)seats.forEach((q,i)=>{const a=now-q.since;if(q.st==='eat'&&a>150&&a<2900){const[x,y]=seatAt(i);text(TH.wow[q.word],Math.max(52*d,x*hi),(y-46)*hi,16,'#fff3cf')}});
  for(let i=pops.length;i--;){const p=pops[i],q=(now-p.a)/2600;if(q>1||!play){pops.splice(i,1);continue}cx.globalAlpha=clamp((1-q)*4,0,1);text(p.t,(ox+OX+62)*hi,(oy+OY+(p.big?84:87)-Math.min(q*8,1)*10)*hi+(p.y||0)*19*d,p.big?30:16,p.c);cx.globalAlpha=1}
  if(play)hud();requestAnimationFrame(frame)}
@@ -1022,7 +1092,7 @@ const img=(k,c)=>{const e=new Image;e.src=icon(k);e.className=c||'';e.alt='';ret
 /* ───────── the guide: works out the next useful thing for this player and says it in plain words ───────── */
 let hint=null;const spots={};
 /* every station a chef can stand next to */
-const stations=()=>spots[TH.no+'.'+GM+DUO()]??=Array.from({length:MW*MH},(_,st)=>({st,x:st%MW,y:Math.floor(st/MW)})).map(o=>({...o,ty:at(o.x,o.y)})).filter(o=>o.ty!=='.'&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>o.x+a>=0&&o.x+a<MW&&o.y+b>=0&&o.y+b<MH&&at(o.x+a,o.y+b)==='.'));
+const stations=()=>spots[TH.no+'.'+GM+DUO()+(SPLIT()?'s'+S.mv:'')]??=Array.from({length:MW*MH},(_,st)=>({st,x:st%MW,y:Math.floor(st/MW)})).map(o=>({...o,ty:at(o.x,o.y),sd:[[1,0],[-1,0],[0,1],[0,-1]].reduce((m,[a,b])=>at(o.x+a,o.y+b)==='.'?m|1<<(o.x+a>WALL?0:1):m,0)})).filter(o=>o.ty!=='.'&&o.ty!=='|'&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>o.x+a>=0&&o.x+a<MW&&o.y+b>=0&&o.y+b<MH&&at(o.x+a,o.y+b)==='.'));
 const plain=k=>nameOf(k).replace(/^(chopped|shaved|whisked|shaped|marinated|breaded) /,''),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const dishNow=()=>TH.menu[pick]||TH.menu[0];
 /* ───────── teamwork in Normal ───────── */
@@ -1031,16 +1101,17 @@ const mates=t=>peers().filter(q=>!q.me&&S.P[q.id]?.t===t),short=q=>nick(q.p.n).r
 /* the job a teammate on this same dish is walking to. Only one of the two gives way, and nobody waits for a chef who stands still */
 const claims=new Map();
 function claimOf(q){
- const c=int(q.p.nx,-1,MW*MH-1),d=int(q.p.hl,-1,2);if(c<0||q.id>=meId||(d>=0?d:int(q.p.dp,0,2))!==pick||S.P[q.id].h||q.p.w>=0||S.gm===2)return -1;
+ const c=int(q.p.nx,-1,MW*MH-1),d=int(q.p.hl,-1,2);if(c<0||q.id>=meId||!SPLIT()&&(d>=0?d:int(q.p.dp,0,2))!==pick||S.P[q.id].h||q.p.w>=0||S.gm===2)return -1;
  const x=Math.round(num(q.p.x,0,999)/6)+'.'+Math.round(num(q.p.y,0,999)/6),o=claims.get(q.id),now=performance.now();if(!o||o.x!==x){claims.set(q.id,{x,at:now});return c}return now-o.at<4000?c:-1}
 /* what a teammate is doing, in a few words */
 const DOING={chop:'chopping',shave:'shaving',whisk:'whisking',shape:'shaping',marinate:'marinating',bread:'breading'};
 function doing(q){
  const T=S.T[S.P[q.id].t],K=T.k,h=S.P[q.id].h,w=int(q.p.w,-1,MW*MH-1),ty=st=>at(st%MW,Math.floor(st/MW)),food=st=>K[st]&&TH.cook[ty(st)]?.[K[st].i];
+ if(int(q.p.hd,-1,999)>=0)return'holding it steady';if(int(q.p.tj,-1,999)>=0&&needsHand(S.P[q.id].t)?.id===q.id)return'NEEDS A HAND!';if(w>=0&&T.f?.[0]===w)return'putting out the fire';
  if(w>=0){const t=ty(w),i=K[w]?.i;if(t==='D')return'making a drink';if(t==='V')return'finishing a plate';if(t==='B'&&i)return(DOING[TH.ing[i]?.cut]||'preparing')+' '+(TH.ing[i]?plain(i):'food');if(food(w))return'cooking '+plain(food(w));return'cooking'}
  if(h===BURNT)return'clearing burnt food';if(h===DRINK)return'serving a drink';
  if(h&&h[0]===PLATE){const r=TH.menu.find(r=>r.k===h.slice(1));return r?'serving '+r.n:'carrying a plate'}if(h)return'has '+list([...h].map(plain));
- const n=int(q.p.nx,-1,MW*MH-1);if(n<0)return S.gm===2?'waiting for food':'free to help';const t=ty(n),k=crate(t);
+ const n=int(q.p.nx,-1,MW*MH-1);if(n<0)return S.df>1&&!isNpc(q.id)?'':S.gm===2?'waiting for food':'free to help';const t=ty(n),k=crate(t);
  return k?'getting '+nameOf(k):t==='D'?'going to make a drink':t==='O'||t==='N'?(K[n]?.g>=1?'taking ':'going to cook ')+(food(n)?plain(food(n)):'food'):t==='B'?'going to chop':t==='P'?'picking up a plate':'picking up food'}
 /* which chefs are cooking for which table. Two chefs on one dish split up if two tables want it */
 const HUES=['#8fdcff','#ffb0dc','#b8f09a'];
@@ -1048,9 +1119,18 @@ function crewMap(t){
  const T=S.T[t],m=new Map(T.o.map(o=>[o.n,[]])),ps=peers().filter(q=>S.P[q.id]?.t===t).sort((a,b)=>a.id<b.id?-1:1);let c=0;for(const q of ps)q.hue=q.me?'#ffd84f':HUES[c++%3];
  if(S.gm===1)for(let r=0;r<3;r++){const on=ps.filter(q=>int(q.p.dp,0,2)===r),os=T.o.filter(o=>o.r===r);if(os.length)on.forEach((q,i)=>m.get(os[i%os.length].n).push(q))}
  return{by:m,all:ps}}
+/* things that cannot wait: a fire, or a teammate who needs a second pair of hands */
+const needsHand=t=>{const L=peers().filter(q=>S.P[q.id]?.t===t);return L.find(q=>!q.me&&int(q.p.tj,-1,MW*MH-1)>=0&&!L.some(o=>o!==q&&o.p.hd===q.p.tj))};
+function duty(){
+ const p=S.P[meId];if(!p||S.ph!=='p')return null;const T=S.T[p.t],L=peers().filter(q=>!q.me&&S.P[q.id]?.t===p.t),q=needsHand(p.t);
+ const o=T.f?{st:T.f[0],key:'F',txt:'Fire! Put it out',kd:10}:q?{st:q.p.tj,key:'F',txt:'Hold the '+(at(q.p.tj%MW,Math.floor(q.p.tj/MW))==='O'?'pot':'pan')+' for '+short(q),kd:9}:null;
+ if(!o||L.some(m=>o.kd===10?m.p.w===o.st||T.f[1]<3&&m.p.nx===o.st&&m.id<meId:m.p.w===o.st&&m.id!==q.id))return null;
+ if(p.h)return null;return{...o,side:SPLIT()?1:undefined}}
+const guideOn=()=>guide&&S.df<2,farSide=h=>!!h&&h.side!=null&&SPLIT()&&h.side!==sideOf(me.x);
 /* the guide for Normal: your own dish first. If that is covered, it finds something useful on a teammate's dish */
 function guideNow(){
  const p=S.P[meId];if(S.gm!==1||!p||S.ph!=='p'){helpR=-1;return coach()}
+ if(SPLIT()){const c=crew();helpR=-1;if(c?.r&&c.st>=0){const i=TH.menu.indexOf(c.r);if(i>=0&&i!==pick)helpR=i}return c}
  const run=r=>{const keep=pick;pick=r;try{return coach()}finally{pick=keep}};
  if(p.h)return helpR>=0?run(helpR):coach();
  helpR=-1;const h=coach(),T=S.T[p.t],team2=mates(p.t);if(!h||h.st>=0||!team2.length)return h;
@@ -1066,7 +1146,7 @@ function coach(){
  const p=S.P[meId];if(!p||S.ph!=='p')return null;
  const T=S.T[p.t],K=T.k,h=p.h,r=dishNow(),C=cooks(r),parts=steps(r).filter(k=>k.length===1),all=stations(),isPlate=i=>i&&i[0]===PLATE;
  const others=[],busy=new Set(),taken=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w);const c=claimOf(q);if(c>=0){const k=crate(at(c%MW,Math.floor(c/MW)));if(k)others.push(k);else taken.add(c)}}
- const near=f=>{let b=null,d=1e9;for(const o of all)if(!(taken.has(o.st)&&!h)&&f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
+ const near=f=>{let b=null,d=1e9;for(const o of all)if(!(taken.has(o.st)&&!h)&&!(T.f&&T.f[0]===o.st)&&f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
  const go=(o,key,txt)=>o&&{st:o.st,key,txt},shelf=(o,s)=>(o.ty==='#'||o.ty==='B')&&s,down=t=>go(near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',t)||go(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin');
  const holds=(o,s,c)=>s&&o.ty===c.ty&&s.i===c.c,takes=(o,s,c,x)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),pot=c=>c.ty==='O'?'cooking pot':'frying pan';
  const whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),used=x=>r.k.includes(x)||C.some(c=>c.c.includes(x)),verb=x=>VERB[TH.ing[x]?.cut||'chop'][0];
@@ -1112,24 +1192,24 @@ function coach(){
 /* ───────── the Stations mode: 0 prep, 1 cook, 2 serve. Any chef can do any job, but the guide gives each one the work of their own station,
    plus any station nobody is standing at. Food goes from station to station over the Pass counters ───────── */
 const POSTS=[['Prep','Chop and shape'],['Cook','Pots and pans'],['Serve','Plates and drinks']];
-const POSTS2=[['Prep','Chop, shape and make drinks'],['Cook and serve','Pots, pans, plates']],PO=()=>DUO()?POSTS2:POSTS;
+const POSTS2=[['Prep','Chop, shape and make drinks'],['Cook and serve','Pots, pans, plates']],PO=()=>TWO()?POSTS2:POSTS;
 let role=0,jobN=-1,aim=null; /* aim: why this chef picked up what they hold */
-const staffed=()=>{const p=S.P[meId],a=[[],[],[]];if(p)for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t)a[int(q.p.dp,0,2)].push(nick(q.p.n));return a};
+const staffed=()=>{const p=S.P[meId],a=[[],[],[]];if(p)for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t)a[SPLIT()?sideOf(num(q.p.x,0,999)):int(q.p.dp,0,2)].push(nick(q.p.n));return a};
 function crew(){
  const p=S.P[meId];if(!p||S.ph!=='p')return null;
- const T=S.T[p.t],K=T.k,h=p.h,all=stations(),isPlate=i=>i&&i[0]===PLATE,men=staffed(),cover=s=>SEAT(s)===role||!men[SEAT(s)].length;
- const others=[],busy=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w)}
- const near=f=>{let b=null,d=1e9;for(const o of all)if(f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
- const top=o=>o.ty==='#'||o.ty==='=',shelf=(o,s)=>(top(o)||o.ty==='B')&&s,whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),orders=T.o,dishes=[...(h&&aim&&aim.r&&TH.menu.includes(aim.r)?[aim.r]:[]),...orders.map(o=>TH.menu[o.r]),...TH.menu];
+ const T=S.T[p.t],K=T.k,h=p.h,all=stations(),isPlate=i=>i&&i[0]===PLATE,men=staffed(),split=SPLIT(),seat=split?sideOf(me.x):role,cover=s=>SEAT(s)===seat||!(split&&h)&&!men[SEAT(s)].length;
+ const others=[],busy=new Set(),taken=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w);if(split){const c=claimOf(q);if(c>=0){const k=crate(at(c%MW,Math.floor(c/MW)));if(k)others.push(k);else taken.add(c)}}}
+ const near=f=>{let b=null,d=1e9;for(const o of all)if(!(h?split&&!(o.sd>>seat&1):taken.has(o.st))&&!(T.f&&T.f[0]===o.st)&&f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
+ const top=o=>o.ty==='#'||o.ty==='=',shelf=(o,s)=>(top(o)||o.ty==='B')&&s,whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),orders=split?[...T.o].sort((a,b)=>(b.r===pick)-(a.r===pick)||a.t-b.t):T.o,dishes=[...(h&&aim&&aim.r&&TH.menu.includes(aim.r)?[aim.r]:[]),...orders.map(o=>TH.menu[o.r]),...TH.menu];
  const say=(o,key,txt,r,n)=>o&&{st:o.st,key,txt,r,n};
  /* where a part goes next, for one dish: 0 it still needs a board, 1 a pot or pan, 2 the plating table */
  const next=(x,r)=>{const C=cooks(r),used=r.k.includes(x)||C.some(c=>c.c.includes(x));if(x.length===1&&!used)return x!==x.toLowerCase()&&(r.k.includes(x.toLowerCase())||C.some(c=>c.c.includes(x.toLowerCase())))?0:-1;return C.some(c=>sub(x,c.c))?1:x.length===1&&r.k.includes(x)?2:-1};
  const into=(x,r)=>{for(const c of cooks(r))if(sub(x,c.c)){const ok=(o,s)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),o=near((o,s)=>s&&ok(o,s))||near((o,s)=>!s&&ok(o,s));if(o)return[o,c]}};
  const table=(k,r)=>near((o,s)=>o.ty==='P'&&s&&sub(add(s.i.slice(1),k),r.k))||near((o,s)=>o.ty==='P'&&!s);
  const put=(txt,r,n)=>say(near((o,s)=>o.ty==='='&&!s)||near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',txt,r,n)||say(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin',r,n);
- const who=s=>men[SEAT(s)].length?men[SEAT(s)].join(' and '):PO()[SEAT(s)][0].toLowerCase();
+ const who=s=>men[SEAT(s)].length?men[SEAT(s)].join(' and '):split?SEAT(s)?'the cooking side':'the prep side':PO()[SEAT(s)][0].toLowerCase();
  if(h===BURNT)return say(near(o=>o.ty==='X'),'E','Throw the burnt food in the bin');
- if(h===DRINK)return orders.some(o=>o.w===1)?say(near(o=>o.ty==='V'),'E','Give the drink to the server'):put('No table wants a drink now. Put it on a counter');
+ if(h===DRINK)return orders.some(o=>o.w===1)?say(near(o=>o.ty==='V'),'E','Give the drink to the server')||put('Pass the drink to '+who(2)):put('No table wants a drink now. Put it on a counter');
  if(h){
   const what=isPlate(h)?'plate':list([...h].map(plain)),idx=(f)=>{const i=dishes.findIndex(f);return i<0?null:[dishes[i],orders.find(o=>TH.menu[o.r]===dishes[i])?.n]};
   if(whole(h)){const o=orderFor(T,h);if(!o)return put('No table is asking for this now. Keep it on a counter');return cover(2)?say(near(o=>o.ty==='V'),'E','Give it to the server'+(tableFor(T,h)?' for table '+tableFor(T,h):''),whole(h),o.n):put('Pass the finished dish to '+who(2),whole(h),o.n)}
@@ -1144,7 +1224,7 @@ function crew(){
  /* empty hands: every useful job, by station, for each order in turn */
  const count=new Map(),lists=[];
  for(const o of orders){
-  const r=TH.menu[o.r],n=(count.get(o.r)||0)+1,C=cooks(r),J=[[],[],[]],job=(s,...a)=>{const j=say(...a,r,o.n);if(j)J[s].push(j)};count.set(o.r,n);
+  const r=TH.menu[o.r],n=(count.get(o.r)||0)+1,C=cooks(r),J=[[],[],[]],job=(s,...a)=>{const j=say(...a,r,o.n);if(!j)return;/* food that the other half cannot reach is brought over by this half */if(split&&a[0]&&a[1]==='E'&&!(a[0].sd>>SEAT(s)&1)){s=a[0].sd&1?0:1;if(/^Pick up/.test(j.txt))j.txt=j.txt.replace('Pick up','Bring over')}J[s].push(j)};count.set(o.r,n);
   const holds=(q,s,c)=>s&&q.ty===c.ty&&s.i===c.c,wants=x=>r.k.includes(x)||C.some(c=>c.c.includes(x)),verb=x=>VERB[TH.ing[x]?.cut||'chop'][0];
   job(2,near((q,s)=>(shelf(q,s)||q.ty==='P'&&s)&&s.i===PLATE+r.k),'E','Pick up the finished '+r.n);
   job(2,near((q,s)=>shelf(q,s)&&isPlate(s.i)&&!whole(s.i)&&sub(s.i.slice(1),r.k)&&table(s.i.slice(1),r)),'E','Pick up the unfinished '+r.n);
@@ -1172,11 +1252,13 @@ function crew(){
   let u=null;for(const x of[...r.k].filter(digit).concat([...r.k].filter(x=>!digit(x))))if(u=need(x))break;
   if(u){const full=TH.ing[u].cut&&!wants(u)&&!near((q,s)=>q.ty==='B'&&!s)&&near((q,s)=>q.ty==='B'&&!TH.ing[s.i]?.cut);if(full)job(0,full,'E','Clear a board: pass the '+(isPlate(K[full.st].i)?'plate':plain(K[full.st].i)));else job(0,near(q=>crate(q.ty)===u),'E','Take '+nameOf(u))}
   lists.push(J)}
+ /* which half to stand in for a job, when the station can be reached from both */
+ const sd=(st,s)=>{if(!split)return;const o=all.find(o=>o.st===st);return o&&!(o.sd>>SEAT(s)&1)?1-SEAT(s):SEAT(s)};
  const pickJob=j=>{aim={r:j.r,move:/^Move|^Clear/.test(j.txt)};return j};
  const thirsty=orders.filter(o=>o.w===1).length,made=[...all.map(o=>K[o.st]?.i),...others].filter(i=>i===DRINK).length,cup=near((o,s)=>shelf(o,s)&&s.i===DRINK),drink=thirsty&&cup?say(cup,'E','Pick up the drink. A table wants it'):thirsty>made?say(near(o=>o.ty==='D'),'F','Make '+nameOf(DRINK)):null;
- for(const J of lists)for(const s of[2,1,0])if(cover(s)&&J[s].length)return pickJob(J[s][0]);
- if(drink&&cover(DUO()?0:2))return drink;
- for(const J of lists)for(const s of[2,1,0])if(J[s].length)return{...pickJob(J[s][0]),txt:'Help '+who(s)+': '+J[s][0].txt[0].toLowerCase()+J[s][0].txt.slice(1)};
+ for(const J of lists)for(const s of[2,1,0])if(cover(s)&&J[s].length)return{...pickJob(J[s][0]),side:sd(J[s][0].st,s)};
+ if(drink&&cover(DUO()||split&&!cup?0:2))return{...drink,side:sd(drink.st,cup?2:0)};
+ for(const J of lists)for(const s of[2,1,0])if(J[s].length)return{...pickJob(J[s][0]),side:sd(J[s][0].st,s),hs:SEAT(s),txt:'Help '+who(s)+': '+J[s][0].txt[0].toLowerCase()+J[s][0].txt.slice(1)};
  return drink||{st:-1,key:'',txt:'All caught up! Get ready for the next order'}}
 /* ───────── NPC chefs, for either mode and either team. The host's game runs them, and everyone else sees them through the game state.
    In Stations they take the stations no player is at. In Normal each one cooks a dish that no teammate is making. ───────── */
@@ -1184,7 +1266,7 @@ let asMe=null,asBot=null; /* set while an NPC is thinking */
 const NPC={walk:60,think:.35,job:[3.2,2.7,2.3],good:[.65,.75,.85]}; /* walking speed, pause before each move, seconds for each hands-on job and how well they do it, by difficulty */
 const isNpc=id=>id[0]==='~',vs=()=>!!room||bots.length>0;
 const newNpc=(id,k,t)=>({id,k,t,n:'NPC '+CHEF[k],role:0,pick:0,aim:null,x:120,y:120,d:0,m:0,w:-1,wait:.6,job:null,fresh:true,log:[]});
-const npcP=b=>({v:1,n:b.n,k:b.k,tm:b.t,x:b.x,y:b.y,d:b.d,m:b.m,w:b.w,dp:S?.gm===2?b.role:b.pick,nx:b.go??-1,hl:-1});
+const npcP=b=>({v:1,n:b.n,k:b.k,tm:b.t,x:b.x,y:b.y,d:b.d,m:b.m,w:b.w,dp:S?.gm===2?b.role:b.pick,nx:b.go??-1,hl:-1,tj:b.tj??-1,hd:b.hd??-1});
 const humans=t=>Object.keys(S.P).filter(i=>S.P[i].t===t&&!isNpc(i)).sort();
 /* keep both teams full: hire an NPC for each empty spot, and let one go when a player takes the spot */
 function staff(){
@@ -1200,6 +1282,11 @@ function posts2(t){const taken=peers().filter(q=>!isNpc(q.id)&&S.P[q.id]?.t===t)
 function as(b,f){const keep={meId,role,aim,pick,x:me.x,y:me.y};asMe=mine();asBot=b.id;meId=b.id;role=b.role;aim=b.aim;pick=b.pick;me.x=b.x;me.y=b.y;try{return f()}finally{b.aim=aim;b.pick=pick;meId=keep.meId;role=keep.role;aim=keep.aim;pick=keep.pick;me.x=keep.x;me.y=keep.y;asMe=asBot=null}}
 /* what an NPC does next in Normal: finish its own dish, and now and then make a drink */
 function solve(b){
+ if(SPLIT()){const T=S.T[b.t],held=S.P[b.id].h,pals=peers().filter(q=>!q.me&&S.P[q.id]?.t===b.t),sos=pals.find(q=>q.p.hp&&!isNpc(q.id));
+  if(!held){if(sos)pick=int(sos.p.dp,0,2);else if((b.fresh||!T.o.some(o=>o.r===pick))&&T.o.length){const busy=pals.map(q=>int(q.p.dp,0,2)),s=[...T.o].sort((a,c)=>a.t-c.t);pick=(s.find(o=>!busy.includes(o.r))||s[0]).r}b.fresh=false}
+  const h=crew();if(!h||h.st<0){b.fresh=true;return null}
+  /* walk over to the other half only after having nothing to do for a moment */
+  if(!held&&h.side!=null&&h.side!==sideOf(me.x)&&pals.some(q=>sideOf(num(q.p.x,0,999))===h.side)){b.idle=(b.idle||0)+1;if(b.idle<6)return null}b.idle=0;return h}
  const T=S.T[b.t],held=S.P[b.id].h,mates=peers().filter(q=>!q.me&&S.P[q.id]?.t===b.t),bar=stations().find(o=>o.ty==='D'),drink=()=>({st:bar.st,key:'F',txt:'drink'});
  const dry=T.o.filter(o=>o.w===1).length>Object.values(T.k).filter(s=>s.i===DRINK).length+mates.filter(q=>S.P[q.id].h===DRINK||at(q.p.w%MW,Math.floor(q.p.w/MW))==='D'&&q.p.w>=0).length;
  if(!held){
@@ -1214,17 +1301,23 @@ function npcs(dt){
  const mineT=S.P[meId]?.t;
  for(const b of[...bots]){
   if(!S.P[b.id])continue;b.m=0;b.wait-=dt;if(b.wait>0)continue;const clash=st=>b.t===mineT&&G?.st===st;
+  if(b.job&&(b.tj??-1)>=0){if(peers().some(q=>q.id!==b.id&&S.P[q.id]?.t===b.t&&q.p.hd===b.tj)){if(!b.got){b.got=1;b.wait=1.6;b.w=b.tj;continue}}else if(!b.got&&(b.hw+=.25)<8){b.wait=.25;b.w=b.tj;continue}if(!b.got)b.job.q*=.6;b.tj=-1}
   if(b.job){const{st,kd,q,key}=b.job;b.job=null;b.w=-1;b.wait=NPC.think*(.7+Math.random()*.6);if(clash(st)&&kd!==0&&kd!==3)continue;const r=act(S,b.id,st,kd,q);if(r==='serve')b.fresh=true;
    /* going round in circles: put a stop to it, take a breath and start over */
    b.log.push(key+r);if(b.log.length>10)b.log.shift();if(b.log.filter(k=>k===key+r).length>3){b.log=[];b.fresh=true;b.aim=null;b.wait=1+Math.random()*2;const p=S.P[b.id];if(p.h){p.h='';p.q=[0,0,0]}}
    continue}
-  const plan=as(b,()=>{let h;if(S.gm===2){h=crew();if(!h||h.st<0||/^Help /.test(h.txt))return null;if(h.r)pick=TH.menu.indexOf(h.r)}else if(!(h=solve(b)))return null;
-   const path=trail(h.st),ty=at(h.st%MW,Math.floor(h.st/MW)),kind=h.key==='F'?(ty==='B'?'prep':ty==='D'?'drink':ty==='O'?'pot':'pan'):ty==='V'&&S.P[b.id].h!==DRINK?'serve':'';return{h,path,n:kind?jobs(kind,h.st).length:0,kd:{prep:1,pot:2,pan:2,serve:3,drink:4}[kind]||0}});
+  /* holding a pot for a teammate, for as long as they cook */
+  if((b.hd??-1)>=0){if(peers().some(q=>q.id!==b.id&&S.P[q.id]?.t===b.t&&q.p.tj===b.hd)){b.w=b.hd;b.wait=.2;continue}b.hd=-1;b.w=-1}
+  if(SPLIT()&&!'.|'.includes(tileAt(b.x,b.y)))[b.x,b.y]=openNear(b.x,b.y);
+  const plan=as(b,()=>{const e=duty();if(!e)return null;const path=trail(e.st,e.side);return path.length?{h:e,path,n:e.kd===10?1:0,kd:e.kd}:null})||as(b,()=>{let h;if(S.gm===2){h=crew();if(!h||h.st<0)return null;/* with nothing of its own to do, lend a hand to another NPC's station */if(/^Help /.test(h.txt)&&((b.idle=(b.idle||0)+1)<6||peers().some(q=>!isNpc(q.id)&&S.P[q.id]?.t===b.t&&SEAT(int(q.p.dp,0,2))===h.hs)))return null;b.idle=0;if(h.r)pick=TH.menu.indexOf(h.r)}else if(!(h=solve(b)))return null;
+   const path=trail(h.st,h.side),ty=at(h.st%MW,Math.floor(h.st/MW)),kind=h.key==='F'?(ty==='B'?'prep':ty==='D'?'drink':ty==='O'?'pot':'pan'):ty==='V'&&S.P[b.id].h!==DRINK?'serve':'';return{h,path,n:kind?jobs(kind,h.st).length:0,kd:{prep:1,pot:2,pan:2,serve:3,drink:4}[kind]||0}});
   if(!plan||!plan.path.length){b.go=-1;b.wait=.25;b.d=0;continue}
   const{h,path}=plan;b.go=h.st;const tx=path[Math.min(1,path.length-1)],dx=tx%MW*16+8-b.x,dy=Math.floor(tx/MW)*16+8-b.y,far=Math.hypot(dx,dy);
   if(path.length>1||far>2){b.m=1;const l=Math.min(1,dt*NPC.walk/(far||1));b.x+=dx*l;b.y+=dy*l;b.d=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):dy<0?3:0;continue}
   const sx=h.st%MW*16+8-b.x,sy=Math.floor(h.st/MW)*16+8-b.y;b.d=Math.abs(sx)>Math.abs(sy)?(sx<0?1:2):sy<0?3:0;
   if(plan.n&&clash(h.st)&&plan.kd!==3){b.wait=.3;continue}
+  if(plan.kd===9){act(S,b.id,h.st,9);b.hd=h.st;b.w=h.st;b.wait=.2;continue}
+  if(plan.kd===2){const s=S.T[b.t].k[h.st];b.tj=s&&heavy(at(h.st%MW,Math.floor(h.st/MW)),s.i)&&peers().some(q=>q.id!==b.id&&S.P[q.id]?.t===b.t)?h.st:-1;b.hw=0;b.got=0}
   b.job={st:h.st,kd:plan.kd,key:h.key+h.txt,q:clamp(NPC.good[S.df]+(Math.random()-.5)*.25,0,1)};b.w=plan.n&&plan.kd!==3?h.st:-1;b.wait=plan.n?plan.n*NPC.job[S.df]:.15}}
 /* the recipe as numbered steps. done looks at the whole kitchen, hands included */
 function recipe(r,T,t){
@@ -1234,17 +1327,17 @@ function recipe(r,T,t){
  for(const{ty,c,d}of C){for(const x of[...c].reverse())if(!digit(x)&&x!==x.toUpperCase())prep(x,d);out.push(['Put the '+list([...c].map(plain))+' in a '+(ty==='O'?'cooking pot':'frying pan'),cooked(d,0),1]);out.push([TH.out[d].say,cooked(d,1),1])}
  for(const x of r.k)if(!digit(x)&&x!==x.toUpperCase())prep(x);
  if(r.k.length>1)out.push(['Put the '+list([...r.k].map(plain))+' on the plating table',items.some(i=>i===PLATE+r.k),2]);out.push(['Give it to the server',false,2]);return out}
-const stepList=(L,cur)=>{const o=document.createElement('ol'),from=Math.max(0,cur-1);o.style.counterReset='n '+from;L.forEach(([t,d,s],i)=>{if(i<from)return;const e=document.createElement('li');e.textContent=t;e.className=d?'done':i===cur?'cur':'';if(s!=null&&GM===2){const g=document.createElement('em');g.textContent=DUO()?['Prep','Cook'][SEAT(s)]:POSTS[s][0];g.style.background=ZONE[SEAT(s)];e.prepend(g)}o.append(e)});return o};
+const stepList=(L,cur)=>{const o=document.createElement('ol'),from=Math.max(0,cur-1);o.style.counterReset='n '+from;L.forEach(([t,d,s],i)=>{if(i<from)return;const e=document.createElement('li');e.textContent=t;e.className=d?'done':i===cur?'cur':'';if(s!=null&&(GM===2||SPLIT())){const g=document.createElement('em');g.textContent=TWO()?['Prep','Cook'][SEAT(s)]:POSTS[s][0];g.style.background=ZONE[SEAT(s)];e.prepend(g)}o.append(e)});return o};
 const SIGN={O:'Cooking pot',N:'Frying pan',B:'Chop',P:'Plating table',V:'Serve',X:'Bin',D:'Drinks','=':'Pass'};
 /* a name sign on every station: one for each crate and one for each group of the same thing */
 /* the shortest walk from the chef to a station, as floor tiles */
-function trail(st){
+function trail(st,side){const held=!!S.P[meId]?.h;
  const id=(x,y)=>y*MW+x,s0=id(Math.floor(me.x/16),Math.floor(me.y/16)),from=new Map([[s0,-1]]),q=[s0],gx=st%MW,gy=Math.floor(st/MW);
- while(q.length){const c=q.shift(),x=c%MW,y=Math.floor(c/MW);if(Math.abs(x-gx)+Math.abs(y-gy)===1){const o=[];let n=c;while(n>=0){o.unshift(n);n=from.get(n)}return o}
-  for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=id(x+a,y+b);if(x+a>=0&&x+a<MW&&y+b>=0&&y+b<MH&&at(x+a,y+b)==='.'&&!from.has(n)){from.set(n,c);q.push(n)}}}return[]}
+ while(q.length){const c=q.shift(),x=c%MW,y=Math.floor(c/MW);if(Math.abs(x-gx)+Math.abs(y-gy)===1&&at(x,y)!=='|'&&(side==null||(x>WALL?0:1)===side)){const o=[];let n=c;while(n>=0){o.unshift(n);n=from.get(n)}return o}
+  for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=id(x+a,y+b);if(x+a>=0&&x+a<MW&&y+b>=0&&y+b<MH&&(at(x+a,y+b)==='.'||at(x+a,y+b)==='|'&&!held)&&!from.has(n)){from.set(n,c);q.push(n)}}}return[]}
 function signs(put){
  const mine=new Set((GM===2?S.T[S.P[meId]?.t||0].o.map(o=>TH.menu[o.r]).flatMap(steps):steps(dishNow())).filter(k=>k.length===1).map(k=>k.toUpperCase()));let last=null;
- for(const o of stations()){const cr=crate(o.ty);if(!cr&&!SIGN[o.ty]||o.ty==='V'&&o.x===0)continue;if(!cr&&(at(o.x-1,o.y)===o.ty||at(o.x,o.y+1)===o.ty))continue;
+ for(const o of stations()){const cr=crate(o.ty);if(o.ty==='='&&SPLIT()&&(o.y>1||o.x!==WALL))continue;if(!cr&&!SIGN[o.ty]||o.ty==='V'&&o.x===0)continue;if(!cr&&(at(o.x-1,o.y)===o.ty||at(o.x,o.y+1)===o.ty))continue;
   let w=1;if(!cr)while(at(o.x+w,o.y)===o.ty)w++;const t=cr?nameOf(cr):SIGN[o.ty],edge=o.x===0||o.x===MW-1||at(o.x,o.y-1)===o.ty,under=o.y>0&&o.y<MH-1&&!edge&&at(o.x,o.y+1)!=='.',lit=hint&&hint.st>=0&&(cr?hint.st===o.st:at(hint.st%MW,Math.floor(hint.st/MW))===o.ty&&Math.abs(hint.st%MW-o.x)<=w&&Math.abs(Math.floor(hint.st/MW)-o.y)<3);
   /* names along the back wall sit at two heights when they would touch */
   let y=edge?o.y*16+18:o.y===0?-13:under?o.y*16-10:o.y*16+14;const x=OX+o.x*16+8*w,half=t.length*2.05+4;if(o.y===0){if(last&&x-half<last.x+last.half&&!last.up){y-=11;last={x,half,up:1}}else last={x,half,up:0}}
@@ -1254,7 +1347,7 @@ function tipSpot(){const k=sc/(devicePixelRatio||1);$('tip').style.top=Math.max(
 /* keep the team lines on the dish list up to date without rebuilding the buttons, so a click never gets lost */
 function teamList(L,T,v){
  hearCalls(L);const hue=new Map(crewMap(v).all.map(q=>[q.id,q.hue])),set=(e,k,f)=>{if(e&&e.dataset.k!==k){e.dataset.k=k;f(e)}};
- [...$('pick').children].slice(0,3).forEach((b,i)=>{const on=L.filter(q=>int(q.p.dp,0,2)===i),want=T.o.some(o=>o.r===i),mineIt=i===pick,rows=S.ph!=='p'?[]:[...(helpR===i?[['You: helping','#8a4a12']]:[]),...on.map(q=>[short(q)+': '+doing(q),hue.get(q.id),q.p.hp])];
+ [...$('pick').children].slice(0,3).forEach((b,i)=>{const on=L.filter(q=>int(q.p.dp,0,2)===i),want=T.o.some(o=>o.r===i),mineIt=i===pick,rows=S.ph!=='p'?[]:[...(helpR===i?[['You: helping','#8a4a12']]:[]),...on.map(q=>[short(q)+(doing(q)?': '+doing(q):''),hue.get(q.id),q.p.hp])];
   if(!rows.length&&want&&!mineIt&&S.ph==='p')rows.push(['Nobody on it yet!','',2]);
   set(b.querySelector('.who'),JSON.stringify(rows),e=>e.replaceChildren(...rows.map(([t,c,f])=>{const x=document.createElement('span'),dot=document.createElement('i');dot.className='dot';dot.style.background=c||'#e0483a';x.append(...(c?[dot]:[]),(f===1?'HELP! ':'')+t);if(f)x.className='sos';return x})));
   const R=want||on.length||mineIt?recipe(TH.menu[i],S.ph==='p'?T:null,v).map(q=>q[1]?1:0):[],some=R.some(Boolean);set(b.querySelector('.steps'),some?R.join(''):'',e=>{e.title=some?R.filter(Boolean).length+' of '+R.length+' steps done':'';e.replaceChildren(...(some?R:[]).map(q=>{const c=document.createElement('span');c.className=q?'on':'';return c}))})});
@@ -1262,7 +1355,7 @@ function teamList(L,T,v){
 function hud(){
  const now=performance.now();if(now-hudT<80)return;hudT=now;const v=S.P[meId]?.t??0,T=S.T[v];
  const t=S.ph==='b'?Math.max(0,Math.ceil(S.cd)):Math.ceil(S.t);$('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('clock').style.color=t<=20?'#b3301d':'';
- document.querySelector('.keys').style.visibility=S.cs>0||T.d>0?'hidden':'';$('h0').textContent=S.T[0].s;$('h1').textContent=S.T[1].s;const cs=S.cs;$('course').textContent=S.ph==='b'?'Break':COURSE[cs];
+ document.querySelector('.keys').style.visibility=S.cs>0||T.d>0?'hidden':'';$('h0').textContent=S.T[0].s;$('h1').textContent=S.T[1].s;const cs=S.cs;$('course').textContent=S.ph==='b'?'Break':T.cb>1?'Team combo x'+T.cb:COURSE[cs];$('course').className=T.cb>1&&S.ph==='p'?'combo':'';
  if(S.ph==='p'&&cs!==shown){shown=cs;until=now+1900;if(cs)beep([523,784],.12)}
  const sp=(S.ph==='c'||S.ph==='b')&&S.cd>2.9;$('splash').hidden=!sp;
  if(sp){const k=S.ph+cs+TH.no+S.mx.join('')+S.T[0].s+'.'+S.T[1].s;if($('sname').dataset.t!==k){$('sname').dataset.t=k;const b=S.ph==='b';
@@ -1270,10 +1363,10 @@ function hud(){
   const row=(k,n,pts)=>{const e=document.createElement('div'),a=document.createElement('span'),v=document.createElement('b');e.className='d3';a.textContent=n;v.textContent=pts;e.append(img(k),a,v);return e};
   $('smenu').replaceChildren(...[0,1,2].map(c=>{const e=document.createElement('div'),t=document.createElement('b');
    if(b){const r=TH.menu[c],w=document.createElement('p');t.textContent=r.n;w.textContent=TIER[c]+', '+worth(r)+' points';e.append(t,img(PLATE+r.k),w);return e}
-   const keep=TH;TH=THEMES[S.mx[c]];t.textContent=COURSE[c]+', '+TH.n;e.append(t,...TH.menu.map(r=>row(PLATE+r.k,r.n,worth(r))),row(DRINK,TH.drink.n,drinkWorth()));TH=keep;return e}));$('show').hidden=b;$('smode').textContent=S.gm===2&&S.md<3?'Two stations: one chef preps and makes drinks, the other cooks and serves. Pass food over the middle counter. Two chefs on a dish means a teamwork bonus.':MODES[S.gm][2];$('swap').textContent=S.gm===2?'station':'dish';$('teamtip').hidden=S.gm!==1||!mates(v).length}}
+   const keep=TH;TH=THEMES[S.mx[c]];t.textContent=COURSE[c]+', '+TH.n;e.append(t,...TH.menu.map(r=>row(PLATE+r.k,r.n,worth(r))),row(DRINK,TH.drink.n,drinkWorth()));TH=keep;return e}));$('show').hidden=b;$('smode').textContent=S.gm===1&&S.md>1?'The kitchen is in two halves: ingredients and boards on the right, stoves and serving on the left. The door only opens for empty hands, so pass food over the counter, or throw it with R.':S.gm===2&&S.md<3?'Two stations: one chef preps and makes drinks, the other cooks and serves. Pass food over the middle counter. Two chefs on a dish means a teamwork bonus.':MODES[S.gm][2];$('swap').textContent=S.gm===2?'station':'dish';$('teamtip').hidden=!S.gm||!mates(v).length;$('hardtip').hidden=!S.df}}
  $('big').textContent=S.ph==='c'||S.ph==='b'?(sp?'':Math.max(1,Math.ceil(S.cd))):now<until?COURSE[cs]:'';
- const here=tip(),busyNote=now<noteT||!document.hasFocus(),at1=hint&&hint.st===target,H=hint&&!busyNote?at1||hint.st<0?[hint.key,hint.txt,'']:['',hint.txt,here[0]?here:'Follow the yellow dots']:[here[0],here[1],''],
-  goal=S.ph==='p'&&S.P[meId]?TH.menu[helpR>=0?helpR:pick]:null,with2=goal&&S.gm===1?mates(v).filter(q=>int(q.p.dp,0,2)===(helpR>=0?helpR:pick)).map(short):[],ord=goal?helpR>=0?T.o.find(o=>o.r===helpR):myOrder():null,tb=ord?seats.findIndex(s=>s.st==='wait'&&s.n===ord.n)+1:0,GL=goal?recipe(goal,T,v):[],gn=GL.findIndex(q=>!q[1])+1,tk=JSON.stringify([H,goal?.n,tb,gn,S.gm===2?role+'.'+!!ord:'',helpR,with2]);
+ const here=tip(),busyNote=now<noteT||!document.hasFocus(),at1=hint&&hint.st===target&&!farSide(hint),H=hint&&!busyNote?at1||hint.st<0?[hint.key,hint.txt,'']:['',hint.txt,farSide(hint)?'Go through the door':here[0]?here:'Follow the yellow dots']:[here[0],here[1],''],
+  goal=S.ph==='p'&&S.P[meId]?TH.menu[helpR>=0?helpR:pick]:null,with2=goal&&S.gm===1?mates(v).filter(q=>int(q.p.dp,0,2)===(helpR>=0?helpR:pick)).map(short):[],ord=goal?helpR>=0?T.o.find(o=>o.r===helpR):myOrder():null,tb=ord?seats.findIndex(s=>s.st==='wait'&&s.n===ord.n)+1:0,GL=goal?recipe(goal,T,v):[],gn=S.df>1?0:GL.findIndex(q=>!q[1])+1,tk=JSON.stringify([H,goal?.n,tb,gn,S.gm===2?role+'.'+!!ord:'',helpR,with2]);
  /* a big call-out whenever there is a new dish to make */
  const ck=!goal?'':S.gm===2?S.cs+'.post'+role:(S.gm?ord&&tb&&helpR<0:1)?S.cs+'.'+pick+(S.gm?'.'+ord.n:''):'';
  if(ck&&ck!==callKey&&now>until&&!G){callKey=ck;callT=now+2300;const a=document.createElement('span'),n=document.createElement('b'),w=document.createElement('span');a.textContent='Make this';n.textContent=goal.n;w.textContent=S.gm?'Table '+tb+' is waiting for it':'Any table will take it';if(S.gm===2){a.textContent='Your station';n.textContent=PO()[role][0];w.textContent=PO()[role][1]+'. Press Q to switch';$('call').replaceChildren(a,postImg(role),n,w)}else $('call').replaceChildren(a,img(PLATE+goal.k),n,w)}
@@ -1288,7 +1381,7 @@ function hud(){
  if(pk!==pickKey){pickKey=pk;const e=S.gm===2?posts(pals):TH.menu.map((r,i)=>{const b=document.createElement('button'),n=document.createElement('i'),s=document.createElement('span'),m=document.createElement('em'),w=pals.filter(q=>int(q.p.dp,0,2)===i).map(q=>nick(q.p.n));n.textContent=i+1;s.textContent=r.n;if(ask[i].length){const u=document.createElement('u');u.className='ask';u.textContent='Table '+list(ask[i]);s.append(u)}if(w.length&&S.gm!==1){const u=document.createElement('u');u.textContent=w.join(', ');s.append(u)}if(S.gm===1&&pals.length){const u=document.createElement('u'),g=document.createElement('u');u.className='who';g.className='steps';m.textContent=worth(r);b.append(n,img(PLATE+r.k),s,m,u,g)}else{m.textContent=worth(r);b.append(n,img(PLATE+r.k),s,m)}b.title=TIER[i]+' dish, '+worth(r)+' points';b.setAttribute('aria-label',r.n+', '+b.title);b.setAttribute('aria-pressed',i===pick);b.onclick=()=>{choose(i);$('world').focus({preventScroll:true})};return b});
   const d=document.createElement('div'),s=document.createElement('span');d.id='thirst';s.textContent=dry?dry+(dry>1?' tables want':' table wants')+' a drink, +'+drinkWorth():'No drinks wanted yet';d.title=TH.drink.n+' at the Drinks counter';const c=document.createElement('b');c.textContent=dry;d.append(img(DRINK),s,c);const hb=document.createElement('button');hb.id='helpb';hb.onclick=()=>{askHelp();$('world').focus({preventScroll:true})};$('pick').replaceChildren(...e,d,...(S.gm===1&&pals.length?[hb]:[]))}
  if(S.gm===1&&pals.length)teamList(pals,T,v);
- const rr=TH.menu[helpR>=0?helpR:pick]||dishNow(),L=recipe(rr,S.ph==='p'?T:null,v),cur=S.ph==='p'?L.findIndex(q=>!q[1]):-1,rk=TH.no+rr.n+JSON.stringify(L);
+ const rr=TH.menu[helpR>=0?helpR:pick]||dishNow(),L=recipe(rr,S.ph==='p'&&S.df<2?T:null,v),cur=S.ph==='p'&&S.df<2?L.findIndex(q=>!q[1]):-1,rk=TH.no+rr.n+JSON.stringify(L);
  if(rk!==recKey){recKey=rk;const n=document.createElement('b');n.textContent=rr.n;{const t=document.createElement('div');t.className='rh';t.append(img(PLATE+rr.k),n);$('recipe').replaceChildren(t,stepList(L,cur))}}}
 
 
@@ -1300,14 +1393,21 @@ function ui(){
  if(mode==='end'){results();$('end').classList.toggle('duo',vs());$('again').disabled=!host;$('again').textContent=host?(room?'Back to lobby':'Play again'):'Waiting for the host'}
  menus()}
 let lobKey='',openKey='';
+/* the lobby says who just came in or left, with a sound, and how many people are here */
+let lobbyIn=null,news='',newsT=0;
+function whoCame(ps){
+ const now=new Map(ps.map(p=>[p.id,nick(p.p.n)]));if(lobbyIn){for(const[i,n]of now)if(!lobbyIn.has(i)){news=n+' joined!';newsT=performance.now()+5000;chime('order');lobKey=''}for(const[i,n]of lobbyIn)if(!now.has(i)){news=n+' left';newsT=performance.now()+4000;sfx('ui_back',.5);lobKey=''}}lobbyIn=now;
+ const max=S.md*2,on=performance.now()<newsT,names=[...now].map(([i,n])=>i===meId?n+' (you)':n),t=(on?news+'  ':'')+(ps.length===1?'Only you here so far. Send the invite to your friends':ps.length+' of '+max+' players here: '+names.join(', '));
+ const e=$('here'),u=ps.filter(p=>!S.P[p.id]).map(p=>nick(p.p.n)),w=host?u.length?'. Waiting for '+list(u)+' to pick a team':ps.length>=max?'. Everyone is here, press Start cooking!':ps.length>1?'. Press Start cooking when you are all ready':'':'. The host starts the game';if(e.textContent!==t+w){e.textContent=t+w;e.className=on?'new':''}else if(e.className!==(on?'new':''))e.className=on?'new':''}
+
 function menus(){
  conduct();
  if(mode==='end'&&S&&room){$('again').disabled=!host;$('again').textContent=host?'Back to lobby':'Waiting for the host'}
  if(mode==='home'&&root){const o=root.peers().filter(p=>!p.sameTab&&CODE.test(p.presence?.rm||'')).slice(0,4),k=o.map(p=>p.presence.rm+p.presence.n+p.presence.md).join();if(k!==openKey){openKey=k;$('open').replaceChildren(...o.map(p=>{const b=document.createElement('button');b.className='plain g';b.textContent=`Join ${nick(p.presence.n)}’s ${[1,2,3].includes(p.presence.md)?p.presence.md+'v'+p.presence.md:'game'}`;b.onclick=()=>enter(p.presence.rm);return b}))}}
- if(mode!=='lobby'||!S)return;
- const ps=peers(),k=JSON.stringify([code,S.np,S.md,S.df,S.gm,S.pk,host,S.P,ps.map(p=>[p.id,p.p.n,p.p.k])]);if(k===lobKey)return;lobKey=k;
+ if(mode!=='lobby'||!S){lobbyIn=null;return}
+ const ps=peers();whoCame(ps);const k=JSON.stringify([code,S.np,S.md,S.df,S.gm,S.pk,host,S.P,ps.map(p=>[p.id,p.p.n,p.p.k])]);if(k===lobKey)return;lobKey=k;
  $('code').textContent=code;$('code').style.cssText=code.length>7?'font-size:18px;letter-spacing:1px':code.length>4?'font-size:25px;letter-spacing:1px':'';let n=[0,0];
- for(const t of[0,1]){const m=ps.filter(p=>S.P[p.id]?.t===t);n[t]=m.length;$('s'+t).replaceChildren(...Array.from({length:S.md},(_,i)=>{const e=document.createElement('div');e.className='slot';if(m[i]){const q=new Image;q.src=faces[int(m[i].p.k,0,11)];q.alt='';e.append(q,nick(m[i].p.n)+(m[i].me?' (you)':''))}else e.textContent=S.np?'Open (NPC)':'Open spot';return e}));const on=S.P[meId]?.t===t;$('t'+t).disabled=on||m.length>=S.md;$('t'+t).textContent=on?'You’re in':m.length>=S.md?'Full':'Join'}
+ for(const t of[0,1]){const m=ps.filter(p=>S.P[p.id]?.t===t);n[t]=m.length;$('s'+t).replaceChildren(...Array.from({length:S.md},(_,i)=>{const e=document.createElement('div');e.className='slot';if(m[i]){const q=new Image;q.src=faces[int(m[i].p.k,0,11)];q.alt='';e.append(q,nick(m[i].p.n)+(m[i].me?' (you)':''))}else{e.textContent=S.np?'Waiting… or NPC':'Waiting…';e.classList.add('open')}return e}));const on=S.P[meId]?.t===t;$('t'+t).disabled=on||m.length>=S.md;$('t'+t).textContent=on?'You’re in':m.length>=S.md?'Full':'Join'}
  $('hostopts').hidden=$('gm2').hidden=!host;gmBtns();S.pk.forEach((p,c)=>$('menu2'+c).value=p);$('diff2').value=S.df;$('start').hidden=!host;$('npcgo').hidden=!host;$('npcgo').textContent='NPCs fill empty spots: '+(S.np?'on':'off');$('size').textContent='Teams: '+S.md+'v'+S.md;$('start').disabled=!n[0]&&!n[1];$('start').textContent=S.np||n[0]&&n[1]?'Start cooking':'Start a test round';
  const need=S.md*2-n[0]-n[1];$('lmsg').textContent=!host?S.pk.map((p,c)=>COURSE[c]+': '+(p<0?'surprise':CUISINE[p])).join('. ')+'. '+MODES[S.gm][0]+', '+DIFF[S.df].n.toLowerCase()+'. '+MODES[S.gm][1]+' The host starts the round.':!n[0]&&!n[1]?'Pick a team to start.':S.np&&need>0?'NPCs will take the open spots. A friend who joins later takes an NPC’s place.':!n[0]||!n[1]?'The other team is empty. You can still start a test round, and friends can join mid-round.':need?`${need} open spot${need>1?'s':''}. You can start short-handed; friends can join mid-round.`:'Both kitchens are full. Ready!'}
 for(const i of['1','2']){const a=(v,t)=>{const o=document.createElement('option');o.value=v;o.textContent=t;return o};
@@ -1343,18 +1443,18 @@ $('vf').oninput=()=>{volF=+$('vf').value;if(volF&&!sound){sound=true;mute()}vols
 function musBtn(){for(const i of['mus1','mus2'])$(i).textContent=!musOn?'Music off':musBad?'Music: try again':ac&&ac.state==='running'?'Music on':'Start music'}musBtn();
 for(const i of['mus1','mus2'])$(i).onclick=()=>{const t=$(i).textContent;if(/^(Start|Music: try)/.test(t)){musOn=true;musBad=false}else if(!(performance.now()-woke<600))musOn=!musOn;if(musOn&&!volM){volM=80;vols()}musBtn();save();song()};
 
-const guiBtn=()=>$('gui').textContent=guide?'Guide on':'Guide off';guiBtn();$('gui').onclick=()=>{guide=!guide;guiBtn();save();$('world').focus({preventScroll:true})};
+const guiBtn=()=>{const no=mode==='play'&&S?.df>1;$('gui').disabled=no;$('gui').textContent=no?'No guide on Hard':guide?'Guide on':'Guide off'};guiBtn();$('gui').onclick=()=>{guide=!guide;guiBtn();save();$('world').focus({preventScroll:true})};
 $('recb').onclick=()=>{$('recipe').classList.toggle('open');$('world').focus({preventScroll:true})};
 
 /* go by the key's place on the board, so Caps Lock and other alphabets still work; accented Latin layouts keep their letters */
 const keyOf=e=>{const k=e.key.toLowerCase();return/^[a-z]$/.test(k)||!/^Key[A-Z]$/.test(e.code||'')?k:e.code.slice(3).toLowerCase()};
-const bind={e:grab,' ':grab,f:chop,k:chop,shift:rush,q:toggle,h:askHelp,1:()=>choose(0),2:()=>choose(1),3:()=>choose(2)};
+const bind={e:grab,' ':grab,f:chop,k:chop,shift:rush,q:toggle,h:askHelp,r:toss,1:()=>choose(0),2:()=>choose(1),3:()=>choose(2)};
 addEventListener('keydown',e=>{if(mode!=='play'||e.ctrlKey||e.metaKey||(e.target.type==='range'&&/^(Arrow|Home|End|Page|Tab)/.test(e.key)))return;wake();const k=keyOf(e);if(G&&!(e.target.tagName==='BUTTON'&&(k===' '||k==='enter'))){if(k!=='tab')e.preventDefault();if(!e.repeat)gameKey(k);return}if(/^(arrow|[wasdefkq123 ]$|shift)/.test(k))e.preventDefault();if(!e.repeat)bind[k]?.();keys.add(k)});
 addEventListener('pointerdown',skip);addEventListener('keydown',e=>{if(!e.repeat)skip()});
 addEventListener('keyup',e=>{const k=keyOf(e);keys.delete(k);if('ef k'.includes(k))release()});addEventListener('blur',()=>{keys.clear();release()});
 {const s=$('stick'),n=$('nub');let id=null;const set=(x,y)=>{stick.x=x;stick.y=y;n.style.transform=`translate(${x*38}px,${y*38}px)`};
  s.onpointerdown=e=>{id=e.pointerId;s.setPointerCapture(id);s.onpointermove(e)};s.onpointermove=e=>{if(e.pointerId!==id)return;const r=s.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/46,y=(e.clientY-r.top-r.height/2)/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}l<.25?set(0,0):set(x,y)};s.onpointerup=s.onpointercancel=()=>{id=null;set(0,0)};
- $('bg').onpointerdown=grab;$('bw').onpointerdown=chop;$('bd').onpointerdown=rush}
+ $('bg').onpointerdown=grab;$('bw').onpointerdown=chop;$('bd').onpointerdown=rush;$('bt').onpointerdown=toss}
 
 /* the clock runs in a worker so a host who switches tabs doesn't freeze everyone */
 try{const w=new Worker(URL.createObjectURL(new Blob(['setInterval(()=>postMessage(0),50)'],{type:'text/javascript'})));w.onmessage=step;w.onerror=()=>setInterval(step,50)}catch{setInterval(step,50)}
