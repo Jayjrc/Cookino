@@ -134,6 +134,17 @@ const POCHA={
   const lamp=(x,y)=>{R(g,'#0003',x-3,y-1,8,3);R(g,O,x-1,y-30,4,30);R(g,'#6a6f86',x,y-29,2,28);R(g,O,x-3,y-37,8,8);R(g,'#fff0b0',x-2,y-36,6,6);lights.push(['#ffd070',x-2,y-36,6,6],['#ffc860',x-9,y-6,20,6])};
   const crate=(x,y,c)=>{R(g,O,x,y-10,14,11);R(g,c,x+1,y-9,12,9);R(g,'#0003',x+1,y-5,12,1);for(let a=0;a<4;a++){R(g,O,x+1+a*3,y-13,3,5);R(g,'#5ab080',x+2+a*3,y-12,1,4)}};
   const stool=(x,y,c)=>{R(g,'#0003',x,y+4,9,2);R(g,O,x,y-2,9,7);R(g,c[1],x+1,y+1,7,3);R(g,O,x,y-3,9,5);R(g,c[0],x+1,y-2,7,3);R(g,'#ffffff55',x+2,y-2,3,1)};
+   /* autumn ginkgo, with its leaves on the ground */
+  const ginkgo=(x,y)=>{x|=0;y|=0;const L=['#7a4a10','#e8a81c','#ffd23a','#fff08a'];R(g,'#0003',x-13,y-1,27,4);for(let i=0;i<14;i++)R(g,i%3?'#ffd23a':'#e8a81c',x-17+(i*11)%35,y-3+(i*7)%8,2,1);R(g,O,x-4,y-19,8,20);R(g,'#8a6248',x-3,y-18,6,18);R(g,'#b08a68',x-3,y-18,2,17);R(g,O,x-8,y-22,5,5);R(g,O,x+4,y-22,5,5);
+   leafy(R,g,x-8,y-23,9,L);leafy(R,g,x+8,y-23,9,L);leafy(R,g,x-3,y-34,10,L);leafy(R,g,x+5,y-33,9,L);leafy(R,g,x-1,y-27,7,L);for(let i=0;i<34;i++){const a=(i*17)%27-13,b=(i*23)%25-12;if(a*a+b*b<165)R(g,['#ffe257','#d8941a','#fff08a','#ffd23a'][i%4],x+a,y-28+b,i%3?2:3,1)}lights.push(['#ffc030',x-10,y-34,20,18])};
+  /* a small pavilion with a curved tile roof */
+  const pavilion=(x,y)=>{x|=0;y|=0;R(g,'#0004',x-18,y-1,37,4);R(g,O,x-17,y-6,35,7);R(g,'#8f8a9a',x-16,y-5,33,5);R(g,'#b8b2c0',x-16,y-5,33,1);R(g,'#ffcf80',x-12,y-24,25,17);R(g,'#ffe2a8',x-12,y-24,25,4);for(const a of[-14,-5,4,12]){R(g,O,x+a-1,y-26,4,21);R(g,'#c8382c',x+a,y-25,2,19)}R(g,O,x-13,y-12,27,2);for(let a=-11;a<13;a+=3)R(g,'#c8382c',x+a,y-11,1,5);
+   R(g,'#3f8a6a',x-15,y-28,31,3);for(let a=-14;a<15;a+=4)R(g,'#ff8a70',x+a,y-28,2,2);[[20,-31],[21,-33],[19,-35],[16,-37],[12,-39],[8,-41]].forEach(([w2,b],i)=>{R(g,O,x-w2-1,y+b-1,w2*2+3,4);R(g,i%2?'#4a5468':'#5c6880',x-w2,y+b,w2*2+1,2)});R(g,O,x-23,y-34,4,3);R(g,O,x+20,y-34,4,3);R(g,O,x-2,y-46,5,5);R(g,'#8a94a8',x-1,y-45,3,3);lights.push(['#ffb850',x-12,y-24,25,17])};
+  /* a pond with a stone edge, reeds, a wooden rail and paper lanterns above it */
+  const pond=(x,y,rx)=>{x|=0;y|=0;const ry=13;for(let i=-ry-3;i<=ry+3;i++){const v=Math.sqrt(1-(i/(ry+3.5))**2)*(rx+3);R(g,O,x-v-1,y+i,v*2+2,1);R(g,(i+20)%4<2?'#8f8a9a':'#a8a2b2',x-v,y+i,v*2,1)}for(let i=-ry;i<=ry;i++){const v=Math.sqrt(1-(i/(ry+.5))**2)*rx;R(g,i<-ry+3?'#152a48':'#1f4a78',x-v,y+i,v*2,1)}
+   for(let i=0;i<6;i++)R(g,['#ff6a5a','#ffc050','#6ad0a0','#ff8ac8'][i%4],x-rx*.6+(i*11)%(rx*1.2),y-5+(i*5)%12,4,1);for(const s of[-1,1])for(let i=0;i<4;i++)R(g,i%2?'#4e8a48':'#79b45a',x+s*(rx-1)+i*2-3,y-8-i%3,1,9);
+   R(g,O,x-rx-2,y+9,rx*2+5,3);R(g,'#8a5a3c',x-rx-1,y+10,rx*2+3,1);R(g,O,x-rx-2,y+14,rx*2+5,3);R(g,'#8a5a3c',x-rx-1,y+15,rx*2+3,1);for(let a=-rx-1;a<=rx;a+=8){R(g,O,x+a-1,y+7,4,12);R(g,'#a8704c',x+a,y+8,2,10)}
+   for(let a=-rx-1,i=0;a<rx-3;a+=9,i++){const c=['#ff4a3a','#ffc030','#3fcf6a','#ff5ab0'][i%4],b=y-21+Math.round(Math.sin((a+rx)/(rx*2)*Math.PI)*4);R(g,O,x+a-3,b-1,9,1);R(g,O,x+a-1,b,7,7);R(g,c,x+a,b+1,5,5);R(g,'#ffffff90',x+a+1,b+2,1,3);R(g,'#ffe8c0',x+a+2,b+7,1,3);lights.push([c,x+a,b+1,5,5])}};
   const RED=['#e0483a','#a82c22','#ff8a70'],BLUE=['#3f7fe0','#2856a8','#86b4ff'];let who=q()*12|0;
   const guest=(x,y,d)=>POCHA.guest?.(g,x,y,d,who++%12);
   const table=(x,y,c)=>{const o=c===RED?BLUE:RED;stool(x-13,y-2,o);stool(x+23,y-2,o);guest(x-8,y+1,2);guest(x+28,y+1,1);R(g,'#0003',x-1,y+3,22,4);R(g,O,x+8,y-2,4,7);for(let r=0;r<13;r++){const a=[7,4,3,2,1,1,1,1,1,2,3,4,7][r];R(g,O,x-2+a,y-13+r,24-a*2,1)}for(let r=1;r<11;r++){const a=[0,7,5,4,3,3,3,3,4,5,7][r];R(g,c[0],x-2+a,y-13+r,24-a*2,1)}R(g,c[2],x+4,y-12,8,1);R(g,c[1],x+3,y-3,14,1);
@@ -144,8 +155,10 @@ const POCHA={
   if(ky>6)for(let b=ky>54?ky-20:ky>38?ky-9:ky+9;b>-34;b-=56)for(let x=-4;x<w;){const bw=38+(q()*14|0);shop(x,b,bw);x+=bw+2}
   /* both sides */
   const side=(x0,x1,right)=>{const sw=x1-x0;if(sw<40)return;const bw=Math.min(sw-2,54);let y=ky+34;for(;y<ky+H*(right?.5:.2);y+=58)shop(x0+(sw-bw>>1),y,bw);y-=58;const mid=x0+sw/2;
-   if(right){shrub(x0+8,y+12);shrub(x1-9,y+12)}if(right){post(x0+3,y+62);table(mid-4,y+84,RED);crate(x1-17,y+44,'#c8463a')}lamp(right?x1-6:x0+3,y+(right?34:128))};
-  for(const[x,cw]of leftCols(kx)){const end=(road<h?road:h+90)-7;for(let y=ky+(ky>54?62:50),i=0;y<=end;y+=58,i++){if(i%3===2){y-=20;shrub(x+9,y);crate(x+cw-17,y,i%2?'#3f6fc0':'#c8463a');if(cw>40)shrub(x+cw/2-1,y+1);lamp(x+cw/2,y+4)}else{for(let k=0;k<SHOPS.length&&SHOPS[n%SHOPS.length][0].length*10+8>cw;k++)n++;shop(x,y,cw)}}}
+   if(right){shrub(x0+8,y+12);shrub(x1-9,y+12)}if(right){ginkgo(x1-15,y+56);post(x0+3,y+62)}else lamp(x0+3,y+128)};
+  /* down the left: only a shop or two, with ginkgo trees, a pond and a pavilion between */
+  leftCols(kx).forEach(([x,cw],c)=>{const end=(road<h?road:h+90)-7,m=x+cw/2,A=[['shop',0],['tree',49],['pond',41],['tree',62],['pavilion',52],['tree',49],['pond',45]],B=[['tree',0],['pavilion',52],['tree',49],['shop',58],['tree',49],['pond',41],['tree',62]];let y=ky+(ky>54?62:50);
+   for(const[k,gap]of c%2?B:A){y+=gap;if(y+(k==='pond'?18:0)>end)break;if(k==='shop'){for(let j=0;j<SHOPS.length&&SHOPS[n%SHOPS.length][0].length*10+8>cw;j++)n++;shop(x,y,cw)}else if(k==='tree'){ginkgo(m-1,y);if(cw>45){shrub(x+4,y+3);shrub(x+cw-5,y+3)}}else if(k==='pavilion')pavilion(m,y);else pond(m,y,Math.min(22,cw/2-4)|0)}});
   side(kx+W+7,w,1);
   if(road<h&&kx<46){lamp(5,road-6);lamp(w-7,road-6)}
   if(!globalThis.dinersBelow&&kx>=46&&low>96){const y=road-13;for(let i=0;i<Math.floor(w/104);i++){const x=30+i*104;table(x,y,i%2?BLUE:RED);if(i%2)lamp(x+58,y+3);else{crate(x+44,y+2,i%4?'#3f6fc0':'#c8463a');shrub(x+68,y+4)}}}
@@ -282,6 +295,14 @@ const BLOSSOM={
  ambient(R,g,w,h,kx,ky,W,H,now){const wide=kx>44,low=h-ky-H,cx=(kx+W+8+w)/2,cy=ky+186,rx=wide?14:24,ry=wide?10:7;
   if(wide)for(let i=0;i<3;i++){const t=now/2600*(i%2?1:-1)+i*2.1,x=cx+Math.cos(t)*rx,y=cy+Math.sin(t)*ry;R(g,'#2f6f88',x-3,y+2,7,1);R(g,['#ff7a3a','#ffffff','#ffb03a'][i],x-3,y,6,2);R(g,['#ffffff','#ff5a3a','#ffffff'][i],x-1,y,2,1);R(g,'#ffd0b0',x+(Math.sin(t)*(i%2?1:-1)>0?3:-5),y,2,2)}
   for(let i=0;i<56;i++){const s=.6+(i%5)*.16,x=(i*71+now/34*s+Math.sin(now/700+i)*7)%(w+10)-5,y=(i*43+now/26*s)%(h+10)-5;R(g,i%3?'#ffc4d8':'#fff0f5',x,y,(i+Math.floor(now/260))%3?2:1,i%4?1:2)}}};
+/* the fountain on the right of the Korean street. Its place, or nothing if there is no room */
+const fountainAt=(w,h,kx,ky,W,H)=>{const x0=kx+W+7,sw=w-x0;if(sw<40)return null;let y=ky+34;while(y<ky+H*.5)y+=58;y=y-58+92;const road=frontAt(h,ky,H)??h+60;return[x0+sw/2|0,Math.min(y,road-14)|0]};
+const fountain=(R,g,x,y,now)=>{const O='#1a1420',rx=21,ry=9,ring=(rx,ry,c,oy)=>{for(let i=-ry;i<=ry;i++){const v=Math.round(Math.sqrt(1-(i/(ry+.5))**2)*rx);R(g,c,x-v,y+i+oy,v*2+1,1)}};
+ ring(rx+2,ry+2,O,4);ring(rx+1,ry+1,'#7f7a92',3);ring(rx+2,ry+2,O,-1);ring(rx+1,ry+1,'#c4bed0',-1);ring(rx-2,ry-2,O,-1);ring(rx-3,ry-3,'#3f8fc8',-1);
+ for(let i=0;i<3;i++){const u=(now/1400+i/3)%1;g.globalAlpha=.8*(1-u);const v=Math.round(5+u*12);R(g,'#c8f0ff',x-v,y-1+Math.round(u*3),v*2+1,1);g.globalAlpha=1}
+ R(g,O,x-3,y-15,7,15);R(g,'#a8a2b8',x-2,y-15,5,14);R(g,'#d8d2e0',x-2,y-15,1,14);R(g,O,x-10,y-20,21,6);R(g,'#c4bed0',x-9,y-19,19,3);R(g,'#7f7a92',x-7,y-16,15,1);R(g,'#7fd0f4',x-8,y-20,17,1);
+ for(let i=0;i<44;i++){const s=i%4,u=(now/(s<2?1000:850)+i*.137)%1,a=((i*29)%11-5)/5;let X,Yy;if(s<2){X=x+a*9*u;Yy=y-20-(1-(2*u-.75)**2/.5625)*17*(u<.75?1:1)+Math.max(0,u-.75)*4;if(u>.75)Yy=y-20}else{const d=i%8<4?-1:1;X=x+d*(9+u*6);Yy=y-17+u*u*15}R(g,i%3?'#d8f6ff':'#8fdcff',X,Yy,1,i%2?2:1)}
+ R(g,'#ffffff',x,y-37+(now/120|0)%2,1,16);R(g,'#bfeeff',x+1,y-34,1,13);R(g,'#bfeeff',x-1,y-33,1,12)};
 POCHA.ambient=(R,g,w,h,kx,ky,W,H,now)=>{if(ky>38&&ky<=54)for(let i=0;i<4;i++){const r=i%2,x=(now/(40+i*8)+i*113)%(w+40)-20;POCHA.walk?.(g,r?w-x:x,ky-2-r*3,r?1:2,(i*3+1)%8,Math.floor(now/150)+i)} /* people out for a walk, and traffic */
  const low=h-ky-H,road=frontAt(h,ky,H)??h+60,wide=kx>44,go=(x,y,d,k,i)=>POCHA.walk?.(g,x,y,d,k,Math.floor(now/150)+i);
  if(wide){const span=h-ky-52;for(let i=0;i<2;i++){const t=(now/42+i*110)%(span+50);0}}
@@ -291,6 +312,7 @@ POCHA.ambient=(R,g,w,h,kx,ky,W,H,now)=>{if(ky>38&&ky<=54)for(let i=0;i<4;i++){co
   /* everyone in a lane drives at the same speed, so nobody bumps into anybody */
   const lane=(y,r,speed,list)=>{const L=Math.max(w+90,list.length*112),gap=L/list.length;list.forEach((c,i)=>{const s=(now/speed+i*gap)%L-80,x=r?w-s-70:s;c==='bus'?bus(x,y,r?['#3a8a5a','#6fc08a']:['#c8382c','#f0705a'],r):car(x,y,c==='taxi'?['#f08030','#ffb060']:c,r,c==='taxi')})};
   if(h-road>44){lane(road+22,1,24,[['#e8e4f0','#ffffff'],'taxi','bus']);lane(Math.min(h-2,road+48),0,18,[['#3f6fc8','#7aa4f0'],['#d8a020','#ffd860'],'taxi'])}else lane(Math.min(h-2,road+27),0,20,[['#3f6fc8','#7aa4f0'],'taxi','bus',['#e8e4f0','#ffffff']])}
+ {const f=fountainAt(w,h,kx,ky,W,H);if(f)fountain(R,g,f[0]+3,f[1],now)}
  /* windows and signs that blink */
  for(let i=0;i<8;i++){const on=Math.floor(now/600+i*1.7)%4;if(on){g.globalAlpha=.5;R(g,['#ff6fb5','#6fe0ff','#ffd84f'][i%3],wide?(i%2?3+i:w-6-i):(i*53+20)%w,wide?ky+30+i*9:6+(i*13)%Math.max(8,ky-20),2,2);g.globalAlpha=1}}};
 
@@ -434,6 +456,8 @@ japanese:{n:'Japanese',place:'Ramen bar under the night blossoms',tree:'none',la
 
 /* The Stations mode uses one kitchen shape in every cuisine: serve on the left, cook in the middle, prep on the right.
    "=" is a Pass counter, which can be reached from both sides. The only way round is along the bottom. */
+/* teams of one or two get two halves instead: cook, plate and serve on the left, prep and drinks on the right */
+const DUO_MAP=['#####OO#NN#a#b#c#','#.........=.....d','#.........B.....#','#...PPP...B.....e','#...###...B.....#','#.........=.....f','V.........k.....#','V...............g','#VV##X##DD#h#i#j#'];
 const STATION_MAP=['#PPP#OO#NN#a#b#c#','#...=.....=.....d','D...=.....B.....#','D...=.....B.....e','#...=.....B.....#','#...=.....B.....f','V...=.....k.....#','V...............g','#VV####X###h#i#j#'];
 
 /* The menu. Each block is one cuisine and one stage: five dishes from easiest to hardest, and a drink.

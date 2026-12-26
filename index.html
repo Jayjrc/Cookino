@@ -90,6 +90,14 @@ input{height:44px;width:100%;padding:0 12px;font-size:17px;background:#fff6dc;bo
  </section>
  <div class="stage"></div>
 </main>
+<style>
+#pick button u.who,#pick button u.steps{grid-column:1/-1;margin:0}#pick button u.who:empty{display:none}#pick button u.who{padding:0 3px 2px}#pick button u.steps{margin:0 3px 5px}
+@media(min-width:1000px){body #side{bottom:74px;display:flex;flex-direction:column}body #side #pick{flex:none}body #side #recipe{flex:0 1 auto;min-height:0;max-height:none}}
+#pick u.who span{display:block;line-height:1.1;margin-top:1px}#pick u.who .sos{color:#c02a14;font-weight:700}#pick .dot{display:inline-block;width:8px;height:8px;margin-right:4px;padding:0;border:2px solid var(--dark);border-radius:0}
+#pick u.steps{display:flex;gap:2px;margin-top:2px}#pick u.steps:empty{display:none}#pick u.steps span{flex:1;height:5px;background:#0002;border:1px solid #43230f88}#pick u.steps span.on{background:#6db23c}
+#pick #helpb{display:block;min-height:30px;text-align:center;background:var(--paper2)}#pick #helpb[aria-pressed=true]{background:#ff9a80}
+@media(max-width:999px){#pick u.who,#pick u.steps{display:none}#pick #helpb{position:fixed;right:12px;bottom:12px;left:auto;height:44px;min-height:44px;font-size:14px;padding:0 10px;white-space:nowrap}}
+</style>
 <section id="vol" role="group" aria-label="Volume" hidden>
  <label for="vm">Music</label><input type="range" id="vm" min="0" max="100" step="5"><output id="vmo"></output><button class="plain sq" id="mus2">Music on</button>
  <label for="vf">Effects</label><input type="range" id="vf" min="0" max="100" step="5"><output id="vfo"></output><button class="plain sq" id="mute">Effects on</button>
@@ -159,11 +167,11 @@ li em{font-style:normal;color:#fff;font-size:11px;font-weight:700;border-radius:
  <div id="touch"><div id="stick"><div id="nub"></div></div><div id="pads"><button id="bd" class="plain">Dash</button><button id="bw" class="plain">Cook</button><button id="bg">Grab</button></div></div>
  <div id="tip" role="status"></div>
  <div class="panel" id="call" aria-hidden="true" hidden></div>
- <div id="bot"><div class="keys"><kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab and serve <kbd>F</kbd>chop, cook, drinks <kbd>Q</kbd>switch <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipe</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="vol2" aria-expanded="false">Volume</button><button class="plain sq" id="exit">Leave</button></div></div>
+ <div id="bot"><div class="keys"><kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab and serve <kbd>F</kbd>chop, cook, drinks <kbd>Q</kbd>switch dish or stop <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipe</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="vol2" aria-expanded="false">Volume</button><button class="plain sq" id="exit">Leave</button></div></div>
  <div id="big"></div>
- <div class="panel" id="splash" hidden><h1 id="sname"></h1><p id="splace"></p><div id="smenu"></div><p id="show"><b id="smode"></b> Harder dishes take more work and score more. Switch your <span id="swap">dish</span> with <kbd>Q</kbd>. <kbd>E</kbd>grabs and serves. <kbd>F</kbd>chops, cooks and makes drinks.<br><b>Points:</b> the dish, plus up to half again for good cooking, plus extra for quick service and streaks. Drinks are small extras.</p></div>
+ <div class="panel" id="splash" hidden><h1 id="sname"></h1><p id="splace"></p><div id="smenu"></div><p id="show"><b id="smode"></b> Harder dishes take more work and score more. Switch your <span id="swap">dish</span> with <kbd>Q</kbd>. <kbd>E</kbd>grabs and serves. <kbd>F</kbd>chops, cooks and makes drinks.<br><b>Points:</b> the dish, plus up to half again for good cooking, plus extra for quick service and streaks. Drinks are small extras.<span id="teamtip" hidden><br><b>Together:</b> the dish list shows who is on each dish and what they are doing. Press a dish’s number to help with it, or <kbd>H</kbd> to ask for help.</span></p></div>
  <div id="side"><div id="pick" role="group" aria-label="Dish to make"></div><div class="panel" id="recipe" aria-label="Recipe"></div></div>
- <div class="panel" id="game" role="dialog" aria-labelledby="gt" hidden><h1 id="gt"></h1><p id="gh" aria-live="polite"></p><canvas id="gcv" aria-hidden="true"></canvas><div class="row"><button class="g" id="gb">E</button><button class="g" id="ga"></button><button class="plain" id="gx">Step away</button></div></div>
+ <div class="panel" id="game" role="dialog" aria-labelledby="gt" hidden><h1 id="gt"></h1><p id="gh" aria-live="polite"></p><canvas id="gcv" aria-hidden="true"></canvas><div class="row"><button class="g" id="gb">E</button><button class="g" id="ga"></button><button class="plain" id="gx">Stop</button></div></div>
 </div>
 
 <script src="net.js"></script>
@@ -179,7 +187,9 @@ for(const t of THEMES){t.keys=Object.keys(t.ing);const so=k=>[...k].sort().join(
 let bots=[]; /* the NPC chefs in this match */
 let GM=0; /* the game mode being played or drawn right now */
 const digit=c=>c>='0'&&c<='9';
-const at=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return'#';const c=(GM===2?STATION_MAP:TH.map)[y][x];return(c>='a'&&c<='k'?slots()[c.charCodeAt(0)-97]:!'ONB'.includes(c)||tools().includes(c))?c:'#'};
+/* two stations are enough for one or two chefs. SEAT: which station does a kind of job (0 prep, 1 cook, 2 serve) */
+const DUO=()=>GM===2&&!!S&&S.md<3,SEAT=c=>DUO()&&c===2?1:c;
+const at=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return'#';const c=(GM===2?DUO()?DUO_MAP:STATION_MAP:TH.map)[y][x];return(c>='a'&&c<='k'?slots()[c.charCodeAt(0)-97]:!'ONB'.includes(c)||tools().includes(c))?c:'#'};
 /* a stage shows only the cooking pots, frying pans and boards its three dishes need */
 const tools=()=>TH.tools??=(Object.keys(TH.cook.O).length?'O':'')+(Object.keys(TH.cook.N).length?'N':'')+(TH.menu.some(r=>steps(r).some(q=>/^[a-z]$/.test(q)))?'B':'');
 const slots=()=>TH.slots??=[...new Set(TH.menu.flatMap(steps).filter(k=>k.length===1).map(k=>k.toUpperCase()))]; /* what is in this stage's crates, easy dish first */
@@ -292,13 +302,13 @@ function tick(S,dt,host,work){
 
 /* wire format: short arrays, and never trusted on the way in */
 const r2=v=>Math.round(v*100)/100;
-const pack=S=>({np:S.np,B:bots.map(b=>[b.id,b.k,b.t,b.role,b.pick,Math.round(b.x),Math.round(b.y),b.d,b.m,b.w]),mu:S.mu,tu:S.tu,mm:S.mm,gm:S.gm,mx:S.mx,pk:S.pk,e:S.e,q:S.q,ph:S.ph,t:r2(S.t),cd:r2(S.cd),md:S.md,df:S.df,cs:S.cs,sd:S.sd,T:S.T.map(T=>[T.s,T.d,T.m,T.c,T.oi,r2(T.ot),T.o.map(o=>[o.n,o.w,r2(o.t),o.r,o.m]),Object.keys(T.k).map(k=>[+k,T.k[k].i,r2(T.k[k].g),...(T.k[k].q||[0,0,0])]),T.b,T.z,T.g,T.best]),P:Object.keys(S.P).map(k=>[k,S.P[k].t,S.P[k].h,S.P[k].a,...(S.P[k].q||[0,0,0]),(S.P[k].st||[]).map(r2)])});
+const pack=S=>({np:S.np,B:bots.map(b=>[b.id,b.k,b.t,b.role,b.pick,Math.round(b.x),Math.round(b.y),b.d,b.m,b.w,b.go??-1]),mu:S.mu,tu:S.tu,mm:S.mm,gm:S.gm,mx:S.mx,pk:S.pk,e:S.e,q:S.q,ph:S.ph,t:r2(S.t),cd:r2(S.cd),md:S.md,df:S.df,cs:S.cs,sd:S.sd,T:S.T.map(T=>[T.s,T.d,T.m,T.c,T.oi,r2(T.ot),T.o.map(o=>[o.n,o.w,r2(o.t),o.r,o.m]),Object.keys(T.k).map(k=>[+k,T.k[k].i,r2(T.k[k].g),...(T.k[k].q||[0,0,0])]),T.b,T.z,T.g,T.best]),P:Object.keys(S.P).map(k=>[k,S.P[k].t,S.P[k].h,S.P[k].a,...(S.P[k].q||[0,0,0]),(S.P[k].st||[]).map(r2)])});
 const item=v=>typeof v==='string'&&/^([A-Za-z0-9!$]|@[A-Za-z0-9]{0,4}|[A-Za-z0-9]{2,4})$/.test(v)?v:'';
 const int=(v,a,b)=>Math.round(num(v,a,b)),arr=(v,n)=>Array.isArray(v)?v.slice(0,n):[];
 function unpack(g){
  if(!g||typeof g!=='object')return null;
  const S=newState(g.md===3?3:g.md===1?1:2,int(g.df,0,2),int(g.sd,0,1e9),[0,1,2].map(i=>int(arr(g.mx,3)[i],0,THEMES.length-1)),[0,1,2].map(i=>int(arr(g.pk,3)[i]??-1,-1,2)),int(g.gm,0,2));
- S.np=g.np===1?1:0;S.B=arr(g.B,6).filter(b=>Array.isArray(b)&&/^~\d$/.test(b[0])).map(b=>Object.assign(newNpc(b[0],int(b[1],0,11),b[2]===1?1:0),{role:int(b[3],0,2),pick:int(b[4],0,2),x:num(b[5],0,MW*16,120),y:num(b[6],0,MH*16,120),d:int(b[7],0,3),m:b[8]?1:0,w:int(b[9],-1,MW*MH-1)}));S.mu=int(g.mu,1,3);S.tu=int(g.tu,1,3);S.mm=int(g.mm,1,3);S.e=int(g.e,1,1e6);S.q=int(g.q,0,1e12);S.cs=int(g.cs,0,2);S.th=S.mx[S.cs];S.ph='lcpbe'.includes(g.ph)&&g.ph?String(g.ph)[0]:'l';S.t=num(g.t,0,600);S.cd=num(g.cd,-5,20);
+ S.np=g.np===1?1:0;S.B=arr(g.B,6).filter(b=>Array.isArray(b)&&/^~\d$/.test(b[0])).map(b=>Object.assign(newNpc(b[0],int(b[1],0,11),b[2]===1?1:0),{role:int(b[3],0,2),pick:int(b[4],0,2),x:num(b[5],0,MW*16,120),y:num(b[6],0,MH*16,120),d:int(b[7],0,3),m:b[8]?1:0,w:int(b[9],-1,MW*MH-1),go:int(b[10],-1,MW*MH-1)}));S.mu=int(g.mu,1,3);S.tu=int(g.tu,1,3);S.mm=int(g.mm,1,3);S.e=int(g.e,1,1e6);S.q=int(g.q,0,1e12);S.cs=int(g.cs,0,2);S.th=S.mx[S.cs];S.ph='lcpbe'.includes(g.ph)&&g.ph?String(g.ph)[0]:'l';S.t=num(g.t,0,600);S.cd=num(g.cd,-5,20);
  S.T=[0,1].map(i=>{const a=arr(arr(g.T,2)[i],12),T=newTeam();T.s=int(a[0],0,99999);T.d=int(a[1],0,999);T.m=int(a[2],0,999);T.c=int(a[3],0,5);T.oi=int(a[4],0,9999);T.ot=num(a[5],-5,60);T.b=newTeam().b.map((_,j)=>int(arr(a[8],7)[j]??0,-99999,99999));T.g=[0,1,2].map(j=>int(arr(a[10],3)[j]??0,-99999,99999));{const v=arr(a[11],3);T.best=[int(v[0],0,9999),int(v[1],0,2),int(v[2],0,THEMES.length-1)]}T.z=arr(a[9],6).map(z=>[0,1,2,3,4,5,6].map(j=>int(arr(z,7)[j],0,j===1?9:9999)));
   T.o=arr(a[6],4).map(o=>({n:int(arr(o,3)[0],0,9999),w:int(arr(o,3)[1],0,2),r:int(arr(o,5)[3],0,2),m:num(arr(o,5)[4],1,300,100),t:num(arr(o,3)[2],0,300)}));
   for(const k of arr(a[7],MW*MH)){const v=arr(k,6),st=int(v[0],0,MW*MH-1),i=item(v[1]);if(i)T.k[st]={i,g:num(v[2],0,2),q:[num(v[3],0,99),int(v[4],0,99),int(v[5],0,7)]}}return T});
@@ -441,7 +451,7 @@ function stationArt(g,ch,x,y,st,s){
  if(s&&(ch==='#'||ch==='='||ch==='B'||ch==='P'))thing(g,s.i,x+1,y+1)}
 const ZONE=['#5fae3a','#f07a2a','#4a8ae0']; /* prep, cook, serve */
 function kitchen(g,tm,S,chefs,target,now){
- g.drawImage(shell(tm),0,0);TH.live?.(R,g,OX,OY,MW*16,calm?0:now);if(GM===2)[[1,3,2],[5,5,1],[11,5,0]].forEach(([x,w,s])=>{const on=g===kx&&s===role,c=ZONE[s];g.globalAlpha=on?.42:.2;R(g,c,OX+x*16,OY+16,w*16,112);g.globalAlpha=1;if(on){R(g,c,OX+x*16,OY+16,w*16,2);R(g,c,OX+x*16,OY+126,w*16,2);R(g,c,OX+x*16,OY+16,2,112);R(g,c,OX+x*16+w*16-2,OY+16,2,112)}});if(g===kx)TRAIL.forEach((t,i)=>{const b=(Math.floor(now/140)-i)%6===0?1:0,x=OX+t%MW*16+8,y=OY+Math.floor(t/MW)*16+8;R(g,'#43230f',x-3-b,y-3-b,6+b*2,6+b*2);R(g,'#ffd84f',x-2-b,y-2-b,4+b*2,4+b*2)});const K=S?S.T[tm].k:{};
+ g.drawImage(shell(tm),0,0);TH.live?.(R,g,OX,OY,MW*16,calm?0:now);if(GM===2)(DUO()?[[1,9,1],[11,5,0]]:[[1,3,2],[5,5,1],[11,5,0]]).forEach(([x,w,s])=>{const on=g===kx&&s===role,c=ZONE[s];g.globalAlpha=on?.42:.2;R(g,c,OX+x*16,OY+16,w*16,112);g.globalAlpha=1;if(on){R(g,c,OX+x*16,OY+16,w*16,2);R(g,c,OX+x*16,OY+126,w*16,2);R(g,c,OX+x*16,OY+16,2,112);R(g,c,OX+x*16+w*16-2,OY+16,2,112)}});if(g===kx)TRAIL.forEach((t,i)=>{const b=(Math.floor(now/140)-i)%6===0?1:0,x=OX+t%MW*16+8,y=OY+Math.floor(t/MW)*16+8;R(g,'#43230f',x-3-b,y-3-b,6+b*2,6+b*2);R(g,'#ffd84f',x-2-b,y-2-b,4+b*2,4+b*2)});const K=S?S.T[tm].k:{};
  for(let y=0;y<MH;y++){
   for(let x=0;x<MW;x++){const ch=at(x,y);if(ch==='.')continue;const st=y*MW+x;stationArt(g,ch,OX+x*16,OY+y*16,st,K[st]);
    if(st===target){const X=OX+x*16,Y=OY+y*16-6;g.fillStyle='#fffbe0';for(const[a,b,w,h]of[[0,0,5,1],[0,0,1,5],[11,0,5,1],[15,0,1,5],[0,15,5,1],[0,11,1,5],[11,15,5,1],[15,11,1,5]])g.fillRect(X+a,Y+b,w,h);g.fillStyle='#fffbe033';g.fillRect(X,Y,16,16)}}
@@ -492,7 +502,7 @@ const takeTrack=i=>{const n=turnOf[i];turnOf[i]=after(n);save();return n};
 let menuTune=1;
 const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,a:[volM,volF]}))}catch{}};
 const nick=v=>(typeof v==='string'?v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,12):'')||'Chef';
-const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(S?.gm===2?role:pick),ac:pend.slice(-8)});
+const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(S?.gm===2?role:pick),nx:hint?.st??-1,hl:helpR,hp:performance.now()<helpT?1:0,ac:pend.slice(-8)});
 function peers(){
  const own=asMe||mine(),L=!room?[{id:'solo',me:true,p:own}]:room.peers().filter(p=>p.kind==='viewer').map(p=>({id:p.peer,me:p.sameTab,p:p.sameTab?own:p.presence||{}})).filter(p=>(p.me||p.p.v===1)&&!isNpc(p.id));
  L.push(...bots.map(b=>({id:b.id,me:false,p:npcP(b)})));if(asBot)for(const p of L)p.me=p.id===asBot;return L}
@@ -537,7 +547,7 @@ function phase(was){
  /* a new kitchen: the host picks its track, and everyone else moves their own turn along to match */
  if(S.ph==='c'||S.ph==='b'){const cu=THEMES[S.th].cu;if(host)S.mu=takeTrack(cu);else{turnOf[cu]=after(S.mu);save()}if(host&&S.ph==='c')S.tu=1+Math.floor(Math.random()*3)}
  if(S.ph==='l'&&!host){menuTune=S.mm;turnOf[3]=after(S.mm);save()}
- if(S.ph==='c'||S.ph==='b'||(S.ph==='p'&&was!=='c'&&was!=='b')){pend=host?[]:pend;const mates=humans(S.P[meId]?.t),i=Math.max(0,mates.indexOf(meId));me.x=S.gm===2?[208,120,40][role]:[136,184,88][i]||136;if(S.gm===2&&S.ph==='c'){role=i%3;me.x=[208,120,40][role]}if(host)settle();me.y=122;me.d=0;me.w=-1;pos.clear();seen=null}
+ if(S.ph==='c'||S.ph==='b'||(S.ph==='p'&&was!=='c'&&was!=='b')){pend=host?[]:pend;const mates=humans(S.P[meId]?.t),i=Math.max(0,mates.indexOf(meId));me.x=S.gm===2?homeX(role):[136,184,88][i]||136;if(S.gm===2&&S.ph==='c'){GM=2;role=i%PO().length;me.x=homeX(role)}if(host)settle();me.y=122;me.d=0;me.w=-1;pos.clear();seen=null}
  if(S.ph==='p'&&was==='c')beep([660,880],.09);
  if(S.ph==='c'){callKey='';pick=0;auto=true;chosen=false;pend=[]}if(S.ph==='b'){auto=true;chosen=false;me.w=-1;sfx('whoosh')}
  if(S.ph==='p'&&was==='b')beep([660,880],.09);
@@ -618,7 +628,7 @@ function nextJob(){
  const j=G.list[++G.at],L=G.L;Object.assign(G,{t:j.t,title:j.title,skin:j.skin||'',n:j.n||1,item:j.item,c:j.c,T:0,i:0,sum:0,tries:0,x:0,v:0,ph:0,lock:.2,a:-Math.PI/2,turn:0,hold:false,aim:.6+Math.random()*.22,slip:0,jump:0,over:0,hit:0,key:'e'});
  if(G.t==='notes')G.notes=Array.from({length:G.n},(_,i)=>({k:Math.random()<.5?'e':'f',at:1.5+i*(.95-L.spd*.28),r:0}));
  $('gt').textContent=(G.list.length>1?(G.at+1)+' of '+G.list.length+'. ':'')+G.title;$('gh').textContent=(coarse()?HOWT:HOW)[G.t];
- $('ga').hidden=G.t==='stir';$('ga').textContent=ACT[G.t]+(coarse()||ACT[G.t]==='F'?'':' (F)');$('gb').hidden=G.t!=='beat'&&G.t!=='notes'}
+ $('ga').hidden=G.t==='stir';$('ga').textContent=ACT[G.t]+(coarse()||ACT[G.t]==='F'?'':' (F)');$('gb').hidden=G.t!=='beat'&&G.t!=='notes';$('gx').textContent=coarse()?'Stop':'Stop (Q)'}
 function closeGame(){hiss('');if(!G)return;G=null;me.w=-1;$('game').hidden=true;$('touch').style.visibility='';keys.clear()}
 const close=d=>clamp(1.35-d*.7,0,1); /* d: distance from the target, 1 at the edge of the window */
 function endGame(q){if(G.over)return;G.over=.5;G.q=q=clamp(q,0,1);$('gh').textContent=(q>.9?'Perfect!':q>.65?'Nice work!':q>.35?'Good enough':'A bit messy')+' '+Math.round(q*100)+'%';sfx(q>.65?'correct':'ui_back',.4)}
@@ -638,7 +648,8 @@ function nextSide(){G.i++;G.jump=.35;G.v=0;beep([300,420],.04);if(G.i>=G.n)endGa
 function spin(d){if(!G||G.t!=='stir'||G.over)return;G.a+=d;G.turn+=d;if(G.turn<0)G.turn=0;if(G.turn>=G.n*Math.PI*2)endGame(clamp(1.5-G.T/(G.n*G.L.par)*.5-G.tries*.05,.2,1))}
 const DIRS=['arrowup','arrowright','arrowdown','arrowleft'],WS=['w','d','s','a'];
 const nextDir=()=>((Math.round((G.a+Math.PI/2)/(Math.PI/2))+1)%4+4)%4;
-function gameKey(k){if(k==='escape')return closeGame();if(G.t==='stir'){const d=Math.max(DIRS.indexOf(k),WS.indexOf(k));if(d<0)return;if(d===nextDir()){G.a=Math.round(G.a/(Math.PI/2))*Math.PI/2;spin(Math.PI/2);beep([240+d*30],.02)}else G.tries++}
+/* Q or Escape stops the job. The food stays where it is. A job that is already done still counts */
+function gameKey(k){if(k==='escape'||k==='q'){if(!G.over){closeGame();sfx('ui_back',.4)}return}if(G.t==='stir'){const d=Math.max(DIRS.indexOf(k),WS.indexOf(k));if(d<0)return;if(d===nextDir()){G.a=Math.round(G.a/(Math.PI/2))*Math.PI/2;spin(Math.PI/2);beep([240+d*30],.02)}else G.tries++}
  else if(G.t==='beat'||G.t==='notes'){if(k==='e'||k==='f')press(k)}else if('ef k'.includes(k))press()}
 const big=(k,x,y,z,sx=0,sw=10)=>{const c=spr(k);gg.drawImage(c,sx,0,sw,c.height,Math.round(x),Math.round(y),sw*z,c.height*z)};
 const disc=(g,cx,cy,r,c,sq=1)=>{g.fillStyle=c;const h=Math.round(r*sq);for(let y=-h;y<=h;y++){const w=Math.round(Math.sqrt(Math.max(0,1-y*y/(h*h||1)))*r);g.fillRect(Math.round(cx-w),Math.round(cy+y),w*2,1)}};
@@ -692,14 +703,14 @@ function game(dt){
   else{g.save();g.translate(52,36);g.scale(4,4);thing(g,G.item,0,0);g.restore();const n=G.notes.filter(o=>o.r>0).length;for(let i=0;i<n;i++){R(g,i%2?'#6fb53a':'#e2452f',62+(i*17)%38,48+(i*7)%14,3,3);R(g,'#ffffffaa',62+(i*17)%38,48+(i*7)%14,1,1)}if(j)R(g,'#6fb53a',80,34,3,5)}
   R(g,O,0,6,160,25);R(g,'#5a3422',0,8,160,21);const bad=G.slip>0;R(g,bad?'#e2452f':G.hit>0?'#6db23c':'#fff3cf',24,7,23,23);R(g,'#5a3422',26,9,19,19);
   for(const o of G.notes){const x=35+(o.at-G.T)*70;if(o.r>0||x>172||x<-12)continue;g.globalAlpha=o.r<0?.35:1;cap(g,o.k,x,18,!o.r);g.globalAlpha=1}}}
-$('ga').onpointerdown=e=>{e.preventDefault();try{$('ga').setPointerCapture(e.pointerId)}catch{}press('f')};$('ga').onpointerup=$('ga').onpointercancel=release;$('gb').onpointerdown=e=>{e.preventDefault();press('e')};$('gx').onclick=()=>{closeGame();$('world').focus({preventScroll:true})};
+$('ga').onpointerdown=e=>{e.preventDefault();try{$('ga').setPointerCapture(e.pointerId)}catch{}press('f')};$('ga').onpointerup=$('ga').onpointercancel=release;$('gb').onpointerdown=e=>{e.preventDefault();press('e')};$('gx').onclick=()=>{if(G&&!G.over)closeGame();$('world').focus({preventScroll:true})};
 {let last=null;const an=e=>{const b=gc.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)};
  gc.onpointerdown=e=>{gc.setPointerCapture(e.pointerId);last=an(e);if(G&&/chop|flip|pour/.test(G.t))press()};gc.onpointermove=e=>{if(last===null||G?.t!=='stir')return;let a=an(e),d=a-last;if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;last=a;if(d>0)spin(Math.min(d,.5))};gc.onpointerup=gc.onpointercancel=()=>{last=null;release()}}
 /* in the Orders mode, once a dish is served the guide picks the table that will leave soonest and that no teammate is cooking for */
 function urgent(){const p=S.P[meId];if(S.gm!==1||S.ph!=='p'||!p||G||p.h)return;const o=S.T[p.t].o;if(!o.length||!auto&&(chosen||o.some(q=>q.r===pick)))return;const busy=peers().filter(q=>!q.me&&S.P[q.id]?.t===p.t).map(q=>int(q.p.dp,0,2)),s=[...o].sort((a,b)=>a.t-b.t),n=(s.find(q=>!busy.includes(q.r))||s[0]).r;auto=false;if(n!==pick){pick=n;recKey='';pickKey='';flash('A table wants '+TH.menu[n].n)}}
 /* switch the dish you are making. Nothing already cooked is lost */
-function choose(i){if(mode!=='play'||!S||G)return;if(S.gm===2){if(i===role)return;role=i;pickKey='';callKey='';sfx('ui_tap',.4);publish(true);return}if(i===pick)return;pick=i;auto=false;chosen=true;recKey='';pickKey='';sfx('ui_tap',.4);if(S.ph==='p')flash('Now making '+TH.menu[i].n);publish(true)}
-const toggle=()=>choose(((S?.gm===2?role:pick)+1)%3);
+function choose(i){helpR=-1;if(mode!=='play'||!S||G)return;if(S.gm===2){if(i===role||i>=PO().length)return;role=i;pickKey='';callKey='';sfx('ui_tap',.4);publish(true);return}if(i===pick)return;pick=i;auto=false;chosen=true;recKey='';pickKey='';sfx('ui_tap',.4);if(S.ph==='p'){const w=mates(S.P[meId]?.t).filter(q=>int(q.p.dp,0,2)===i).map(short);helpT=0;flash(w.length&&S.gm===1?'Helping '+list(w)+' with '+TH.menu[i].n:'Now making '+TH.menu[i].n)}publish(true)}
+const toggle=()=>choose(((S?.gm===2?role:pick)+1)%(S?.gm===2?PO().length:3));
 function rush(){if(!G&&dashCd<=0){dash=.16;dashCd=.6;beep([260],.03)}}
 function tip(){
  if(!document.hasFocus()&&!matchMedia('(pointer:coarse)').matches)return['','Click the game to use your keyboard'];if(performance.now()<noteT)return['',note];if(!S.P[meId])return['','Watching this round'];CS=S.cs;if(S.ph==='c')return['','Get ready! You can move now'];if(S.ph==='b')return['','Take a breather. '+COURSE[S.cs]+' is next'];if(S.ph!=='p'||target<0)return['','Walk up to a counter'];
@@ -774,7 +785,7 @@ const TOUR=[0,1,2,3,4,5,6,7,8].map(b=>{const i=b*8+[3,6,1][b%3],t=TH=THEMES[i];c
 function chefs(tm,ps,dt){
  const o=[];for(const p of ps){const q=S.P[p.id];if(!q||q.t!==tm)continue;let r;
   if(p.me)r=me;else{const t={x:num(p.p.x,0,MW*16,136),y:num(p.p.y,0,MH*16,122)};r=pos.get(p.id);if(!r||Math.hypot(r.x-t.x,r.y-t.y)>50){r=t;pos.set(p.id,r)}const a=1-Math.exp(-dt*14);r.x+=(t.x-r.x)*a;r.y+=(t.y-r.y)*a}
-  o.push({x:r.x,y:r.y,d:int(p.me?me.d:p.p.d,0,3),m:p.me?me.m:p.p.m,k:int(p.p.k,0,11),h:q.h,w:(p.me?me.w:num(p.p.w,-1,MW*MH,-1))>=0,n:nick(p.p.n),me:p.me})}
+  o.push({x:r.x,y:r.y,d:int(p.me?me.d:p.p.d,0,3),m:p.me?me.m:p.p.m,k:int(p.p.k,0,11),h:q.h,w:(p.me?me.w:num(p.p.w,-1,MW*MH,-1))>=0,n:nick(p.p.n),me:p.me,id:p.id})}
  return o.sort((a,b)=>a.y-b.y)}
 /* ───────── customers. Every open order is a table of two, waiting for that dish ───────── */
 /* people in town, plainer than the chefs. top is their shirt */
@@ -847,9 +858,9 @@ POCHA.guest=(g,x,y,d,k)=>chef(g,x,y,d,0,FOLK[k%FOLK.length],-1,'',false);POCHA.w
 /* a big card over each table: the dish they want, its name, any drink, and how long they will still wait */
 const picOf={};const orderPic=k=>picOf[TH.id+k]??=(()=>{const[c,g]=mk(16,14);k==='?'?dome(g,2,1):thing(g,k,1,2);return c})();
 /* the order this chef is cooking for */
-const myOrder=()=>{const p=S?.P[meId];return p?S.T[p.t].o.find(o=>S.gm===2?o.n===jobN:!S.gm||o.r===pick):null};
+const myOrder=()=>{const p=S?.P[meId];if(p&&S.gm===1){const m=crewMap(p.t).by;for(const o of S.T[p.t].o)if(m.get(o.n).some(q=>q.me))return o;return null}return p?S.T[p.t].o.find(o=>S.gm===2?o.n===jobN:!S.gm||o.r===pick):null};
 function orderCards(now,d){
- const mineN=myOrder()?.n,side=besideKitchen(),W=(side?Math.min(86,ox-8):72)*hi,H=26*hi,z0=clamp(5.8*hi,10.5*d,17*d),font=z=>cx.font=`700 ${z}px "Pixelify Sans",sans-serif`,box=(c,x,y,w,h)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+ const mineN=myOrder()?.n,crewN=S.P[meId]&&S.gm===1&&mates(S.P[meId].t).length?crewMap(S.P[meId].t).by:null,side=besideKitchen(),W=(side?Math.min(86,ox-8):72)*hi,H=26*hi,z0=clamp(5.8*hi,10.5*d,17*d),font=z=>cx.font=`700 ${z}px "Pixelify Sans",sans-serif`,box=(c,x,y,w,h)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
  cx.textBaseline='middle';
  seats.forEach((s,i)=>{if(s.st!=='wait'||now-s.at<900)return;
   const[sx,sy]=seatAt(i),q=s.t,late=q<.25,slow=q<.5,own=s.n===mineN,beat=!calm&&late&&Math.floor(now/160)%2,X=clamp(sx*hi-W/2,hi,cv.width-W-hi)+(beat?hi:0),Y=(sy-(side?50:52))*hi,b=1.4*hi;
@@ -863,7 +874,7 @@ function orderCards(now,d){
   cx.textAlign='left';cx.fillStyle='#43230f';L.slice(0,3).forEach((t,n)=>cx.fillText(t,tx,Y+hi+z*.6+n*z*1.02));
   const zt=Math.min(z0*.92,H*.24);font(zt);cx.fillStyle=late?'#9c1408':slow?'#a34a00':'#4a7a22';{const T=Math.ceil(s.sec),yt=Y+H-4.5*hi-zt*.55;if(Y+hi+Math.min(3,L.length)*z*1.02<=yt-zt*.4)cx.fillText((late?'Hurry! ':'')+(T<60?T+'s':Math.floor(T/60)+':'+String(T%60).padStart(2,'0')),tx,yt)}
   box('#43230f',X+hi,Y+H-4*hi,W-2*hi,3*hi);box('#e6d3ae',X+1.6*hi,Y+H-3.4*hi,W-3.2*hi,1.8*hi);box(late?'#e02a18':slow?'#ee9a2b':'#6db23c',X+1.6*hi,Y+H-3.4*hi,(W-3.2*hi)*clamp(q,0,1),1.8*hi);
-  if(side){font(z0*.8);const t='Table '+(i+1)+(own&&S.gm?', yours':''),w=cx.measureText(t).width+z0*.7,yy=Y-b-z0*.35;box('#43230f',X-b,yy-z0*.6,w,z0*1.2);cx.fillStyle=own&&S.gm?'#ffd84f':'#fff3cf';cx.fillText(t,X-b+z0*.35,yy)}
+  if(side){font(z0*.8);const on=crewN?.get(s.n)||[],pals=on.filter(q=>!q.me),t='Table '+(i+1)+(crewN?on.length?': '+(on.length>pals.length?'you'+(pals.length?' + '+pals.map(short).join(' + '):''):pals.map(short).join(' + ')):': nobody yet!':own&&S.gm?', yours':''),w=cx.measureText(t).width+z0*.7,yy=Y-b-z0*.35;box('#43230f',X-b,yy-z0*.6,w,z0*1.2);cx.fillStyle=own&&S.gm?'#ffd84f':crewN?pals[0]?.hue||'#ff9a80':'#fff3cf';cx.fillText(t,X-b+z0*.35,yy)}
   cx.textAlign='center'});
  cx.textBaseline='alphabetic'}
 /* tables speak up as they wait: a polite bell at half time, a grumble at a quarter, an alarm in the last seconds */
@@ -981,7 +992,7 @@ function frame(now){
  if(mode==='end'&&S&&endAt){ft=now;TH=THEMES[S.th];CS=S.cs;GM=0;finale(now);requestAnimationFrame(frame);return}
  const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;const play=mode==='play'&&S,ti=S&&mode==='end'?Math.floor(S.th/8):Math.floor(now/7000)%TOUR.length;CS=play?S.cs:0;GM=play?S.gm:0;TH=THEMES[play?S.th:TOUR[ti].i];layout();
  const view=play?(S.P[meId]?.t??0):0;let list=TOUR[ti].list;
- if(play){if(S.ph!=='e'&&S.P[meId])move(dt);else target=-1;urgent();if(S.gm===2){const c=S.ph==='p'&&S.P[meId]&&!G?crew():null;if(c){if(c.r){pick=TH.menu.indexOf(c.r);jobN=c.n??-1}else if(c.st<0||!S.P[meId].h)jobN=-1}hint=guide&&!G?c:null}else hint=guide&&!G?coach():null;game(dt);hiss(G?.kind==='pot'?'boil_loop':G?.kind==='pan'?'sizzle_loop':G?.skin==='whisk'?'whisk':'');{const q=S.ph==='p'?Math.ceil(S.t):0;if(q!==lastTick&&q>0&&q<=5)sfx('timer_tick',.35);lastTick=q}const ps=peers();list=chefs(view,ps,dt);
+ if(play){if(S.ph!=='e'&&S.P[meId])move(dt);else target=-1;urgent();if(S.gm===2){const c=S.ph==='p'&&S.P[meId]&&!G?crew():null;if(c){if(c.r){pick=TH.menu.indexOf(c.r);jobN=c.n??-1}else if(c.st<0||!S.P[meId].h)jobN=-1}hint=guide&&!G?c:null}else hint=guide&&!G?guideNow():null;game(dt);hiss(G?.kind==='pot'?'boil_loop':G?.kind==='pan'?'sizzle_loop':G?.skin==='whisk'?'whisk':'');{const q=S.ph==='p'?Math.ceil(S.t):0;if(q!==lastTick&&q>0&&q<=5)sfx('timer_tick',.35);lastTick=q}const ps=peers();list=chefs(view,ps,dt);
   if(vs()&&mini.offsetParent){kitchen(mx,1-view,S,chefs(1-view,ps,dt),-1,now)}}
  TRAIL=play&&hint&&hint.st>=0&&hint.st!==target?trail(hint.st).slice(1):[];
  kitchen(kx,view,play?S:TOUR[ti].S,list,play&&S.P[meId]?target:-1,now);
@@ -989,7 +1000,8 @@ function frame(now){
  cx.imageSmoothingEnabled=false;cx.drawImage(lo,0,0,lo.width*hi,lo.height*hi);
  const d=(devicePixelRatio||1)*hi/sc;cx.textAlign='center';cx.lineJoin='round';
  const text=(t,x,y,s,c)=>{cx.font=`600 ${s*d}px "Pixelify Sans",sans-serif`;cx.lineWidth=5*d;cx.strokeStyle='#43230f';cx.strokeText(t,x,y);cx.fillStyle=c;cx.fillText(t,x,y)};
- if(play&&(room||bots.length))for(const c of list)text(c.n,(ox+OX+c.x)*hi,(oy+OY+c.y-31)*hi,14,c.me?'#fff':'#ffe9a8');
+ if(play&&(room||bots.length)){const crewN=S.P[meId]&&S.ph==='p'?crewMap(view).all:[],tagsAt=[];for(const c of list){const q=crewN.find(q=>q.id===c.id),x=(ox+OX+c.x)*hi;let y=(oy+OY+c.y-31)*hi;if(!q||c.me){text(c.n,x,y,14,c.me?'#fff':'#ffe9a8');if(c.me&&now<helpT)text('Help!',x,y-15*d,17,'#ff9a80');continue}
+  const t=doing(q);cx.font=`600 ${12*d}px "Pixelify Sans",sans-serif`;const w=cx.measureText(t).width/2+4*d,X=clamp(x,w,cv.width-w);for(let k=0;k<3;k++)for(const o of tagsAt)if(Math.abs(o.X-X)<o.w+w+6*d&&Math.abs(o.y-y)<32*d)y=o.y-32*d;tagsAt.push({X,w,y});text(c.n,X,y-13*d,14,q.hue);cx.font=`600 ${12*d}px "Pixelify Sans",sans-serif`;cx.fillStyle='#43230f';cx.fillRect(X-w,y-10*d,w*2,15*d);cx.fillStyle='#fff3cf';cx.fillText(t,X,y+1.5*d);if(q.p.hp)text('Help!',x,y-28*d,19,Math.floor(now/250)%2?'#ff9a80':'#ffe26a')}}
  if(play){const T=S.T[view];if(seen&&seen.v===view){for(const z of T.z){const id=z[0]+'.'+z[1];if(seen.z.has(id))continue;const[,q,b,c,f,k,w=0]=z;pops.push({t:'+'+(b+c+f+k+w),c:'#ffe26a',a:now,big:1},{t:(q===9?TH.drink.n:TH.menu[q]?.n)+' '+b,c:'#fff3cf',a:now,y:1},{t:'Good cooking +'+c,c:'#c8f0a0',a:now,y:2});if(q<9)pops.push({t:'Quick +'+f+(k?', streak +'+k:''),c:'#a8dcf8',a:now,y:3});if(z[6])pops.push({t:'Teamwork +'+z[6],c:'#ffc0e0',a:now,y:4})}
    if(T.m>seen.m){pops.push({t:'A table left',c:'#ffb09a',a:now,big:1},{t:'−'+(S.gm?DIFF[S.df].lose:DIFF[S.df].miss)+' points',c:'#ffb09a',a:now,y:1});sfx('oops');chime('left')}}seen={v:view,m:T.m,z:new Set(T.z.map(z=>z[0]+'.'+z[1]))}}
   if(play&&S.ph!=='e'){const z=clamp(sc/(devicePixelRatio||1)*5.6,10,17)*d;cx.textBaseline='middle';signs((t,x,y,lit,dim)=>{if(dim)cx.globalAlpha=.62;cx.font=`600 ${z}px "Pixelify Sans",sans-serif`;const w=cx.measureText(t).width+z*.8,H=z*1.4,X=clamp((ox+x)*hi,w/2+2*d,Math.min(cv.width,(ox+KW)*hi)-w/2-2*d),Y=(oy+y)*hi;cx.fillStyle='#43230f';cx.fillRect(X-w/2-2*d,Y-H/2-2*d,w+4*d,H+4*d);cx.fillStyle=lit?'#ffd84f':'#fff3cf';cx.fillRect(X-w/2,Y-H/2,w,H);cx.fillStyle='#43230f';cx.fillText(t,X,Y+z*.04);cx.globalAlpha=1});cx.textBaseline='alphabetic'}
@@ -997,27 +1009,64 @@ function frame(now){
   for(const[c,e]of[['#43230f',1],['#ffd84f',0]]){cx.fillStyle=c;cx.fillRect(-(2+e)*u,-(12+e)*u,(4+2*e)*u,(6+e)*u);for(let i=-e;i<6;i++)cx.fillRect(-(6-Math.max(0,i)+e)*u,-(6-i)*u,2*(6-Math.max(0,i)+e)*u,u)}cx.fillStyle='#43230f';cx.fillRect(-u,0,2*u,u);cx.restore()}
  if(play&&S.ph==='p')orderCards(now,d);
  /* the station names, painted on the floor */
- if(play&&S.gm===2&&S.ph!=='e'){cx.textBaseline='middle';[[2.5,2],[7.5,1],[13.5,0]].forEach(([x,s])=>{const on=s===role;cx.globalAlpha=on?.95:.6;text(POSTS[s][0].toUpperCase(),(ox+OX+x*16)*hi,(oy+OY+6.95*16)*hi,clamp(hi*6/d,12,24),on?'#ffe26a':'#fff3cf')});cx.globalAlpha=1;cx.textBaseline='alphabetic'}
+ if(play&&S.gm===2&&S.ph!=='e'){cx.textBaseline='middle';(DUO()?[[6,1],[13.5,0]]:[[2.5,2],[7.5,1],[13.5,0]]).forEach(([x,s])=>{const on=s===role;cx.globalAlpha=on?.95:.6;text(PO()[s][0].toUpperCase(),(ox+OX+x*16)*hi,(oy+OY+6.95*16)*hi,clamp(hi*6/d,12,24),on?'#ffe26a':'#fff3cf')});cx.globalAlpha=1;cx.textBaseline='alphabetic'}
  if(play&&TH.wow)seats.forEach((q,i)=>{const a=now-q.since;if(q.st==='eat'&&a>150&&a<2900){const[x,y]=seatAt(i);text(TH.wow[q.word],Math.max(52*d,x*hi),(y-46)*hi,16,'#fff3cf')}});
  for(let i=pops.length;i--;){const p=pops[i],q=(now-p.a)/2600;if(q>1||!play){pops.splice(i,1);continue}cx.globalAlpha=clamp((1-q)*4,0,1);text(p.t,(ox+OX+62)*hi,(oy+OY+(p.big?84:87)-Math.min(q*8,1)*10)*hi+(p.y||0)*19*d,p.big?30:16,p.c);cx.globalAlpha=1}
  if(play)hud();requestAnimationFrame(frame)}
 
 const postPic=[];const postImg=s=>{const e=new Image;postPic[s]??=(()=>{const[c,g]=mk(16,22);const keep=GM;GM=2;stationArt(g,['B','O','P'][s],0,6,0,null);GM=keep;return c.toDataURL()})();e.src=postPic[s];e.alt='';return e};
 /* the three stations to choose from, with who is at each one */
-const posts=mates=>POSTS.map(([n,what],i)=>{const b=document.createElement('button'),k=document.createElement('i'),s=document.createElement('span'),u=document.createElement('u'),w=mates.filter(q=>int(q.p.dp,0,2)===i).map(q=>nick(q.p.n));if(i===role)w.unshift('You');k.textContent=i+1;s.textContent=n;u.textContent=w.length?w.join(', '):mates.length?'Nobody here!':what;if(!w.length&&mates.length)u.className='ask';s.append(u);b.append(k,postImg(i),s);b.style.borderLeft='8px solid '+ZONE[i];b.setAttribute('aria-label',n+', '+what);b.setAttribute('aria-pressed',i===role);b.onclick=()=>{choose(i);$('world').focus({preventScroll:true})};return b});
+const posts=mates=>PO().map(([n,what],i)=>{const b=document.createElement('button'),k=document.createElement('i'),s=document.createElement('span'),u=document.createElement('u'),w=mates.filter(q=>int(q.p.dp,0,2)===i).map(q=>nick(q.p.n));if(i===role)w.unshift('You');k.textContent=i+1;s.textContent=n;u.textContent=w.length?w.join(', '):mates.length?'Nobody here!':what;if(!w.length&&mates.length)u.className='ask';s.append(u);b.append(k,postImg(i),s);b.style.borderLeft='8px solid '+ZONE[i];b.setAttribute('aria-label',n+', '+what);b.setAttribute('aria-pressed',i===role);b.onclick=()=>{choose(i);$('world').focus({preventScroll:true})};return b});
 let tkey='',hudT=0,tipKey='',shown=-1,until=0,recKey='',pickKey='',callKey='',callT=0;const TIER=['Easy','Medium','Hard'];
 const img=(k,c)=>{const e=new Image;e.src=icon(k);e.className=c||'';e.alt='';return e};
 /* ───────── the guide: works out the next useful thing for this player and says it in plain words ───────── */
 let hint=null;const spots={};
 /* every station a chef can stand next to */
-const stations=()=>spots[TH.no+'.'+GM]??=Array.from({length:MW*MH},(_,st)=>({st,x:st%MW,y:Math.floor(st/MW)})).map(o=>({...o,ty:at(o.x,o.y)})).filter(o=>o.ty!=='.'&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>o.x+a>=0&&o.x+a<MW&&o.y+b>=0&&o.y+b<MH&&at(o.x+a,o.y+b)==='.'));
+const stations=()=>spots[TH.no+'.'+GM+DUO()]??=Array.from({length:MW*MH},(_,st)=>({st,x:st%MW,y:Math.floor(st/MW)})).map(o=>({...o,ty:at(o.x,o.y)})).filter(o=>o.ty!=='.'&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>o.x+a>=0&&o.x+a<MW&&o.y+b>=0&&o.y+b<MH&&at(o.x+a,o.y+b)==='.'));
 const plain=k=>nameOf(k).replace(/^(chopped|shaved|whisked|shaped|marinated|breaded) /,''),list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 const dishNow=()=>TH.menu[pick]||TH.menu[0];
+/* ───────── teamwork in Normal ───────── */
+let helpR=-1,helpT=0; /* helpR: the teammate's dish this chef is lending a hand with. helpT: until when this chef is calling for help */
+const mates=t=>peers().filter(q=>!q.me&&S.P[q.id]?.t===t),short=q=>nick(q.p.n).replace(/^NPC /,'');
+/* the job a teammate on this same dish is walking to. Only one of the two gives way, and nobody waits for a chef who stands still */
+const claims=new Map();
+function claimOf(q){
+ const c=int(q.p.nx,-1,MW*MH-1),d=int(q.p.hl,-1,2);if(c<0||q.id>=meId||(d>=0?d:int(q.p.dp,0,2))!==pick||S.P[q.id].h||q.p.w>=0||S.gm===2)return -1;
+ const x=Math.round(num(q.p.x,0,999)/6)+'.'+Math.round(num(q.p.y,0,999)/6),o=claims.get(q.id),now=performance.now();if(!o||o.x!==x){claims.set(q.id,{x,at:now});return c}return now-o.at<4000?c:-1}
+/* what a teammate is doing, in a few words */
+const DOING={chop:'chopping',shave:'shaving',whisk:'whisking',shape:'shaping',marinate:'marinating',bread:'breading'};
+function doing(q){
+ const T=S.T[S.P[q.id].t],K=T.k,h=S.P[q.id].h,w=int(q.p.w,-1,MW*MH-1),ty=st=>at(st%MW,Math.floor(st/MW)),food=st=>K[st]&&TH.cook[ty(st)]?.[K[st].i];
+ if(w>=0){const t=ty(w),i=K[w]?.i;if(t==='D')return'making a drink';if(t==='V')return'finishing a plate';if(t==='B'&&i)return(DOING[TH.ing[i]?.cut]||'preparing')+' '+(TH.ing[i]?plain(i):'food');if(food(w))return'cooking '+plain(food(w));return'cooking'}
+ if(h===BURNT)return'clearing burnt food';if(h===DRINK)return'serving a drink';
+ if(h&&h[0]===PLATE){const r=TH.menu.find(r=>r.k===h.slice(1));return r?'serving '+r.n:'carrying a plate'}if(h)return'has '+list([...h].map(plain));
+ const n=int(q.p.nx,-1,MW*MH-1);if(n<0)return S.gm===2?'waiting for food':'free to help';const t=ty(n),k=crate(t);
+ return k?'getting '+nameOf(k):t==='D'?'going to make a drink':t==='O'||t==='N'?(K[n]?.g>=1?'taking ':'going to cook ')+(food(n)?plain(food(n)):'food'):t==='B'?'going to chop':t==='P'?'picking up a plate':'picking up food'}
+/* which chefs are cooking for which table. Two chefs on one dish split up if two tables want it */
+const HUES=['#8fdcff','#ffb0dc','#b8f09a'];
+function crewMap(t){
+ const T=S.T[t],m=new Map(T.o.map(o=>[o.n,[]])),ps=peers().filter(q=>S.P[q.id]?.t===t).sort((a,b)=>a.id<b.id?-1:1);let c=0;for(const q of ps)q.hue=q.me?'#ffd84f':HUES[c++%3];
+ if(S.gm===1)for(let r=0;r<3;r++){const on=ps.filter(q=>int(q.p.dp,0,2)===r),os=T.o.filter(o=>o.r===r);if(os.length)on.forEach((q,i)=>m.get(os[i%os.length].n).push(q))}
+ return{by:m,all:ps}}
+/* the guide for Normal: your own dish first. If that is covered, it finds something useful on a teammate's dish */
+function guideNow(){
+ const p=S.P[meId];if(S.gm!==1||!p||S.ph!=='p'){helpR=-1;return coach()}
+ const run=r=>{const keep=pick;pick=r;try{return coach()}finally{pick=keep}};
+ if(p.h)return helpR>=0?run(helpR):coach();
+ helpR=-1;const h=coach(),T=S.T[p.t],team2=mates(p.t);if(!h||h.st>=0||!team2.length)return h;
+ for(const o of[...T.o].sort((a,b)=>a.t-b.t))if(o.r!==pick){const g=run(o.r);if(g&&g.st>=0){helpR=o.r;return g}}
+ const bar=stations().find(o=>o.ty==='D');if(bar&&T.o.filter(o=>o.w===1).length>Object.values(T.k).filter(s=>s.i===DRINK).length+team2.filter(q=>S.P[q.id].h===DRINK||q.p.w>=0&&at(q.p.w%MW,Math.floor(q.p.w/MW))==='D').length)return{st:bar.st,key:'F',txt:'Make a drink for a thirsty table'};
+ return{st:-1,key:'',txt:'All covered! Get ready for the next order'}}
+function askHelp(){
+ if(mode!=='play'||S?.gm!==1||S.ph!=='p'||!S.P[meId]||!mates(S.P[meId].t).length)return;
+ const now=performance.now();if(now<helpT){helpT=0;flash('You stopped asking for help')}else{helpT=now+15000;flash('Asking your team for help with '+dishNow().n);chime('order')}publish(true)}
+const calls=new Map();
+function hearCalls(L){for(const q of L){const on=!!q.p.hp;if(on&&!calls.get(q.id)){const i=int(q.p.dp,0,2);note=short(q)+' needs help with '+TH.menu[i].n+'! Press '+(i+1);noteT=performance.now()+4000;chime('waiting')}calls.set(q.id,on)}}
 function coach(){
  const p=S.P[meId];if(!p||S.ph!=='p')return null;
  const T=S.T[p.t],K=T.k,h=p.h,r=dishNow(),C=cooks(r),parts=steps(r).filter(k=>k.length===1),all=stations(),isPlate=i=>i&&i[0]===PLATE;
- const others=[],busy=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w)}
- const near=f=>{let b=null,d=1e9;for(const o of all)if(f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
+ const others=[],busy=new Set(),taken=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w);const c=claimOf(q);if(c>=0){const k=crate(at(c%MW,Math.floor(c/MW)));if(k)others.push(k);else taken.add(c)}}
+ const near=f=>{let b=null,d=1e9;for(const o of all)if(!(taken.has(o.st)&&!h)&&f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
  const go=(o,key,txt)=>o&&{st:o.st,key,txt},shelf=(o,s)=>(o.ty==='#'||o.ty==='B')&&s,down=t=>go(near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',t)||go(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin');
  const holds=(o,s,c)=>s&&o.ty===c.ty&&s.i===c.c,takes=(o,s,c,x)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),pot=c=>c.ty==='O'?'cooking pot':'frying pan';
  const whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),used=x=>r.k.includes(x)||C.some(c=>c.c.includes(x)),verb=x=>VERB[TH.ing[x]?.cut||'chop'][0];
@@ -1058,16 +1107,17 @@ function coach(){
  if(r.k.length>1&&!near((o,s)=>o.ty==='P'&&(!s||sub(s.i.slice(1),r.k)))&&(o=near((o,s)=>o.ty==='P'&&s)))return go(o,'E','Move this plate to make room');
  const parts1=[...r.k].filter(digit).concat([...r.k].filter(x=>!digit(x)));
  const need=(x,n)=>{if(have(x,n)>=n)return null;if(digit(x)){for(const y of[...C.find(c=>c.d===x).c].reverse()){const g=need(y,n);if(g)return g}return null}const u=x.toUpperCase();return go(near(o=>crate(o.ty)===u),'E','Take '+nameOf(u))};
- for(let n=1;n<3;n++)for(const x of parts1){const g=need(x,n);if(g)return g}
+ const most=S.gm===1&&mates(p.t).length?Math.max(1,T.o.filter(o=>TH.menu[o.r]===r).length):2;for(let n=1;n<=most;n++)for(const x of parts1){const g=need(x,n);if(g)return g}
  return{st:-1,key:'',txt:'All covered! Help a teammate or make a drink'}}
 /* ───────── the Stations mode: 0 prep, 1 cook, 2 serve. Any chef can do any job, but the guide gives each one the work of their own station,
    plus any station nobody is standing at. Food goes from station to station over the Pass counters ───────── */
 const POSTS=[['Prep','Chop and shape'],['Cook','Pots and pans'],['Serve','Plates and drinks']];
+const POSTS2=[['Prep','Chop, shape and make drinks'],['Cook and serve','Pots, pans, plates']],PO=()=>DUO()?POSTS2:POSTS;
 let role=0,jobN=-1,aim=null; /* aim: why this chef picked up what they hold */
 const staffed=()=>{const p=S.P[meId],a=[[],[],[]];if(p)for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t)a[int(q.p.dp,0,2)].push(nick(q.p.n));return a};
 function crew(){
  const p=S.P[meId];if(!p||S.ph!=='p')return null;
- const T=S.T[p.t],K=T.k,h=p.h,all=stations(),isPlate=i=>i&&i[0]===PLATE,men=staffed(),cover=s=>s===role||!men[s].length;
+ const T=S.T[p.t],K=T.k,h=p.h,all=stations(),isPlate=i=>i&&i[0]===PLATE,men=staffed(),cover=s=>SEAT(s)===role||!men[SEAT(s)].length;
  const others=[],busy=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w)}
  const near=f=>{let b=null,d=1e9;for(const o of all)if(f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
  const top=o=>o.ty==='#'||o.ty==='=',shelf=(o,s)=>(top(o)||o.ty==='B')&&s,whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),orders=T.o,dishes=[...(h&&aim&&aim.r&&TH.menu.includes(aim.r)?[aim.r]:[]),...orders.map(o=>TH.menu[o.r]),...TH.menu];
@@ -1077,7 +1127,7 @@ function crew(){
  const into=(x,r)=>{for(const c of cooks(r))if(sub(x,c.c)){const ok=(o,s)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),o=near((o,s)=>s&&ok(o,s))||near((o,s)=>!s&&ok(o,s));if(o)return[o,c]}};
  const table=(k,r)=>near((o,s)=>o.ty==='P'&&s&&sub(add(s.i.slice(1),k),r.k))||near((o,s)=>o.ty==='P'&&!s);
  const put=(txt,r,n)=>say(near((o,s)=>o.ty==='='&&!s)||near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',txt,r,n)||say(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin',r,n);
- const who=s=>men[s].length?men[s].join(' and '):POSTS[s][0].toLowerCase();
+ const who=s=>men[SEAT(s)].length?men[SEAT(s)].join(' and '):PO()[SEAT(s)][0].toLowerCase();
  if(h===BURNT)return say(near(o=>o.ty==='X'),'E','Throw the burnt food in the bin');
  if(h===DRINK)return orders.some(o=>o.w===1)?say(near(o=>o.ty==='V'),'E','Give the drink to the server'):put('No table wants a drink now. Put it on a counter');
  if(h){
@@ -1125,7 +1175,7 @@ function crew(){
  const pickJob=j=>{aim={r:j.r,move:/^Move|^Clear/.test(j.txt)};return j};
  const thirsty=orders.filter(o=>o.w===1).length,made=[...all.map(o=>K[o.st]?.i),...others].filter(i=>i===DRINK).length,cup=near((o,s)=>shelf(o,s)&&s.i===DRINK),drink=thirsty&&cup?say(cup,'E','Pick up the drink. A table wants it'):thirsty>made?say(near(o=>o.ty==='D'),'F','Make '+nameOf(DRINK)):null;
  for(const J of lists)for(const s of[2,1,0])if(cover(s)&&J[s].length)return pickJob(J[s][0]);
- if(drink&&cover(2))return drink;
+ if(drink&&cover(DUO()?0:2))return drink;
  for(const J of lists)for(const s of[2,1,0])if(J[s].length)return{...pickJob(J[s][0]),txt:'Help '+who(s)+': '+J[s][0].txt[0].toLowerCase()+J[s][0].txt.slice(1)};
  return drink||{st:-1,key:'',txt:'All caught up! Get ready for the next order'}}
 /* ───────── NPC chefs, for either mode and either team. The host's game runs them, and everyone else sees them through the game state.
@@ -1134,17 +1184,18 @@ let asMe=null,asBot=null; /* set while an NPC is thinking */
 const NPC={walk:60,think:.35,job:[3.2,2.7,2.3],good:[.65,.75,.85]}; /* walking speed, pause before each move, seconds for each hands-on job and how well they do it, by difficulty */
 const isNpc=id=>id[0]==='~',vs=()=>!!room||bots.length>0;
 const newNpc=(id,k,t)=>({id,k,t,n:'NPC '+CHEF[k],role:0,pick:0,aim:null,x:120,y:120,d:0,m:0,w:-1,wait:.6,job:null,fresh:true,log:[]});
-const npcP=b=>({v:1,n:b.n,k:b.k,tm:b.t,x:b.x,y:b.y,d:b.d,m:b.m,w:b.w,dp:S?.gm===2?b.role:b.pick});
+const npcP=b=>({v:1,n:b.n,k:b.k,tm:b.t,x:b.x,y:b.y,d:b.d,m:b.m,w:b.w,dp:S?.gm===2?b.role:b.pick,nx:b.go??-1,hl:-1});
 const humans=t=>Object.keys(S.P).filter(i=>S.P[i].t===t&&!isNpc(i)).sort();
 /* keep both teams full: hire an NPC for each empty spot, and let one go when a player takes the spot */
 function staff(){
  for(const t of[0,1]){const want=S.np?Math.max(0,S.md-humans(t).length):0,crewed=bots.filter(b=>b.t===t);
   for(const b of crewed.slice(want)){delete S.P[b.id];bots=bots.filter(o=>o!==b)}
   for(let i=crewed.length;i<want;i++){const used=[look,...bots.map(b=>b.k),...peers().map(p=>int(p.p.k,0,11))],free=LOOK.map((_,k)=>k).filter(k=>!used.includes(k)),k=free.length?free[Math.floor(Math.random()*free.length)]:Math.floor(Math.random()*12);let n=0;while(bots.some(b=>b.id==='~'+n))n++;const b=newNpc('~'+n,k,t);bots.push(b);S.P[b.id]={t,h:'',a:0,q:[0,0,0]};place(b)}}}
-const place=b=>{const i=humans(b.t).length+bots.filter(o=>o.t===b.t).indexOf(b);if(S.gm===2)posts2(b.t);Object.assign(b,{x:S.gm===2?[208,120,40][b.role]:[136,184,88][i]||136,y:120,d:0,m:0,w:-1,wait:.8+Math.random()*.5,job:null,aim:null,fresh:true,log:[]})};
+const place=b=>{const i=humans(b.t).length+bots.filter(o=>o.t===b.t).indexOf(b);if(S.gm===2)posts2(b.t);Object.assign(b,{x:S.gm===2?homeX(b.role):[136,184,88][i]||136,y:120,d:0,m:0,w:-1,wait:.8+Math.random()*.5,job:null,aim:null,fresh:true,log:[]})};
+const homeX=r=>(S.md<3?[208,104,104]:[208,120,40])[r];
 const settle=()=>bots.forEach(place);
 /* give each NPC on a team a station of its own, away from the players */
-function posts2(t){const taken=peers().filter(q=>!isNpc(q.id)&&S.P[q.id]?.t===t).map(q=>int(q.p.dp,0,2));for(const b of bots)if(b.t===t){if(taken.includes(b.role)){const f=[1,2,0].find(s=>!taken.includes(s)&&!bots.some(o=>o!==b&&o.t===t&&o.role===s))??[1,2,0].find(s=>!taken.includes(s));if(f!=null&&f!==b.role){b.role=f;b.wait=.4;b.job=null;b.w=-1;b.aim=null}}taken.push(b.role)}}
+function posts2(t){const taken=peers().filter(q=>!isNpc(q.id)&&S.P[q.id]?.t===t).map(q=>int(q.p.dp,0,2));for(const b of bots)if(b.t===t){if(taken.includes(b.role)){const f=(S.md<3?[1,0]:[1,2,0]).find(s=>!taken.includes(s)&&!bots.some(o=>o!==b&&o.t===t&&o.role===s))??(S.md<3?[1,0]:[1,2,0]).find(s=>!taken.includes(s));if(f!=null&&f!==b.role){b.role=f;b.wait=.4;b.job=null;b.w=-1;b.aim=null}}taken.push(b.role)}}
 /* run part of the guide as if this NPC were the player */
 function as(b,f){const keep={meId,role,aim,pick,x:me.x,y:me.y};asMe=mine();asBot=b.id;meId=b.id;role=b.role;aim=b.aim;pick=b.pick;me.x=b.x;me.y=b.y;try{return f()}finally{b.aim=aim;b.pick=pick;meId=keep.meId;role=keep.role;aim=keep.aim;pick=keep.pick;me.x=keep.x;me.y=keep.y;asMe=asBot=null}}
 /* what an NPC does next in Normal: finish its own dish, and now and then make a drink */
@@ -1152,6 +1203,7 @@ function solve(b){
  const T=S.T[b.t],held=S.P[b.id].h,mates=peers().filter(q=>!q.me&&S.P[q.id]?.t===b.t),bar=stations().find(o=>o.ty==='D'),drink=()=>({st:bar.st,key:'F',txt:'drink'});
  const dry=T.o.filter(o=>o.w===1).length>Object.values(T.k).filter(s=>s.i===DRINK).length+mates.filter(q=>S.P[q.id].h===DRINK||at(q.p.w%MW,Math.floor(q.p.w/MW))==='D'&&q.p.w>=0).length;
  if(!held){
+  const sos=mates.find(q=>q.p.hp&&!isNpc(q.id));if(sos){const keep=pick;pick=int(sos.p.dp,0,2);const g=coach();if(g&&g.st>=0)return g;pick=keep}
   if(dry&&b.fresh&&Math.random()<.3)return drink();
   if((b.fresh||!T.o.some(o=>o.r===pick))&&T.o.length){const busy=mates.map(q=>int(q.p.dp,0,2)),s=[...T.o].sort((a,c)=>a.t-c.t);pick=(s.find(o=>!busy.includes(o.r))||s[0]).r}
   b.fresh=false}
@@ -1168,8 +1220,8 @@ function npcs(dt){
    continue}
   const plan=as(b,()=>{let h;if(S.gm===2){h=crew();if(!h||h.st<0||/^Help /.test(h.txt))return null;if(h.r)pick=TH.menu.indexOf(h.r)}else if(!(h=solve(b)))return null;
    const path=trail(h.st),ty=at(h.st%MW,Math.floor(h.st/MW)),kind=h.key==='F'?(ty==='B'?'prep':ty==='D'?'drink':ty==='O'?'pot':'pan'):ty==='V'&&S.P[b.id].h!==DRINK?'serve':'';return{h,path,n:kind?jobs(kind,h.st).length:0,kd:{prep:1,pot:2,pan:2,serve:3,drink:4}[kind]||0}});
-  if(!plan||!plan.path.length){b.wait=.25;b.d=0;continue}
-  const{h,path}=plan,tx=path[Math.min(1,path.length-1)],dx=tx%MW*16+8-b.x,dy=Math.floor(tx/MW)*16+8-b.y,far=Math.hypot(dx,dy);
+  if(!plan||!plan.path.length){b.go=-1;b.wait=.25;b.d=0;continue}
+  const{h,path}=plan;b.go=h.st;const tx=path[Math.min(1,path.length-1)],dx=tx%MW*16+8-b.x,dy=Math.floor(tx/MW)*16+8-b.y,far=Math.hypot(dx,dy);
   if(path.length>1||far>2){b.m=1;const l=Math.min(1,dt*NPC.walk/(far||1));b.x+=dx*l;b.y+=dy*l;b.d=Math.abs(dx)>Math.abs(dy)?(dx<0?1:2):dy<0?3:0;continue}
   const sx=h.st%MW*16+8-b.x,sy=Math.floor(h.st/MW)*16+8-b.y;b.d=Math.abs(sx)>Math.abs(sy)?(sx<0?1:2):sy<0?3:0;
   if(plan.n&&clash(h.st)&&plan.kd!==3){b.wait=.3;continue}
@@ -1182,7 +1234,7 @@ function recipe(r,T,t){
  for(const{ty,c,d}of C){for(const x of[...c].reverse())if(!digit(x)&&x!==x.toUpperCase())prep(x,d);out.push(['Put the '+list([...c].map(plain))+' in a '+(ty==='O'?'cooking pot':'frying pan'),cooked(d,0),1]);out.push([TH.out[d].say,cooked(d,1),1])}
  for(const x of r.k)if(!digit(x)&&x!==x.toUpperCase())prep(x);
  if(r.k.length>1)out.push(['Put the '+list([...r.k].map(plain))+' on the plating table',items.some(i=>i===PLATE+r.k),2]);out.push(['Give it to the server',false,2]);return out}
-const stepList=(L,cur)=>{const o=document.createElement('ol'),from=Math.max(0,cur-1);o.style.counterReset='n '+from;L.forEach(([t,d,s],i)=>{if(i<from)return;const e=document.createElement('li');e.textContent=t;e.className=d?'done':i===cur?'cur':'';if(s!=null&&GM===2){const g=document.createElement('em');g.textContent=POSTS[s][0];g.style.background=ZONE[s];e.prepend(g)}o.append(e)});return o};
+const stepList=(L,cur)=>{const o=document.createElement('ol'),from=Math.max(0,cur-1);o.style.counterReset='n '+from;L.forEach(([t,d,s],i)=>{if(i<from)return;const e=document.createElement('li');e.textContent=t;e.className=d?'done':i===cur?'cur':'';if(s!=null&&GM===2){const g=document.createElement('em');g.textContent=DUO()?['Prep','Cook'][SEAT(s)]:POSTS[s][0];g.style.background=ZONE[SEAT(s)];e.prepend(g)}o.append(e)});return o};
 const SIGN={O:'Cooking pot',N:'Frying pan',B:'Chop',P:'Plating table',V:'Serve',X:'Bin',D:'Drinks','=':'Pass'};
 /* a name sign on every station: one for each crate and one for each group of the same thing */
 /* the shortest walk from the chef to a station, as floor tiles */
@@ -1199,6 +1251,14 @@ function signs(put){
   put(t[0].toUpperCase()+t.slice(1),x,OY+y,lit,cr&&!lit&&!mine.has(cr))}}
 /* keep the guide box up on the roof, off the crate names, whenever there is room above the kitchen */
 function tipSpot(){const k=sc/(devicePixelRatio||1);$('tip').style.top=Math.max(SIDE?6:68,(oy+22)*k-$('tip').offsetHeight)+'px'}
+/* keep the team lines on the dish list up to date without rebuilding the buttons, so a click never gets lost */
+function teamList(L,T,v){
+ hearCalls(L);const hue=new Map(crewMap(v).all.map(q=>[q.id,q.hue])),set=(e,k,f)=>{if(e&&e.dataset.k!==k){e.dataset.k=k;f(e)}};
+ [...$('pick').children].slice(0,3).forEach((b,i)=>{const on=L.filter(q=>int(q.p.dp,0,2)===i),want=T.o.some(o=>o.r===i),mineIt=i===pick,rows=S.ph!=='p'?[]:[...(helpR===i?[['You: helping','#8a4a12']]:[]),...on.map(q=>[short(q)+': '+doing(q),hue.get(q.id),q.p.hp])];
+  if(!rows.length&&want&&!mineIt&&S.ph==='p')rows.push(['Nobody on it yet!','',2]);
+  set(b.querySelector('.who'),JSON.stringify(rows),e=>e.replaceChildren(...rows.map(([t,c,f])=>{const x=document.createElement('span'),dot=document.createElement('i');dot.className='dot';dot.style.background=c||'#e0483a';x.append(...(c?[dot]:[]),(f===1?'HELP! ':'')+t);if(f)x.className='sos';return x})));
+  const R=want||on.length||mineIt?recipe(TH.menu[i],S.ph==='p'?T:null,v).map(q=>q[1]?1:0):[],some=R.some(Boolean);set(b.querySelector('.steps'),some?R.join(''):'',e=>{e.title=some?R.filter(Boolean).length+' of '+R.length+' steps done':'';e.replaceChildren(...(some?R:[]).map(q=>{const c=document.createElement('span');c.className=q?'on':'';return c}))})});
+ const now=performance.now();set($('helpb'),now<helpT?'1':'0',e=>{e.textContent=now<helpT?'Asking for help…':coarse()?'Ask for help':'Ask for help (H)';e.setAttribute('aria-pressed',now<helpT)})}
 function hud(){
  const now=performance.now();if(now-hudT<80)return;hudT=now;const v=S.P[meId]?.t??0,T=S.T[v];
  const t=S.ph==='b'?Math.max(0,Math.ceil(S.cd)):Math.ceil(S.t);$('clock').textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');$('clock').style.color=t<=20?'#b3301d':'';
@@ -1210,24 +1270,25 @@ function hud(){
   const row=(k,n,pts)=>{const e=document.createElement('div'),a=document.createElement('span'),v=document.createElement('b');e.className='d3';a.textContent=n;v.textContent=pts;e.append(img(k),a,v);return e};
   $('smenu').replaceChildren(...[0,1,2].map(c=>{const e=document.createElement('div'),t=document.createElement('b');
    if(b){const r=TH.menu[c],w=document.createElement('p');t.textContent=r.n;w.textContent=TIER[c]+', '+worth(r)+' points';e.append(t,img(PLATE+r.k),w);return e}
-   const keep=TH;TH=THEMES[S.mx[c]];t.textContent=COURSE[c]+', '+TH.n;e.append(t,...TH.menu.map(r=>row(PLATE+r.k,r.n,worth(r))),row(DRINK,TH.drink.n,drinkWorth()));TH=keep;return e}));$('show').hidden=b;$('smode').textContent=MODES[S.gm][2];$('swap').textContent=S.gm===2?'station':'dish'}}
+   const keep=TH;TH=THEMES[S.mx[c]];t.textContent=COURSE[c]+', '+TH.n;e.append(t,...TH.menu.map(r=>row(PLATE+r.k,r.n,worth(r))),row(DRINK,TH.drink.n,drinkWorth()));TH=keep;return e}));$('show').hidden=b;$('smode').textContent=S.gm===2&&S.md<3?'Two stations: one chef preps and makes drinks, the other cooks and serves. Pass food over the middle counter. Two chefs on a dish means a teamwork bonus.':MODES[S.gm][2];$('swap').textContent=S.gm===2?'station':'dish';$('teamtip').hidden=S.gm!==1||!mates(v).length}}
  $('big').textContent=S.ph==='c'||S.ph==='b'?(sp?'':Math.max(1,Math.ceil(S.cd))):now<until?COURSE[cs]:'';
  const here=tip(),busyNote=now<noteT||!document.hasFocus(),at1=hint&&hint.st===target,H=hint&&!busyNote?at1||hint.st<0?[hint.key,hint.txt,'']:['',hint.txt,here[0]?here:'Follow the yellow dots']:[here[0],here[1],''],
-  goal=S.ph==='p'&&S.P[meId]?TH.menu[pick]:null,ord=goal?myOrder():null,tb=ord?seats.findIndex(s=>s.st==='wait'&&s.n===ord.n)+1:0,GL=goal?recipe(goal,T,v):[],gn=GL.findIndex(q=>!q[1])+1,tk=JSON.stringify([H,goal?.n,tb,gn,S.gm===2?role+'.'+!!ord:'']);
+  goal=S.ph==='p'&&S.P[meId]?TH.menu[helpR>=0?helpR:pick]:null,with2=goal&&S.gm===1?mates(v).filter(q=>int(q.p.dp,0,2)===(helpR>=0?helpR:pick)).map(short):[],ord=goal?helpR>=0?T.o.find(o=>o.r===helpR):myOrder():null,tb=ord?seats.findIndex(s=>s.st==='wait'&&s.n===ord.n)+1:0,GL=goal?recipe(goal,T,v):[],gn=GL.findIndex(q=>!q[1])+1,tk=JSON.stringify([H,goal?.n,tb,gn,S.gm===2?role+'.'+!!ord:'',helpR,with2]);
  /* a big call-out whenever there is a new dish to make */
- const ck=!goal?'':S.gm===2?S.cs+'.post'+role:(S.gm?ord&&tb:1)?S.cs+'.'+pick+(S.gm?'.'+ord.n:''):'';
- if(ck&&ck!==callKey&&now>until&&!G){callKey=ck;callT=now+2300;const a=document.createElement('span'),n=document.createElement('b'),w=document.createElement('span');a.textContent='Make this';n.textContent=goal.n;w.textContent=S.gm?'Table '+tb+' is waiting for it':'Any table will take it';if(S.gm===2){a.textContent='Your station';n.textContent=POSTS[role][0];w.textContent=POSTS[role][1]+'. Press Q to switch';$('call').replaceChildren(a,postImg(role),n,w)}else $('call').replaceChildren(a,img(PLATE+goal.k),n,w)}
+ const ck=!goal?'':S.gm===2?S.cs+'.post'+role:(S.gm?ord&&tb&&helpR<0:1)?S.cs+'.'+pick+(S.gm?'.'+ord.n:''):'';
+ if(ck&&ck!==callKey&&now>until&&!G){callKey=ck;callT=now+2300;const a=document.createElement('span'),n=document.createElement('b'),w=document.createElement('span');a.textContent='Make this';n.textContent=goal.n;w.textContent=S.gm?'Table '+tb+' is waiting for it':'Any table will take it';if(S.gm===2){a.textContent='Your station';n.textContent=PO()[role][0];w.textContent=PO()[role][1]+'. Press Q to switch';$('call').replaceChildren(a,postImg(role),n,w)}else $('call').replaceChildren(a,img(PLATE+goal.k),n,w)}
  $('call').hidden=!(now<callT&&S.ph==='p'&&!G);
  if(tk!==tipKey){tipKey=tk;const e=$('tip'),touch=matchMedia('(pointer:coarse)').matches,key=q=>{const u=document.createElement('kbd');u.textContent=touch?(q==='F'?'Cook':'Grab'):q;return u};e.replaceChildren();e.className=hint&&!busyNote?'lead':'';const say=document.createElement('div');say.className='say';
-  if(goal){const m=document.createElement('div'),x=document.createElement('div'),t=document.createElement('span'),n=document.createElement('b'),w=document.createElement('span');m.className='goal';t.textContent='You’re making';n.textContent=goal.n;w.textContent=S.gm?(tb?'for table '+tb:'No table wants it yet'):'for any table';if(gn)w.textContent+=', step '+gn+' of '+GL.length;if(S.gm===2){t.textContent='Station: '+POSTS[role][0];w.textContent=ord&&tb?'for table '+tb:'';n.textContent=ord?goal.n:POSTS[role][1]}x.append(t,n,w);m.append(S.gm===2&&!ord?postImg(role):img(PLATE+goal.k),x);e.append(m)}
+  if(goal){const m=document.createElement('div'),x=document.createElement('div'),t=document.createElement('span'),n=document.createElement('b'),w=document.createElement('span');m.className='goal';t.textContent=helpR>=0?(innerWidth<700?'':'Your dish is covered. ')+(with2.length?'Help '+list(with2)+':':'Start:'):'You’re making'+(with2.length?' with '+list(with2):'');n.textContent=goal.n;w.textContent=S.gm?(tb?'for table '+tb:'No table wants it yet'):'for any table';if(gn)w.textContent+=', step '+gn+' of '+GL.length;if(S.gm===2){t.textContent='Station: '+PO()[role][0];w.textContent=ord&&tb?'for table '+tb:'';n.textContent=ord?goal.n:PO()[role][1]}x.append(t,n,w);m.append(S.gm===2&&!ord?postImg(role):img(PLATE+goal.k),x);e.append(m)}
   const b=document.createElement('b');if(H[0])b.append(key(H[0]));b.append(H[1]);say.append(b);e.append(say);
   if(H[2]){const m=document.createElement('small');if(typeof H[2]==='string')m.textContent=H[2];else m.append('Here: ',key(H[2][0]),H[2][1]);say.append(m)}
   tipSpot()}
  /* the three dishes to switch between, and the drink on its own below them */
- const mates=peers().filter(q=>!q.me&&S.P[q.id]?.t===v),dry=T.o.filter(o=>o.w===1).length,ask=TH.menu.map((_,i)=>S.gm?T.o.filter(o=>o.r===i).map(o=>seats.findIndex(s=>s.st==='wait'&&s.n===o.n)+1).filter(Boolean).sort():[]),pk=[TH.no,S.gm===2?role:pick,dry,JSON.stringify(ask),mates.map(q=>int(q.p.dp,0,2)+nick(q.p.n))].join();
- if(pk!==pickKey){pickKey=pk;const e=S.gm===2?posts(mates):TH.menu.map((r,i)=>{const b=document.createElement('button'),n=document.createElement('i'),s=document.createElement('span'),m=document.createElement('em'),w=mates.filter(q=>int(q.p.dp,0,2)===i).map(q=>nick(q.p.n));n.textContent=i+1;s.textContent=r.n;if(ask[i].length){const u=document.createElement('u');u.className='ask';u.textContent='Table '+list(ask[i]);s.append(u)}if(w.length){const u=document.createElement('u');u.textContent=w.join(', ');s.append(u)}m.textContent=worth(r);b.append(n,img(PLATE+r.k),s,m);b.title=TIER[i]+' dish, '+worth(r)+' points';b.setAttribute('aria-label',r.n+', '+b.title);b.setAttribute('aria-pressed',i===pick);b.onclick=()=>{choose(i);$('world').focus({preventScroll:true})};return b});
-  const d=document.createElement('div'),s=document.createElement('span');d.id='thirst';s.textContent=dry?dry+(dry>1?' tables want':' table wants')+' a drink, +'+drinkWorth():'No drinks wanted yet';d.title=TH.drink.n+' at the Drinks counter';const c=document.createElement('b');c.textContent=dry;d.append(img(DRINK),s,c);$('pick').replaceChildren(...e,d)}
- const rr=dishNow(),L=recipe(rr,S.ph==='p'?T:null,v),cur=S.ph==='p'?L.findIndex(q=>!q[1]):-1,rk=TH.no+rr.n+JSON.stringify(L);
+ const pals=mates(v),dry=T.o.filter(o=>o.w===1).length,ask=TH.menu.map((_,i)=>S.gm?T.o.filter(o=>o.r===i).map(o=>seats.findIndex(s=>s.st==='wait'&&s.n===o.n)+1).filter(Boolean).sort():[]),pk=[TH.no,S.gm===2?role:pick,dry,JSON.stringify(ask),pals.map(q=>int(q.p.dp,0,2)+nick(q.p.n))].join();
+ if(pk!==pickKey){pickKey=pk;const e=S.gm===2?posts(pals):TH.menu.map((r,i)=>{const b=document.createElement('button'),n=document.createElement('i'),s=document.createElement('span'),m=document.createElement('em'),w=pals.filter(q=>int(q.p.dp,0,2)===i).map(q=>nick(q.p.n));n.textContent=i+1;s.textContent=r.n;if(ask[i].length){const u=document.createElement('u');u.className='ask';u.textContent='Table '+list(ask[i]);s.append(u)}if(w.length&&S.gm!==1){const u=document.createElement('u');u.textContent=w.join(', ');s.append(u)}if(S.gm===1&&pals.length){const u=document.createElement('u'),g=document.createElement('u');u.className='who';g.className='steps';m.textContent=worth(r);b.append(n,img(PLATE+r.k),s,m,u,g)}else{m.textContent=worth(r);b.append(n,img(PLATE+r.k),s,m)}b.title=TIER[i]+' dish, '+worth(r)+' points';b.setAttribute('aria-label',r.n+', '+b.title);b.setAttribute('aria-pressed',i===pick);b.onclick=()=>{choose(i);$('world').focus({preventScroll:true})};return b});
+  const d=document.createElement('div'),s=document.createElement('span');d.id='thirst';s.textContent=dry?dry+(dry>1?' tables want':' table wants')+' a drink, +'+drinkWorth():'No drinks wanted yet';d.title=TH.drink.n+' at the Drinks counter';const c=document.createElement('b');c.textContent=dry;d.append(img(DRINK),s,c);const hb=document.createElement('button');hb.id='helpb';hb.onclick=()=>{askHelp();$('world').focus({preventScroll:true})};$('pick').replaceChildren(...e,d,...(S.gm===1&&pals.length?[hb]:[]))}
+ if(S.gm===1&&pals.length)teamList(pals,T,v);
+ const rr=TH.menu[helpR>=0?helpR:pick]||dishNow(),L=recipe(rr,S.ph==='p'?T:null,v),cur=S.ph==='p'?L.findIndex(q=>!q[1]):-1,rk=TH.no+rr.n+JSON.stringify(L);
  if(rk!==recKey){recKey=rk;const n=document.createElement('b');n.textContent=rr.n;{const t=document.createElement('div');t.className='rh';t.append(img(PLATE+rr.k),n);$('recipe').replaceChildren(t,stepList(L,cur))}}}
 
 
@@ -1287,7 +1348,7 @@ $('recb').onclick=()=>{$('recipe').classList.toggle('open');$('world').focus({pr
 
 /* go by the key's place on the board, so Caps Lock and other alphabets still work; accented Latin layouts keep their letters */
 const keyOf=e=>{const k=e.key.toLowerCase();return/^[a-z]$/.test(k)||!/^Key[A-Z]$/.test(e.code||'')?k:e.code.slice(3).toLowerCase()};
-const bind={e:grab,' ':grab,f:chop,k:chop,shift:rush,q:toggle,1:()=>choose(0),2:()=>choose(1),3:()=>choose(2)};
+const bind={e:grab,' ':grab,f:chop,k:chop,shift:rush,q:toggle,h:askHelp,1:()=>choose(0),2:()=>choose(1),3:()=>choose(2)};
 addEventListener('keydown',e=>{if(mode!=='play'||e.ctrlKey||e.metaKey||(e.target.type==='range'&&/^(Arrow|Home|End|Page|Tab)/.test(e.key)))return;wake();const k=keyOf(e);if(G&&!(e.target.tagName==='BUTTON'&&(k===' '||k==='enter'))){if(k!=='tab')e.preventDefault();if(!e.repeat)gameKey(k);return}if(/^(arrow|[wasdefkq123 ]$|shift)/.test(k))e.preventDefault();if(!e.repeat)bind[k]?.();keys.add(k)});
 addEventListener('pointerdown',skip);addEventListener('keydown',e=>{if(!e.repeat)skip()});
 addEventListener('keyup',e=>{const k=keyOf(e);keys.delete(k);if('ef k'.includes(k))release()});addEventListener('blur',()=>{keys.clear();release()});
