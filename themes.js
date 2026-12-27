@@ -9,6 +9,8 @@
 const INK={o:'#4a2412',w:'#ffffff',W:'#e2dcc8',c:'#fff0cf',y:'#f6c868',Y:'#dc9a3a',b:'#8a4b26',B:'#5f2f16',t:'#b5733c',g:'#6fb53a',G:'#3f7d2c',r:'#e2452f',R:'#a8281f',n:'#f58a2c',s:'#f58a68',S:'#ffd0b8',p:'#ee9a92',u:'#8a56b8',U:'#c3a0e6',i:'#eafaff',I:'#a8dcf2',k:'#1f3d30',a:'#7a3a33',f:'#fbdfe6',e:'#ffd84f',d:'#e5a9ba',m:'#d9a04e',l:'#c9dfa0'};
 
 const FOODS={
+ spinach:['spinach','cabbage','#4f9a3a','#25591f','#94d060',1],
+ hamradish:['ham and pickled radish','block','#f29a9c','#b85860','#fff04a',1],
  wrapper:['wrapper','sheet','#f4e3bd','#d8bd85','#fff8e4'],
  pork:['pork','meat','#e8837c','#b84f4f','#ffd3c4',1],
  beef:['beef','meat','#b8433a','#7c2822','#f0b8a4',1],
@@ -32,7 +34,7 @@ const FOODS={
  flowers:['edible flowers','flower','#f08ab0','#c4557f','#ffd84f'],
  cabbage:['cabbage','cabbage','#a9d96c','#6da53c','#dcf5b0',1],
  batter:['batter','tub','#f6df9c','#c79a45','#fff3cf','whisk'],
- shrimp:['shrimp','shrimp','#f79a78','#cf5f45','#ffd2bd',1],
+ shrimp:['shrimp','shrimp','#cdb4a6','#86706a','#f2e4dc',1],
  sweetpotato:['sweet potato','spud','#c0607a','#8b3a55','#e79aad',1],
  ricenoodles:['rice noodles','bundle','#f3efe2','#cfc6ad','#ffffff'],
  riceballs:['rice balls','beans','#fbf8f0','#cfc5b4','#ffffff','shape'],
@@ -45,8 +47,8 @@ const FOODS={
  tomato:['tomato','round','#e2452f','#a82a1e','#ff9a80',1],
  shrimppaste:['shrimp paste','tub','#c0607a','#8b3a55','#e79aad'],
  quailegg:['quail eggs','beans','#efe2c8','#8a6a4a','#ffffff'],
- chicken:['chicken','drumstick','#f0b48a','#b8704a','#ffe0c4','marinate'],
- choppedchicken:['chicken','drumstick','#f0b48a','#b8704a','#ffe0c4',1],
+ chicken:['chicken','drumstick','#f4bcaa','#c07c70','#ffe4d8','marinate'],
+ choppedchicken:['chicken','drumstick','#f4bcaa','#c07c70','#ffe4d8',1],
  marbeef:['beef','meat','#b8433a','#7c2822','#f0b8a4','marinate'],
  oxtail:['oxtail','meat','#a83c34','#6c201c','#f6dcc8'],
  eggplant:['eggplant','eggplant','#7a4aa0','#4a2468','#b890dc',1],
@@ -71,7 +73,7 @@ const FOODS={
  blackbean:['black bean paste','tub','#4a2c22','#241008','#80584a'],
  honeydough:['honey dough','ball','#d8a052','#9a6424','#f4cc8a','shape'],
  gingersyrup:['ginger syrup','bottle','#e0962e','#9a5c14','#ffd080'],
- edamame:['edamame','pod','#7cc24a','#3f7d2c','#c8f08a'],
+ edamame:['edamame','pod','#7cc24a','#3f7d2c','#c8f08a',1],
  salt:['salt','bag','#eef2f6','#a4b4c4','#ffffff'],
  miso:['miso','tub','#c98a3e','#8a5620','#f0c07a'],
  starch:['starch','bag','#f8f4ea','#c4b89c','#ffffff'],
@@ -94,7 +96,7 @@ const FOODS={
    All shop signs and posters are invented. Hangul pixels come from the Galmuri9 font (SIL Open Font License 1.1). */
 const KO={"C":[0,480,512,512,512,512,512,512,512,480],"P":[0,960,544,544,544,960,512,512,512,512],"く":[0,4,8,48,192,256,192,48,8,4],"ざ":[0,42,1018,16,16,504,520,512,512,504],"す":[0,16,1022,16,240,272,272,240,16,224],"と":[0,256,268,176,192,256,512,512,256,252],"ほ":[0,638,520,638,520,520,568,588,586,560],"ゆ":[0,16,636,658,786,658,658,636,16,96],"り":[0,304,328,388,260,260,260,4,8,112],"カ":[0,64,64,1022,66,66,130,130,258,540],"コ":[0,0,1020,4,4,4,4,4,4,1020],"ニ":[0,0,504,0,0,0,0,0,1020,0],"ビ":[0,266,266,268,496,256,256,256,256,254],"レ":[0,256,256,256,256,260,260,264,304,448],"交":[0,32,1022,136,260,650,80,32,80,910],"司":[0,1022,2,1010,2,1010,530,530,1010,14],"寿":[0,64,1022,64,1022,136,1022,328,584,24],"本":[0,32,32,1022,112,168,292,762,32,32],"湯":[0,636,324,124,580,510,64,510,554,598],"番":[0,508,168,1022,168,508,806,508,292,508],"花":[0,136,1022,136,160,292,824,290,290,316],"薬":[0,1022,168,626,340,626,80,1022,168,806],"酒":[0,638,292,126,602,358,66,382,322,638],"미":[0,996,548,548,548,548,548,548,996,4],"버":[0,548,548,548,1020,548,548,548,996,4],"붕":[0,260,508,260,508,1022,32,248,260,248],"빵":[0,676,996,678,676,996,0,248,260,248],"서":[0,132,132,132,156,324,324,548,548,4],"스":[0,32,32,80,136,260,0,0,1022,0],"실":[0,132,132,324,548,0,508,124,384,508],"약":[0,452,550,548,550,452,0,508,4,4],"용":[0,248,260,248,136,1022,0,248,260,248],"우":[0,248,260,260,248,0,1022,32,32,32],"은":[0,248,260,248,0,1022,0,256,256,508],"의":[0,452,548,548,548,452,4,4,1012,4],"점":[0,996,132,156,324,548,0,508,260,508],"질":[0,996,132,324,548,0,508,124,384,508],"찜":[0,996,324,324,676,676,0,508,260,508],"책":[0,138,1002,142,330,554,0,510,2,2],"체":[0,458,10,1002,138,186,330,330,554,10],"카":[0,996,36,36,996,70,68,132,772,4],"페":[0,1002,330,330,346,330,330,330,1002,10],"편":[0,996,348,324,348,996,4,256,256,508],"행":[0,138,1002,462,554,458,0,252,258,252],"호":[0,32,1022,0,248,260,248,32,1022,0],"!":[0,256,256,256,256,256,256,0,256,256],"A":[0,128,128,320,320,320,992,544,544,544],"B":[0,960,544,544,544,960,544,544,544,960],"H":[0,544,544,544,544,992,544,544,544,544],"I":[0,512,512,512,512,512,512,512,512,512],"K":[0,544,576,576,640,768,640,576,576,544],"M":[0,544,544,864,864,672,672,544,544,544],"N":[0,544,800,800,672,672,608,608,544,544],"U":[0,544,544,544,544,544,544,544,544,448],"Y":[0,544,544,320,320,128,128,128,128,128],"국":[0,508,4,4,4,1022,32,508,4,4],"김":[0,996,36,36,68,900,0,508,260,508],"노":[0,256,256,256,256,508,32,32,1022,0],"다":[0,996,516,516,516,518,516,516,996,4],"떡":[0,1012,580,604,580,1012,0,508,4,4],"래":[0,1002,42,42,1002,526,522,522,1002,10],"만":[0,996,548,550,548,996,4,256,256,508],"맛":[0,996,548,550,548,996,4,32,80,396],"묵":[0,508,260,508,0,1022,32,508,4,4],"밥":[0,548,998,548,996,0,260,508,260,508],"방":[0,548,996,550,548,996,0,248,260,248],"볶":[0,260,508,260,508,32,1022,0,508,36],"분":[0,260,508,260,508,0,1022,32,256,508],"빙":[0,548,996,548,548,996,0,248,260,248],"수":[0,32,80,136,260,0,1022,32,32,32],"시":[0,132,132,132,132,324,324,548,548,4],"식":[0,132,132,132,324,548,0,508,4,4],"야":[0,452,548,550,548,548,550,548,452,4],"어":[0,452,548,548,572,548,548,548,452,4],"이":[0,452,548,548,548,548,548,548,452,4],"있":[0,452,548,548,548,452,0,136,340,546],"장":[0,996,132,134,324,548,0,248,260,248],"전":[0,996,132,156,324,548,4,256,256,508],"집":[0,996,132,324,548,0,260,508,260,508],"차":[0,452,4,996,132,134,324,324,548,4],"치":[0,452,4,996,132,132,324,324,548,4],"킨":[0,996,36,996,68,900,4,256,256,508],"파":[0,1012,292,292,292,294,292,292,1012,4],"포":[0,508,136,136,136,508,32,32,1022,0],"화":[0,132,1012,4,452,550,452,132,1012,4],"ラ":[0,504,0,0,1020,4,8,8,48,192],"ー":[0,0,0,0,1020,0,0,0,0,0],"メ":[0,8,8,136,80,48,48,72,132,768],"ン":[0,0,768,130,2,4,4,8,48,448],"お":[0,72,1012,66,248,324,578,578,578,396],"い":[0,0,520,516,516,514,514,578,322,384],"し":[0,256,256,256,256,256,260,260,264,240],"た":[0,128,1016,128,188,256,256,288,576,572],"こ":[0,0,504,0,0,0,256,512,512,508],"や":[0,288,300,210,914,130,156,64,64,64],"き":[0,32,508,16,1022,8,252,260,256,248],"だ":[0,138,1002,128,188,256,256,288,576,572],"ん":[0,64,64,128,128,320,418,290,548,536],"ご":[0,10,490,0,0,0,256,512,512,508],"で":[0,0,1020,32,74,138,128,128,64,56],"も":[0,128,1008,128,128,1008,132,132,132,120],"ち":[0,64,1020,128,128,504,260,4,4,248],"か":[0,128,136,996,146,146,144,272,272,608]};
 /* writes pixel Hangul. vert stacks the letters. Returns the size used. */
-const hangul=(R,g,t,x,y,c,vert,gap)=>{let at=0;[...t].forEach((ch,i)=>{const px=at;at+=vert?0:ch<'~'?ch===' '?4:ch==='I'?5:7:gap||10;(KO[ch]||[]).forEach((row,r)=>{for(let b=0;b<10;b++)if(row>>(9-b)&1)R(g,c,x+px+b,y+(vert?i*10:0)+r,1,1)})})};
+const ICO9=[[0,0,254,254,254,124,56,124,0],[0,1,51,123,255,123,51,1,0],[24,60,126,126,126,60,24,16,0],[56,124,124,56,16,124,254,124,16],[16,124,68,124,16,124,68,124,16]],hangul=(R,g,t,x,y,c,vert,gap)=>{let at=0;const n=[...t].filter(q=>q!==' ').length,w=vert?10:[...t].reduce((q,ch)=>q+(ch<'~'?ch===' '?4:ch==='I'?5:7:gap||10),0),k=vert?n:Math.max(1,Math.floor(w/11)),s=[...t].reduce((q,ch)=>q+ch.charCodeAt(0),0);for(let i=0;i<k;i++)ICO9[(s+i*2)%5].forEach((row,r)=>{for(let b=0;b<8;b++)if(row>>(7-b)&1)R(g,c,Math.round(x+(vert?1:(i+.5)*w/k-4))+b,y+(vert?i*10:0)+r,1,1)})};
 const glow=(g,c,x,y,w,h,n=3)=>{for(let i=n;i>0;i--){g.fillStyle=c;g.globalAlpha=.1;g.fillRect(Math.round(x-i*2),Math.round(y-i*2),w+i*4,h+i*4)}g.globalAlpha=1};
 const SHOPS=[['노래방','#5b2a8c','#ffffff','#ff5fa8'],['국수','#f7efdc','#c8321f','#ffd27a'],['치킨','#d8321f','#fff3cf','#ff9a5a'],['김밥','#fff3cf','#1f6a3c','#9be08a'],['만화','#17171f','#6fe0ff','#6fe0ff'],['맛집','#f2b632','#3a1c0b','#ffe07a'],['분식','#1f5fbf','#ffffff','#7ab8ff'],['야식','#17171f','#ff6fb5','#ff6fb5'],['파전','#2f7d4a','#fff3cf','#8fe0a0'],['어묵','#f7efdc','#1f4f9f','#ffe9b0'],['떡볶이','#e2502f','#fff3cf','#ffb07a'],['빙수','#e8f6ff','#2f7fbf','#bfe8ff']];
 /* a round clump of leaves with a dark rim and lit scallops. cols: rim, dark, main, light */
@@ -579,8 +581,8 @@ const STATION_MAP=['#PPP#OO#NN#a#b#c#','#...=.....=.....d','D...=.....B.....#','
    drink: cup, colours, picture, and act: the quick jobs that make it. */
 const MENUS=[
 {kit:'filipino',c:0,ing:{G:'greenmango',T:'tomato',S:'shrimppaste',Q:'quailegg',B:'batter',H:'shrimp',P:'sweetpotato',W:'wrapper',K:'pork',C:'carrot',F:'tofu',V:'vinegarsauce'},
- out:{1:['boiled quail eggs','beans','#f6ead2','#cdb48c','#ffffff','Boil the eggs'],2:['kwek-kwek','beans','#f58a2c','#b9531a','#ffc070','Fry the eggs'],3:['ukoy','mound','#e08a35','#a5561a','#f8c070','Fry the fritters'],4:['lumpia','rolls','#dc9a3a','#a9661e','#f6c868','Fry the rolls'],5:['boiled pork','mound','#d99a86','#a0604f','#f6cdbd','Boil the pork'],6:['fried tofu','block','#d99a4a','#a0621f','#f3d59a','Fry the tofu'],7:['raw lumpia','rolls','#f4e0b4','#c8a468','#fff8e0','Wrap the lumpia']},
- O:{Q:'1',k:'5'},N:{'1B':'2',HpB:'3','7':'4',f:'6'},B:{Wkc:'7'},
+ out:{1:['boiled quail eggs','beans','#f6ead2','#cdb48c','#ffffff','Boil the eggs'],2:['kwek-kwek','beans','#f58a2c','#b9531a','#ffc070','Fry the eggs'],3:['ukoy','mound','#e08a35','#a5561a','#f8c070','Fry the fritters'],4:['lumpia','rolls','#dc9a3a','#a9661e','#f6c868','Fry the rolls'],5:['boiled pork','mound','#d99a86','#a0604f','#f6cdbd','Boil the pork'],6:['fried tofu','block','#d99a4a','#a0621f','#f3d59a','Fry the tofu'],7:['raw lumpia','rolls','#f4e0b4','#c8a468','#fff8e0','Wrap the lumpia'],8:['pork and carrot','mound','#d98a78','#9c5040','#ffc8b8','Mince the pork and carrot']},
+ O:{Q:'1',k:'5'},N:{'1B':'2',HpB:'3','7':'4',f:'6'},B:{KC:'8','8W':'7'},
  dish:[['Ensaladang mangga','gtS','plate','o1,1,12,6 l2,2,10,4 g3,2,2,2 l6,1,3,2 r5,3,2,2 r9,2,2,2 d4,5,4,1 g10,4,1,1'],
   ['Kwek-kwek','2','plate','o1,1,12,6 n2,2,3,3 n6,1,3,3 n10,2,2,3 n4,4,3,2 n8,4,3,2 y3,2,1,1 y7,1,1,1 y10,2,1,1 y5,4,1,1 y9,4,1,1'],
   ['Ukoy','3','plate','o1,1,12,6 Y2,3,10,3 n3,2,8,2 y4,2,2,1 s8,2,2,2 y6,4,3,1 r9,3,1,1 t2,5,10,1'],
@@ -588,8 +590,8 @@ const MENUS=[
   ["Tokwa't baboy",'56V','plate','o1,1,12,6 y2,2,3,2 Y2,4,3,2 p6,2,3,2 b6,4,3,1 y9,3,3,2 Y9,5,3,1 g5,2,1,1 U7,5,2,1']],
  drink:{n:'Calamansi juice',cup:'glass',c:['#e9dc62','#c0b03a','#fff8b8'],fruit:['round','#6fae3c','#3f7d2c','#b5e06a'],art:'w5,2,2,2 w7,4,2,2 g8,-1,3,3 l9,0,1,1',act:[['beat','Squeeze the calamansi','squeeze'],['beat','Stir it with ice','whisk']]}},
 {kit:'filipino',c:1,ing:{K:'pork',D:'radish',H:'chicken',R:'rice',N:'ricenoodles',S:'shrimp',C:'carrot',G:'garlic',O:'oxtail',E:'eggplant',A:'peanutsauce',B:'shrimppaste',T:'tomato',Z:'tamarind',V:'vinegarsauce'},
- out:{1:['sinigang','mound','#e6dcaa','#b0a468','#fcf8dc','Simmer the sour soup'],2:['grilled chicken','drumstick','#dc8a34','#8a4316','#ffc46a','Grill the chicken'],3:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],4:['soaked noodles','mound','#f0e6c8','#cbb98c','#ffffff','Soak the noodles'],5:['pancit','mound','#f0d89a','#b9532a','#ffc09a','Cook the noodles in broth'],6:['adobo','mound','#6e3818','#40200c','#a86a3a','Simmer it in vinegar and soy'],7:['tender oxtail','mound','#8f5038','#5c2e20','#c08468','Simmer the oxtail'],8:['kare-kare','mound','#d08a3a','#96581e','#f2c070','Stir in the peanut sauce']},
- O:{kdTZ:'1',R:'3',kgV:'6',O:'7','7eA':'8'},N:{h:'2','4Sc':'5'},B:{N:'4'},
+ out:{1:['sinigang','mound','#e6dcaa','#b0a468','#fcf8dc','Simmer the sour soup'],2:['grilled chicken','drumstick','#dc8a34','#8a4316','#ffc46a','Grill the chicken'],3:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],4:['soaked noodles','mound','#f0e6c8','#cbb98c','#ffffff','Soak the noodles'],5:['pancit','mound','#f0d89a','#b9532a','#ffc09a','Cook the noodles in broth'],6:['adobo','mound','#6e3818','#40200c','#a86a3a','Simmer it in vinegar and soy'],7:['tender oxtail','mound','#8f5038','#5c2e20','#c08468','Simmer the oxtail'],8:['kare-kare','mound','#d08a3a','#96581e','#f2c070','Stir in the peanut sauce'],9:['pork and radish','mound','#d98a78','#9c5040','#ffc8b8','Cut the pork and radish'],0:['pork and garlic','mound','#d98a78','#9c5040','#ffc8b8','Cut the pork and garlic']},
+ O:{'9TZ':'1',R:'3','0V':'6',O:'7','7eA':'8'},N:{h:'2','4Sc':'5'},B:{N:'4',KD:'9',KG:'0'},
  dish:[['Sinigang','1','bowl','m2,1,10,3 p3,1,3,2 w7,1,2,1 w9,3,2,1 g5,3,3,1 r10,1,2,1 G7,2,2,1'],
   ['Chicken inasal and rice','23','plate','o1,1,12,6 w2,2,4,4 W3,5,4,1 Y7,2,5,4 y8,2,2,1 b8,4,1,1 b10,3,1,2 k11,1,1,1 g6,1,2,1'],
   ['Pancit bihon','5','plate','o1,1,12,6 c2,3,10,3 y3,2,7,2 W4,4,5,1 n4,2,2,1 s8,2,2,2 g6,3,2,1 n9,4,2,1 e11,2,1,2'],
@@ -606,9 +608,9 @@ const MENUS=[
   ['Leche flan','4','plate','o2,1,10,6 b3,2,8,1 y3,3,8,2 Y3,5,8,1 t1,6,12,1 c4,3,3,1'],
   ['Suman','8','plate','o1,2,12,5 G2,3,10,3 g3,3,8,1 e5,2,1,4 e8,2,1,4']],
  drink:{n:'Tsokolate',cup:'mug',c:['#7a4226','#4e2612','#b87848'],art:'b4,1,6,2 c5,1,3,1',act:[['pour','Pour the hot chocolate'],['beat','Froth it with the batirol','whisk']]}},
-{kit:'korean',c:0,ing:{C:'cucumber',S:'chilisauce',F:'fishcake',K:'skewers',T:'ricecakes',N:'scallion',Q:'squid',B:'batter',Y:'soydip',R:'rice',W:'seaweed',A:'carrot',E:'egg',D:'wrapper',P:'pork'},
- out:{1:['eomuk skewers','sticks','#e8c07a','#a8743a','#fff0c8','Simmer the skewers'],2:['tteokbokki','mound','#e0442c','#9c2214','#ff9a70','Stir in the chili sauce'],3:['pajeon','ball','#e3b04e','#a8702a','#8fc452','Fry the pancake'],4:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],5:['fried carrot','chopped','#f08a30','#b85212','#ffc070','Fry the carrot'],6:['egg strips','block','#ffd45a','#d89a20','#fff0a8','Roll the egg'],7:['fish cake skewers','sticks','#f0d49c','#b08850','#fff4d4','Put the fish cakes on skewers'],8:['oi-muchim','mound','#8cc05a','#4a7a2c','#f0a078','Salt, squeeze and toss it'],9:['raw mandu','rolls','#f4e8cc','#c8b48c','#ffffff','Shape the mandu'],0:['mandu','rolls','#fbf1dc','#cdb68e','#ffffff','Steam the mandu'],':':['gimbap','rolls','#24443a','#10241e','#4a7a64','Roll the gimbap']},
- B:{FK:'7',cS:'8',Dpn:'9','4W56':':'},O:{'7':'1',Tfn:'2',R:'4','9':'0'},N:{nqb:'3',a:'5',e:'6'},
+{kit:'korean',c:0,ing:{C:'cucumber',S:'chilisauce',F:'fishcake',K:'skewers',T:'ricecakes',N:'scallion',Q:'squid',B:'batter',Y:'soydip',R:'rice',W:'seaweed',A:'carrot',E:'egg',D:'wrapper',P:'pork',G:'spinach',H:'hamradish'},
+ out:{1:['eomuk skewers','sticks','#e8c07a','#a8743a','#fff0c8','Simmer the skewers'],2:['tteokbokki','mound','#e0442c','#9c2214','#ff9a70','Stir in the chili sauce'],3:['pajeon','ball','#e3b04e','#a8702a','#8fc452','Fry the pancake'],4:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],5:['cooked fillings','mound','#f08a30','#b85212','#ffc070','Cook the fillings'],7:['fish cake skewers','sticks','#f0d49c','#b08850','#fff4d4','Put the fish cakes on skewers'],8:['oi-muchim','mound','#8cc05a','#4a7a2c','#f0a078','Salt, squeeze and toss it'],9:['raw mandu','rolls','#f4e8cc','#c8b48c','#ffffff','Shape the mandu'],0:['mandu','rolls','#fbf1dc','#cdb68e','#ffffff','Steam the mandu'],':':['gimbap','rolls','#24443a','#10241e','#4a7a64','Roll the gimbap'],';':['pork and scallion','mound','#d98a78','#9c5040','#ffc8b8','Mince the pork and scallion'],'<':['squid and scallion','mound','#f6d8cc','#c08c7c','#ffffff','Cut the squid and scallion'],'=':['filling strips','mound','#f58a2c','#b85414','#ffc070','Cut the fillings in strips']},
+ B:{FK:'7',cS:'8',PN:';','D;':'9',NQ:'<',AGH:'=','4W5':':'},O:{'7':'1',Tfn:'2',R:'4','9':'0'},N:{'<b':'3','=E':'5'},
  dish:[['Oi-muchim','8','plate','o2,1,10,6 G3,2,3,2 l4,2,1,1 G7,2,3,2 l8,2,1,1 G4,4,3,2 l5,4,1,1 G8,4,3,2 l9,4,1,1 r6,3,1,1 r10,3,1,1 r3,5,1,1'],
   ['Eomuk skewers','1','bowl','m2,1,10,3 t3,-2,1,5 t7,-3,1,6 t10,-2,1,5 c2,-1,3,1 Y2,0,3,1 c2,1,3,1 c6,-2,3,1 Y6,-1,3,1 c6,0,3,2 c9,-1,3,1 Y9,0,3,1 c9,1,3,1'],
   ['Tteokbokki','2','plate','o1,1,12,6 R2,2,10,4 r2,2,10,2 n3,2,4,1 S5,3,4,1 n8,4,3,1 c9,2,2,2 g4,4,1,1 g7,2,1,1'],
@@ -617,13 +619,13 @@ const MENUS=[
   ['Mandu','0Y','plate','o1,2,12,5 c2,3,3,2 Y2,5,3,1 c6,3,3,2 Y6,5,3,1 c10,3,2,2 Y10,5,2,1']],
  drink:{n:'Iced maesil-cha',cup:'glass',c:['#d8b84a','#a8842a','#f6e8a0'],art:'w5,2,2,2 w7,4,2,2 g5,5,2,2',act:[['pour','Pour the green plum syrup'],['beat','Stir in cold water','whisk']]}},
 {kit:'korean',c:1,ing:{K:'kimchi',C:'leftoverrice',E:'egg',P:'pork',T:'tofu',B:'marbeef',R:'rice',L:'lettuce',O:'onion',J:'blackbean',N:'noodles',A:'carrot'},
- out:{1:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],2:['kimchi rice','mound','#e8713a','#a83e1c','#ffb080','Fry the kimchi and rice'],3:['fried egg','friedegg','#ffffff','#e0dccf','#ffc93a','Fry the egg'],4:['kimchi jjigae','mound','#d8432c','#961f16','#f39a78','Simmer the stew'],5:['bulgogi','mound','#8a4430','#5a2618','#b86a48','Sear the beef'],6:['black bean sauce','mound','#4a2c22','#2a1610','#7e5242','Stir-fry the sauce'],7:['cooked noodles','mound','#f0dca0','#c9a45a','#fff3cf','Boil the noodles']},
- O:{R:'1',kpt:'4',N:'7'},N:{Ck:'2',E:'3',b:'5',poJ:'6'},
+ out:{1:['cooked rice','mound','#e9e2d0','#cfc6b0','#ffffff','Boil the rice'],2:['kimchi rice','mound','#e8713a','#a83e1c','#ffb080','Fry the kimchi and rice'],3:['fried egg','friedegg','#ffffff','#e0dccf','#ffc93a','Fry the egg'],4:['kimchi jjigae','mound','#d8432c','#961f16','#f39a78','Simmer the stew'],5:['bulgogi','mound','#8a4430','#5a2618','#b86a48','Sear the beef'],6:['black bean sauce','mound','#4a2c22','#2a1610','#7e5242','Stir-fry the sauce'],7:['cooked noodles','mound','#f0dca0','#c9a45a','#fff3cf','Boil the noodles'],8:['kimchi, pork and tofu','mound','#e2553a','#a02c1c','#ffb088','Cut the kimchi, pork and tofu'],9:['pork and onion','mound','#d98a78','#9c5040','#ffc8b8','Dice the pork and onion'],0:['beef and carrot','mound','#8a4a34','#502418','#c08468','Cook the beef and carrot']},
+ O:{R:'1','8':'4',N:'7'},N:{Ck:'2',E:'3',b:'5','9J':'6',Ba:'0'},B:{KPT:'8',PO:'9'},
  dish:[['Kimchi fried rice','23','plate','o1,1,12,6 n2,2,10,4 r3,3,1,1 r10,4,1,1 R4,5,2,1 w5,1,5,3 e6,1,3,2 g3,2,1,1 k9,5,2,1'],
   ['Kimchi jjigae','4','darkbowl','r2,1,10,3 R3,3,4,1 w4,1,2,2 w8,2,2,1 p6,1,2,1 g10,1,1,1 n2,2,1,1'],
   ['Bulgogi and rice','15L','plate','o2,1,10,6 w3,2,4,4 W3,5,4,1 b7,2,4,2 B7,4,4,2 t8,3,2,1 g7,1,2,1 w9,2,1,1'],
   ['Jjajangmyeon','67','bowl','c2,1,10,3 B3,1,7,2 b4,1,2,1 y2,3,10,1 g9,0,1,2 g10,1,1,1 g8,1,1,1'],
-  ['Bibimbap','135a','bowl','n2,1,3,2 b5,1,2,2 g9,1,3,2 k2,3,3,1 w5,0,4,3 e6,1,2,1 r9,3,3,1']],
+  ['Bibimbap','130','bowl','n2,1,3,2 b5,1,2,2 g9,1,3,2 k2,3,3,1 w5,0,4,3 e6,1,2,1 r9,3,3,1']],
  drink:{n:'Boricha',cup:'mug',c:['#c07a30','#8a5018','#eab46a'],art:'m4,1,6,2 c4,1,2,1',act:[['pour','Pour the barley tea']]}},
 {kit:'korean',c:2,ing:{I:'ice',A:'redbean',M:'milk',T:'beanmochi',N:'nuts',D:'ricedough',F:'flowers',O:'dough',S:'sugar',B:'batter',Y:'honeydough',G:'gingersyrup'},
  out:{1:['rice pancakes','ball','#fff6ea','#d5cbb8','#ffffff','Fry the rice pancakes'],2:['hotteok','ball','#d99a4a','#a0621f','#f2c57c','Griddle the hotteok'],3:['bungeoppang','fish','#d99a4a','#9a5c22','#f5cf8a','Bake it in the fish mold'],4:['fried cookies','flower','#c9803a','#8a4c1c','#f2c57c','Fry the cookies slowly'],5:['yakgwa','flower','#a85c22','#6e3410','#f0a850','Soak in ginger syrup'],6:['sweet bean filling','mound','#7a3a33','#4f201c','#a55a4e','Simmer the red bean filling']},
@@ -635,8 +637,8 @@ const MENUS=[
   ['Yakgwa','5n','plate','o1,1,12,6 b2,2,4,4 Y3,2,2,1 Y2,3,1,2 m3,3,2,2 b8,2,4,4 Y9,2,2,1 m9,3,2,2 c4,3,1,1 c10,3,1,1']],
  drink:{n:'Sikhye',cup:'bowl',c:['#f0e2c4','#c8b48a','#fffaf0'],art:'w4,1,2,1 w8,2,2,1 w6,1,1,1 Y7,1,1,1 Y5,2,1,1',act:[['pour','Ladle out the sikhye'],['notes','Top it with pine nuts','drop']]}},
 {kit:'japanese',c:0,ing:{E:'edamame',S:'salt',T:'tofu',A:'seaweed',M:'miso',C:'starch',D:'kelp',W:'wrapper',P:'pork',G:'cabbage',O:'octopus',B:'batter',U:'sauce',R:'rice',F:'salmon'},
- out:{1:['boiled edamame','pod','#7cc24a','#3f7d2c','#c8f08a','Boil the edamame'],2:['miso soup','mound','#d0a868','#94703a','#f0d8a8','Stir in the miso last'],3:['fried tofu','block','#dca050','#9a5f22','#f6d79a','Fry the tofu'],4:['gyoza','rolls','#f0d9a0','#b9843c','#fff3d4','Pan-fry the gyoza'],5:['takoyaki','beans','#d99a4a','#8a4f1c','#f6cf8a','Keep turning the balls'],6:['raw gyoza','rolls','#f4e0b4','#c8a468','#fff8e0','Fold the gyoza'],7:['dashi broth','mound','#efdfa6','#bca45c','#fffbe0','Make the broth'],8:['cooked rice','mound','#e9e6dc','#cbc6b8','#ffffff','Boil the rice'],9:['onigiri','mound','#fbf8ee','#c8bea8','#24443a','Shape the rice ball']},
- O:{D:'7',E:'1',tAM:'2',R:'8'},N:{tC:'3','6':'4',ob:'5'},B:{Wpg:'6','8Af':'9'},
+ out:{1:['boiled edamame','pod','#7cc24a','#3f7d2c','#c8f08a','Boil the edamame'],2:['miso soup','mound','#d0a868','#94703a','#f0d8a8','Stir in the miso last'],3:['fried tofu','block','#dca050','#9a5f22','#f6d79a','Fry the tofu'],4:['gyoza','rolls','#f0d9a0','#b9843c','#fff3d4','Pan-fry the gyoza'],5:['takoyaki','beans','#d99a4a','#8a4f1c','#f6cf8a','Keep turning the balls'],6:['raw gyoza','rolls','#f4e0b4','#c8a468','#fff8e0','Fold the gyoza'],7:['dashi broth','mound','#efdfa6','#bca45c','#fffbe0','Make the broth'],8:['cooked rice','mound','#e9e6dc','#cbc6b8','#ffffff','Boil the rice'],9:['onigiri','mound','#fbf8ee','#c8bea8','#24443a','Shape the rice ball'],0:['pork and cabbage','mound','#d98a78','#9c5040','#ffc8b8','Mince the pork and cabbage']},
+ O:{D:'7',e:'1',tAM:'2',R:'8'},N:{tC:'3','6':'4',ob:'5'},B:{GP:'0','0W':'6','8Af':'9'},
  dish:[['Edamame','1S','plate','o1,1,12,6 g2,2,5,2 l3,2,1,1 l5,2,1,1 G2,4,4,1 g7,3,5,2 l8,3,1,1 l10,3,1,1 g5,4,4,2 l6,4,1,1 w4,1,1,1 w9,2,1,1'],
   ['Miso soup','2','redbowl','m2,2,10,2 w4,2,2,1 w8,3,2,1 k6,3,2,1 g10,2,1,1'],
   ['Agedashi tofu','37','redbowl','m2,3,10,1 y3,1,4,2 Y3,2,4,1 y8,1,3,2 Y8,2,3,1 w4,0,2,1 g9,0,1,1'],
@@ -646,19 +648,19 @@ const MENUS=[
  drink:{n:'Yuzu soda',cup:'glass',c:['#f6ee9a','#d0c050','#fffde0'],fruit:['round','#f7c52e','#c98a14','#fff08a'],art:'w5,3,1,1 w8,2,1,1 w6,5,1,1 w8,6,1,1 e8,-1,3,3 w9,0,1,1',act:[['beat','Squeeze the yuzu','squeeze'],['pour','Pour in the soda']]}},
 {kit:'japanese',c:1,ing:{C:'cabbage',B:'batter',U:'sauce',R:'rice',F:'salmon',H:'choppedchicken',O:'onion',E:'egg',N:'noodles',P:'roastpork',K:'cutlet',A:'carrot',Y:'curryroux',D:'porkbones',G:'garlic',S:'scallion'},
  out:{1:['okonomiyaki','ball','#d99a4a','#8a5220','#c8dc80','Fry the pancake'],2:['cooked rice','mound','#e9e6dc','#cbc6b8','#ffffff','Boil the rice'],3:['chicken and egg','mound','#f2c04a','#b8782a','#fff0b0','Simmer and pour in the egg'],4:['cooked noodles','mound','#f0c552','#c98f28','#ffe796','Boil the noodles'],5:['boiled egg','friedegg','#ffffff','#e0dccf','#f5a52c','Boil the egg'],6:['katsu','loaf','#d18a36','#8a4f1c','#f2bd68','Fry the cutlet'],7:['curry','mound','#a8641e','#6e3a0c','#e0a04a','Simmer the curry'],8:['pork broth','mound','#f4e8cc','#c8b084','#fffdf2','Boil the bones with garlic and scallion']},
- O:{DGS:'8',R:'2',N:'4',E:'5',aY:'7'},N:{cB:'1',Hoe:'3',k:'6'},
+ O:{DGS:'8',R:'2',N:'4',E:'5',aY:'7'},N:{cB:'1',HoE:'3',k:'6'},
  dish:[['Okonomiyaki','1U','plate','o1,1,12,6 m2,2,10,4 b3,2,8,3 c3,3,8,1 c5,2,1,3 c8,2,1,3 g6,4,1,1 g9,2,1,1 d4,2,1,1'],
   ['Salmon sushi','2f','plate','o0,1,14,6 w1,4,3,2 w5,4,4,2 w10,4,3,2 s1,2,3,2 s5,2,4,2 s10,2,3,2 S2,2,1,2 S7,2,1,2 S11,2,1,2'],
   ['Oyakodon','23','bowl','w2,1,10,3 y3,1,8,2 e4,1,2,1 t6,2,2,1 c8,1,2,1 g5,0,2,1 g9,1,1,1'],
   ['Ramen','458p','bowl','y2,1,10,3 Y3,3,7,1 p3,1,3,2 w7,1,3,2 n8,1,1,1 k11,0,1,3 g6,3,2,1'],
   ['Katsu curry','267','plate','o1,1,12,6 w2,2,4,4 W2,5,4,1 b6,3,6,3 y7,2,1,3 Y8,2,1,3 y9,2,1,3 Y10,2,1,3 n6,5,1,1']],
  drink:{n:'Hojicha',cup:'mug',c:['#a85a2a','#743616','#e09a60'],art:'t4,1,6,2 c4,1,2,1',act:[['pour','Pour the roasted tea']]}},
-{kit:'japanese',c:2,ing:{I:'ice',S:'syrup',B:'strawberry',A:'beanpaste',M:'mochi',W:'batter',G:'agar',F:'fruit',D:'ricedough',K:'skewers',Z:'soyglaze'},
- out:{1:['pancakes','ball','#c98540','#8a5220','#eeb870','Cook the two pancakes'],2:['agar jelly','block','#cfeef6','#8fc4d6','#ffffff','Stir the agar jelly'],3:['boiled dumplings','beans','#fbf6ea','#cfc2a4','#ffffff','Boil the dumplings'],4:['grilled dango','sticks','#f3dcae','#a86a2a','#fff6dc','Grill the skewers'],5:['dango skewers','sticks','#fbf6ea','#cfc2a4','#ffffff','Put the dumplings on skewers'],6:['jelly cubes','block','#cfeef6','#8fc4d6','#ffffff','Chill the jelly and cut it'],7:['strawberry daifuku','ball','#fff0f4','#d8a8b8','#ffffff','Wrap the strawberry']},
- O:{G:'2',d:'3'},N:{w:'1','5':'4'},B:{'3K':'5','2':'6',BAm:'7'},
- dish:[['Kakigori','iS','glass','i4,1,6,6 w4,-1,6,2 r4,-2,6,2 r5,-3,4,1 S5,-2,2,1 r7,1,2,1 r5,2,1,1'],
+{kit:'japanese',c:2,ing:{I:'ice',S:'syrup',B:'strawberry',A:'beanpaste',M:'mochi',W:'batter',G:'agar',F:'fruit',D:'ricedough',K:'skewers',Z:'soyglaze',R:'redbean'},
+ out:{1:['pancakes','ball','#c98540','#8a5220','#eeb870','Cook the two pancakes'],2:['agar jelly','block','#cfeef6','#8fc4d6','#ffffff','Stir the agar jelly'],3:['boiled dumplings','beans','#fbf6ea','#cfc2a4','#ffffff','Boil the dumplings'],4:['grilled dango','sticks','#f3dcae','#a86a2a','#fff6dc','Grill the skewers'],5:['dango skewers','sticks','#fbf6ea','#cfc2a4','#ffffff','Put the dumplings on skewers'],6:['jelly cubes','block','#cfeef6','#8fc4d6','#ffffff','Chill the jelly and cut it'],7:['strawberry daifuku','ball','#fff0f4','#d8a8b8','#ffffff','Wrap the strawberry'],8:['strawberry syrup','mound','#e8344a','#a01428','#ff96a4','Cook the strawberry syrup'],9:['sweet bean filling','mound','#7a3a33','#4f201c','#a55a4e','Cook the red bean']},
+ O:{G:'2',d:'3',B:'8',R:'9'},N:{w:'1','5':'4'},B:{'3K':'5','2':'6',BAm:'7'},
+ dish:[['Kakigori','i8','glass','i4,1,6,6 w4,-1,6,2 r4,-2,6,2 r5,-3,4,1 S5,-2,2,1 r7,1,2,1 r5,2,1,1'],
   ['Strawberry daifuku','7','plate','o1,1,12,6 f2,2,4,4 w3,2,2,1 d2,5,4,1 f8,2,4,4 a8,2,4,2 r9,1,2,3 g9,0,2,1 d8,5,4,1'],
-  ['Dorayaki','1A','plate','o2,0,10,7 y3,1,8,1 Y3,2,8,1 a3,3,8,1 Y3,4,8,1 t3,5,8,1'],
+  ['Dorayaki','19','plate','o2,0,10,7 y3,1,8,1 Y3,2,8,1 a3,3,8,1 Y3,4,8,1 t3,5,8,1'],
   ['Anmitsu','6fAS','bowl','i2,1,10,3 I3,1,2,2 a5,1,3,2 w8,1,2,2 r10,1,1,2 n4,3,2,1 g8,0,1,1'],
   ['Mitarashi dango','4Z','plate','o1,2,12,5 c2,3,2,3 c5,3,2,3 c8,3,2,3 t2,3,2,1 t5,3,2,1 t8,3,2,1 b10,4,3,1 b2,5,1,1']],
  drink:{n:'Matcha',cup:'bowl',c:['#8fbf4a','#5c8a2a','#c8e88a'],art:'l4,1,5,1 l8,2,2,1',act:[['pour','Pour in the hot water'],['beat','Whisk it to a foam','whisk']]}}
@@ -667,11 +669,11 @@ const MENUS=[
 /* STATION: where each thing is made. S steamer, W wrapping table, Y fryer, H charcoal grill, K mold pan, J flat griddle, M mixing bowl, C chiller. Everything else stays in the pot or the pan */
 const STATION=Object.fromEntries(Object.entries({S:'leche flan,suman,mandu',W:'raw lumpia,raw turon,raw gyoza,raw suman,raw mandu,gimbap,strawberry daifuku,onigiri,dango skewers,fish cake skewers',Y:'kwek-kwek,ukoy,lumpia,turon,fried tofu,katsu,fried cookies',H:'grilled chicken,grilled dango',K:'takoyaki,bungeoppang',J:'pancakes,hotteok,rice pancakes',M:'oi-muchim,soaked noodles',C:'mango float,jelly cubes'}).flatMap(([k,v])=>v.split(',').map(n=>[n,k])));
 /* A stage offers three of its five dishes: an easy one (level 1 or 2), a hard one (4 or 5) and one ranked between them. */
-const SETS=[[0,1,3],[0,2,3],[0,1,4],[0,2,4],[0,3,4],[1,2,3],[1,2,4],[1,3,4]];
+const SETS=[[0,1,2],[0,1,3],[0,2,4],[0,3,4],[1,2,4],[1,3,4],[2,3,4],[2,3,4]];
 /* Every possible stage, in order of cuisine, course and set */
 const THEMES=MENUS.flatMap((m,b)=>SETS.map((set,i)=>{
  const k=KITCHENS[m.kit],food=a=>({n:a[0],s:a[1],c:a.slice(2,5),cut:a[5]===1?'chop':a[5]||0}),pic=s=>s.split(' ').map(r=>[INK[r[0]],...r.slice(1).split(',').map(Number)]);
- /* two of the eight sets swap their middle dish for the sixth one, when a menu has one */const menu=set.map(j=>{const[n,k,base,art]=m.dish[m.dish[5]&&j===2&&(i===3||i===6)?5:j];return{c:m.c,lv:j+1,n,k,base,art:pic(art)}}),cook={O:{},N:{},B:{}};
+ /* two of the eight sets swap their middle dish for the sixth one, when a menu has one */const menu=set.map(j=>{const[n,k,base,art]=m.dish[m.dish[5]&&j===2&&(i===4||i===7)?5:j];return{c:m.c,lv:j+1,n,k,base,art:pic(art)}}),cook={O:{},N:{},B:{}};
  /* keep only the cooking these three dishes need */
  const need=k=>{for(const x of k)if(x>='0'&&x<'?')for(const q of['O','N','B'])for(const c in m[q])if(m[q][c]===x){cook[q][c]=x;need(c)}};menu.forEach(r=>need(r.k));
  return{...k,id:m.kit+m.c,kit:m.kit,cu:Math.floor(b/3),course:m.c,no:b*8+i,ing:Object.fromEntries(Object.entries(m.ing).map(([c,f])=>[c,food(FOODS[f])])),
