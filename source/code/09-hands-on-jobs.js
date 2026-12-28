@@ -150,7 +150,7 @@ function mgDir(d){const m=G.m;if(!m||G.over||G.fr)return;if(m.farm)return farmDi
  if(G.t==='turn'){const w=3,h=Math.ceil(G.n/3),x=(m.c%w+[0,1,0,-1][d]+w)%w,y=(Math.floor(m.c/w)+[-1,0,1,0][d]+h)%h;m.c=Math.min(G.n-1,y*w+x);beep([420],.012)}}
 /* fingers: swipe for a direction, tap a ball to turn it */
 let mgP=null;
-function mgTouch(e,type){if(!G||!MG[G.t]||G.over||G.fr)return;const r=gc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*320,y=(e.clientY-r.top)/r.height*176;
+function mgTouch(e,type){if(!G||!MG[G.t]||G.over||G.fr)return;const r=gc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*320,y=(e.clientY-r.top)/r.height*176;if(G.t==='cook'&&G.m.D.touch){if(type==='move'&&!mgP)return;mgP=type==='up'?null:[x,y];return G.m.D.touch(x,y,type,G.m)}
  if(type==='down'){mgP=[x,y];if(G.t==='farm')return farmTouch(x,y);if(G.t==='cook'){const p=G.m.D.p;if(p!=='arr')mgPress(/alt|keep|ask/.test(p)&&x<160?'e':'f');return}if(G.t==='turn'){const i=G.m.b.findIndex((_,i)=>{const[a,b]=ballAt(i);return Math.hypot(a-x,b-y)<26});if(i>=0){G.m.c=i;mgPress()}}else if(G.t==='sushi')mgPress(G.m.mode==='press'&&x<160?'e':'f');else if(!/fold|tilt/.test(G.t))mgPress();return}
  if(type==='move'&&mgP&&(/fold|tilt/.test(G.t)||G.t==='cook'&&G.m.D.p==='arr'||G.t==='farm'&&G.m.st==='lift'||G.t==='wrap'&&/side|seal/.test(wStep()))){const a=x-mgP[0],b=y-mgP[1];if(Math.hypot(a,b)<22)return;mgDir(Math.abs(a)>Math.abs(b)?a>0?1:3:b>0?2:0);mgP=G.t==='tilt'?[x,y]:null}
  if(type==='up')mgP=null}

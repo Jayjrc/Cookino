@@ -30,7 +30,11 @@ A free online cooking game in pixel art. Play it at **https://jayjrc.github.io/C
 | `source/code/17` | Menus, settings, room codes, restart |
 | `source/code/18, 19, 20` | Adventure: places, rules, screen |
 | `source/code/21` | Village and upgrades |
-| `source/code/22, 23, 25, 26` | Feast: rules, screen, pictures, minigames |
+| `source/code/22, 23, 23c` | Feast: shared rules, shared screen and Korea, start card and end card |
+| `source/code/22a, 23a` | Feast in the Philippines: rules, screen |
+| `source/code/22b, 23b` | Feast in Japan, the train station: rules, screen |
+| `source/code/25, 25a, 26, 26a` | Feast: pictures, minigames, the packing game |
+| `source/spare` | Old Feast places, not used by the game |
 | `source/code/24, 27` | Home screen |
 | `source/code/28` | Starts the game and connects online rooms |
 | `net.js` | The online connection. No need to change it |
