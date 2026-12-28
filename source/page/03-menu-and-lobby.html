@@ -1,0 +1,86 @@
+<canvas id="homecv" aria-hidden="true" hidden></canvas>
+<main id="menu">
+ <section class="panel" id="card">
+  <div id="home">
+   <div class="sc" id="sc0">
+    <h1>Cookino</h1>
+    <p class="tag">Pick a game, then play alone or with friends.</p>
+    <div class="gms" id="gm1" role="group" aria-label="Game mode"></div><p class="note" id="gmd"></p>
+    <div class="two1"><button class="big1" id="pAlone"><b>Play alone</b><small>Just you, or with NPCs</small></button>
+    <button class="big1 blue" id="pOnline"><b>Play online</b><small>Make a room or join a friend</small></button></div>
+    <div class="row hrow"><button class="plain me1 g" id="mychef"></button><button class="plain g sq" id="mus1">Music on</button><button class="plain g sq" id="vol1" aria-expanded="false">Settings</button></div>
+   </div>
+   <div class="sc" id="sc1" hidden>
+    <div class="hd"><button class="plain back" aria-label="Back">‹ Back</button><h2>Play alone</h2></div>
+    <div class="row seg" id="twr" role="group" aria-label="How to play"><button class="plain g" id="tw0">Versus<small>Against another team</small></button><button class="plain g" id="tw1">Together<small>One team, reach the goal</small></button></div><p class="lab segl" id="npl">Team size</p><div class="row seg"><button class="plain g" id="np0">Just me</button><button class="plain g" id="np2">2v2</button><button class="plain g" id="np3">3v3</button></div>
+    <label for="diff1">Difficulty<select id="diff1"></select></label>
+    <details><summary id="cus">Cuisines: surprise me</summary><div class="row"><label class="g" for="menu10">Appetizer<select id="menu10"></select></label><label class="g" for="menu11">Main<select id="menu11"></select></label><label class="g" for="menu12">Dessert<select id="menu12"></select></label></div></details>
+    <button class="plain teach" id="teach1"><span><b>Teach me how to play first</b><small>Cook one dish with no clock, then your game starts</small></span><i>Off</i></button>
+    <button id="go1" class="big2">Start cooking</button>
+   </div>
+   <div class="sc" id="sc2" hidden>
+    <div class="hd"><button class="plain back" aria-label="Back">‹ Back</button><h2>Play online</h2></div>
+    <button class="plain me1" id="mychef2"></button>
+    <button class="big1" id="mk"><b>Create own room</b><small>You get a room number to give your friends</small></button>
+    <p class="lab">Join a room</p>
+    <div class="row"><div class="g"><input id="join" maxlength="300" placeholder="Room number" aria-label="Room number" autocomplete="off" spellcheck="false"></div><button id="go">Join</button></div>
+    <div id="open" class="row"></div>
+    <button class="plain teach" id="teach2"><span><b>Teach me how to play first</b><small>Cook one dish with no clock, then you go to the room</small></span><i>Off</i></button>
+    <details><summary>Pick my own room name</summary><input id="own" maxlength="24" placeholder="3 to 10 letters or numbers" aria-label="Make your own room name (optional)" autocomplete="off" spellcheck="false"></details>
+   </div>
+   <div class="sc" id="sc3" hidden>
+    <div class="hd"><button class="plain back" aria-label="Back">‹ Back</button><h2>Your chef</h2></div>
+    <label for="name">Your name<input id="name" placeholder="Type any name you like" maxlength="12" autocomplete="off" spellcheck="false"></label>
+    <div class="looks" id="looks" role="group" aria-label="Choose your chef"></div><p class="note" id="who"></p>
+    <button id="chefok" class="big2">Done</button>
+   </div>
+   <p class="note" id="msg" role="status">Connecting to online rooms…</p>
+   <button id="solo" hidden></button><button id="learn" hidden></button>
+  </div>
+  <div id="lobby" style="display:contents" hidden>
+   <div class="rn"><p>Your room number</p><p id="code"></p><small>Friends press Play online, then Join a room, and type this number.</small><div class="row" style="justify-content:center"><button class="plain" id="copy">Copy number</button><button class="plain" id="copyl">Copy invite link</button></div></div>
+   <div class="teams">
+    <div class="team"><b>Sunflower</b><div id="s0" style="display:contents"></div><button id="t0">Join</button></div>
+    <div class="team b"><b>Blueberry</b><div id="s1" style="display:contents"></div><button id="t1">Join</button></div>
+   </div>
+   <p id="here" role="status"></p><div class="gms" id="gm2" role="group" aria-label="Game mode"></div><div class="row" id="hostopts"><div class="row" style="flex:1 1 100%"><label class="g" for="menu20">Appetizer<select id="menu20"></select></label><label class="g" for="menu21">Main<select id="menu21"></select></label><label class="g" for="menu22">Dessert<select id="menu22"></select></label></div><label class="g" for="diff2">Difficulty<select id="diff2"></select></label><button class="plain g" id="size" style="align-self:end"></button><button class="plain g" id="tw2" style="align-self:end;flex:1 1 100%"></button></div>
+   <button id="start">Start cooking</button>
+   <div class="row"><button class="plain g" id="talkgo" hidden></button><button class="plain g" id="npcgo" hidden>NPCs fill spots: on</button></div>
+   <p class="note" id="lmsg" role="status"></p>
+   <button class="plain" id="leave">Leave room</button>
+  </div>
+  <div id="end" style="display:contents" hidden>
+   <h1 id="win"></h1>
+   <div id="res"></div>
+   <button class="rst now" hidden>Restart</button>
+   <button id="again">Play again</button>
+   <button class="plain" id="quit">Main menu</button>
+  </div>
+ </section>
+ <div class="stage"></div>
+</main>
+<style>
+#pick button u.who,#pick button u.steps{grid-column:1/-1;margin:0}#pick button u.who:empty{display:none}#pick button u.who{padding:0 3px 2px}#pick button u.steps{margin:0 3px 5px}
+@media(min-width:1000px){body #side{bottom:74px;display:flex;flex-direction:column}body #side #pick{flex:none}body #side #recipe{flex:0 1 auto;min-height:0;max-height:none}}
+#pick u.who span{display:block;line-height:1.1;margin-top:1px}#pick u.who .sos{color:#c02a14;font-weight:700}#pick .dot{display:inline-block;width:8px;height:8px;margin-right:4px;padding:0;border:2px solid var(--dark);border-radius:0}
+#pick u.steps{display:flex;gap:2px;margin-top:2px}#pick u.steps:empty{display:none}#pick u.steps span{flex:1;height:5px;background:#0002;border:1px solid #43230f88}#pick u.steps span.on{background:#6db23c}
+#pick #helpb{display:block;min-height:30px;text-align:center;background:var(--paper2)}#pick #helpb[aria-pressed=true]{background:#ff9a80}
+@media(max-width:999px){#pick u.who,#pick u.steps{display:none}#pick #helpb{position:fixed;right:12px;bottom:12px;left:auto;height:44px;min-height:44px;font-size:14px;padding:0 10px;white-space:nowrap}}
+</style>
+<section id="vol" role="dialog" aria-label="Settings" hidden>
+ <h2>Settings</h2>
+ <p class="sh">Sound</p>
+ <div class="snd"><label for="vm">Music</label><input type="range" id="vm" min="0" max="100" step="5"><output id="vmo"></output><button class="plain sq" id="mus2">Music on</button>
+ <label for="vf">Effects</label><input type="range" id="vf" min="0" max="100" step="5"><output id="vfo"></output><button class="plain sq" id="mute">Effects on</button></div>
+ <p class="sh">Help on the screen</p>
+ <div class="hlp"><button class="plain teach" id="sglow"><span><b>Glow</b><small>Shows the next thing to do</small></span><i>Off</i></button><button class="plain teach" id="stabs"><span><b>All tables at the top</b><small>Off: only your dish, big</small></span><i>On</i></button></div>
+ <div id="kbox"><p class="sh">Hotkeys</p><div id="klist"></div><p class="note" id="kmsg" role="status"></p><button class="plain sq" id="kreset">Back to the normal keys</button></div>
+ <button id="vdone">Done</button>
+</section>
+<style>
+#vol{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;display:grid;gap:10px;padding:18px 20px;background:var(--paper);border:5px solid var(--dark);border-radius:8px;box-shadow:0 0 0 100vmax #0007,0 8px 0 #0004}
+#vol h2{font-size:28px;line-height:1.1}#vol .sh{font-size:18px;font-weight:700;margin-top:2px;border-bottom:3px solid #43230f33}#vol .snd{display:grid;grid-template-columns:auto 1fr 3ch auto;gap:6px 12px;align-items:center;font-weight:600}#vol output{text-align:right;font-weight:400}#vol .sq{white-space:nowrap}#vol input{width:100%;height:32px;margin:0;padding:0;border:0;background:none;accent-color:var(--red);cursor:pointer}
+#vol .hlp{display:grid;grid-template-columns:1fr 1fr;gap:10px}#vol .teach{min-height:0;padding:5px 10px}#vol .teach b{font-size:17px}#kbox{display:grid;gap:8px}#klist{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 18px}#klist .kr{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;font-size:15.5px;font-weight:600;line-height:1.1}#klist button{min-width:52px;min-height:36px;padding:2px 8px;font-size:17px;font-weight:700}#klist .wait{background:#ffd84f;font-size:14px;min-width:96px}#kreset{justify-self:start}#kreset:disabled{opacity:.5}
+@media(max-width:620px){#vol .hlp{grid-template-columns:1fr}#klist{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-flow:row}#vol .snd{gap:4px 8px}}@media(hover:none) and (pointer:coarse){#kbox{display:none}}
+</style>
+

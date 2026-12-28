@@ -1,0 +1,28 @@
+<div id="hud" hidden>
+ <div id="top"><div id="tickets"></div><div class="panel" id="sign"><div id="clock"></div><div id="course"></div><div id="rbar" hidden></div><div class="pts"><span>Sun</span><span id="h0"></span></div><div class="pts b" id="hb"><span>Blue</span><span id="h1"></span></div></div></div>
+ <div class="stage"></div>
+ <div id="rival"><canvas id="mini"></canvas><p id="rlab"></p></div>
+ <div id="touch"><div id="stick"><div id="nub"></div></div><div id="pads"><div id="padcol"><button id="bt" class="plain">Throw</button><button id="bd" class="plain">Dash</button></div><button id="bw" class="plain">Cook</button><button id="bg">Grab</button></div></div>
+ <div id="tip" role="status"></div>
+ <div class="panel" id="call" aria-hidden="true" hidden></div>
+ <div id="sos" role="alert" hidden></div>
+ <div class="panel" id="book" aria-label="Recipe" hidden></div>
+ <div class="panel" id="coachbox" role="status" hidden></div>
+ <div id="bot"><div class="keys"><kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab and serve <kbd>F</kbd>chop, cook, drinks <kbd>R</kbd>throw <kbd>C</kbd>recipes <kbd>T</kbd>all tables <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>pick a table <kbd>Q</kbd>switch or stop <kbd>H</kbd>ask for help <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipes (C)</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="vol2" aria-expanded="false">Settings</button><button class="plain sq rst" hidden>Restart</button><button class="plain sq" id="exit">Leave</button></div></div>
+ <div class="panel" id="rp" hidden></div><div class="panel" id="evp" hidden><div class="rhd"><h1 id="evt"></h1><small id="evs"></small></div><p id="evh"></p><canvas id="evc" width="320" height="176"></canvas></div><div class="panel" id="mvbar" hidden><b id="mvt"></b><button class="plain" id="mvx">Never mind</button></div>
+ <div id="big"></div>
+ <div id="stn" hidden></div>
+ <div id="adv" hidden><canvas id="acv" aria-label="Adventure"></canvas>
+  <div id="abar"><div class="ad"><b id="ad0"></b><span id="ad1"></span></div><b id="atm"></b><p id="atip" role="status"></p><div class="ar"><span id="ahr"></span><span class="acs"><img id="aci" alt="Coins"><b id="acn"></b></span><button class="plain sq" id="aset">Settings</button><button class="plain sq rst" hidden>Restart</button><button class="plain sq" id="aexit">Leave</button></div></div>
+  <div id="actl" hidden></div><div id="ago" hidden></div><div id="aov" class="panel" hidden></div></div>
+ <div class="panel" id="larder" role="dialog" aria-label="Choose food" hidden></div>
+ <div class="panel" id="pantry" role="dialog" aria-label="Stock the pantry" hidden></div>
+ <div class="panel" id="splash" hidden><h1 id="sname"></h1><p id="splace"></p><div id="smenu"></div><div id="fup" hidden></div><p id="show"><b id="smode"></b> Harder dishes take more work and score more. Switch your <span id="swap">dish</span> with <kbd>Q</kbd>. <kbd>E</kbd>grabs and serves. <kbd>F</kbd>chops, cooks and makes drinks.<br><b>Points:</b> the dish, plus up to half again for good cooking, plus extra for quick service and streaks. Drinks are small extras.<span id="teamtip" hidden><br><b>Together:</b> dishes two chefs make build a combo. A party of two tables pays a big bonus if both dishes arrive close together. <kbd>H</kbd> asks for help.<span id="hardtip"> Some jobs need two chefs, pressing F on the beat, and watch out for surprises.</span></span></p></div>
+ <div id="side"><div id="orders" aria-label="Tables waiting"></div><div id="pick" role="group" aria-label="Dish to make"></div><div class="panel" id="recipe" aria-label="Recipe"></div></div>
+ <div class="panel" id="game" role="dialog" aria-labelledby="gt" hidden><h1 id="gt"></h1><p id="gh" aria-live="polite"></p><canvas id="gcv" aria-hidden="true"></canvas><div class="row"><button class="g" id="gb">E</button><button class="g" id="ga"></button><button class="plain" id="gx">Stop</button></div></div>
+</div>
+
+<script src="net.js"></script>
+<script src="themes.js"></script>
+<script>
+{
