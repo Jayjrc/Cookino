@@ -26,7 +26,7 @@ const takeTrack=i=>{const n=turnOf[i];turnOf[i]=after(n);save();return n};
 let menuTune=1;
 const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,z:sizeN,gl:guide?1:0,at:allT?1:0,ks:ownKeys?KEYS:0,w:tw1?1:0,l:teach?0:1,a:[volM,volF]}))}catch{}};
 const nick=v=>(typeof v==='string'?v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,12):'')||'Chef';
-const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(STN()?role:pick),tb:S?.gm===3&&S.ph==='p'?jobN:-1,nx:hint?.st??-1,hl:helpR,hp:performance.now()<helpT?1:0,tj:G&&G.need&&!G.over?G.st:-1,hd:G&&(G.t==='grip'&&G.hold||G.t==='duo'&&G.kind==='grip')?G.st:-1,dj:G&&G.t==='duo'?[G.kind==='grip'?1:0,r2(G.T),G.own.join(''),G.tr]:null,ac:pend.slice(-8)});
+const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(STN()?role:pick),tb:S?.gm===3&&S.ph==='p'?workO:-1,nx:hint?.st??-1,hl:helpR,hp:performance.now()<helpT?1:0,tj:G&&G.need&&!G.over?G.st:-1,hd:G&&(G.t==='grip'&&G.hold||G.t==='duo'&&G.kind==='grip')?G.st:-1,dj:G&&G.t==='duo'?[G.kind==='grip'?1:0,r2(G.T),G.own.join(''),G.tr]:null,ac:pend.slice(-8)});
 function peers(){
  const own=asMe||mine(),L=!room?[{id:'solo',me:true,p:own}]:room.peers().filter(p=>p.kind==='viewer').map(p=>({id:p.peer,me:p.sameTab,p:p.sameTab?own:p.presence||{}})).filter(p=>(p.me||p.p.v===1)&&!isNpc(p.id));
  L.push(...bots.map(b=>({id:b.id,me:false,p:npcP(b)})));if(asBot)for(const p of L)p.me=p.id===asBot;return L}

@@ -126,8 +126,8 @@ const pitcherS=()=>small('pitcher'+TH.id,60,68,p=>{p(many(rr(42,18,15,8,4),rr(50
    Everything is drawn dot by dot, 32 by 44 dots to a counter: the top is 0 to 28, the lip 28 to 32 and the cupboard 32 to 44 */
 const OUTL='#2e1a18',isTop=(x,y)=>{if(x<0||y<0||x>=MW||y>=MH)return false;const c=at(x,y);return c!=='.'&&c!=='|'&&!`~^"'`.includes(c)&&!(GM===3&&wild(crate(c)))},isTall=(x,y)=>'RG'.includes(at(x,y)||'.');
 function counterArt(ch,x,y,hot){if(NOB)return NOBC;
- const U=isTop(x,y-1),N=isTop(x,y+1),L=isTop(x-1,y),E=isTop(x+1,y),D=TH.wood,alt=x%2,v=(x*5+y*3)%4,kind='#ONPDVX='.includes(ch)?ch:'#',lt=L&&at(x-1,y)===ch,rt=E&&at(x+1,y)===ch;
- return hdTool('ctr'+TH.kit+kind+[U,N,L,E,lt,rt].map(Number).join('')+alt+v+(hot?1:0),32,44,(p,g)=>{
+ const U=isTop(x,y-1),N=isTop(x,y+1),L=isTop(x-1,y),E=isTop(x+1,y),D=TH.wood,alt=x%2,v=(x*5+y*3)%4,kind='#ONPDVX='.includes(ch)?ch:'#',lt=L&&at(x-1,y)===ch,rt=E&&at(x+1,y)===ch,open=kind==='X'&&trashOpen();
+ return hdTool('ctr'+(open?'o':'')+TH.kit+kind+[U,N,L,E,lt,rt].map(Number).join('')+alt+v+(hot?1:0),32,44,(p,g)=>{
   const steel=TH.kit==='korean',H=N?32:28,m1=mixC(D[1],D[2],.45),m2=mixC(D[1],D[0],.22);
   R(g,D[1],0,0,32,H);
   if(steel){for(let b=0;b<H;b++)for(let a=0;a<32;a++){const n=((a>>3)*7+b*13+v*5)%17;if(n<3)R(g,m1,a,b,1,1);else if(n===9)R(g,m2,a,b,1,1)}}
@@ -142,7 +142,8 @@ function counterArt(ch,x,y,hot){if(NOB)return NOBC;
   else if(kind==='='){R(g,'#e8b93c',0,3,32,3);R(g,'#fbe08a',0,3,32,1);R(g,'#e8b93c',0,H-6,32,3);R(g,'#fbe08a',0,H-6,32,1);if(hot)for(const[y0,f]of[[11,1],[17,-1]])for(let i=0;i<5;i++){R(g,'#a8701e',f>0?9+i*0:9,y0,14,2);R(g,'#a8701e',f>0?23-i:8+i,y0-i+(i?0:0),1,2+i*2-(i?0:0))}}
   else if(kind==='D'){p(rr(2,3,28,23,3),['#dff0ee','#8fb8b4','#ffffff'],2);for(let i=0;i<4;i++)R(g,'#c4deda',5,8+i*4,22,1)}
   else if(kind==='V'){const B=N?30:37;for(let b=2;b<B;b++)R(g,(b-2>>2)%2?(b>27?'#c43a28':'#e2452f'):(b>27?'#e8dccb':'#fffaf0'),2,b,28,1);R(g,OUTL,1,2,1,B-2);R(g,OUTL,30,2,1,B-2);R(g,OUTL,2,1,28,1);R(g,OUTL,2,B,28,1);p(ov(16,20,12,4),['#e4e8f0','#8c96a8','#ffffff'],2);p(curve(6,19,7,11,16,8,25,11,26,19,16,22,6,19),['#c4ced8','#74828f','#ffffff'],6);R(g,'#ffffff',10,12,3,4);p(ov(16,7,2.4,2),['#f2b632','#b47414','#fff0a0'],2)}
-  else if(kind==='X'){p(rr(5,3,22,23,5),['#7d8a96','#4a5664','#c4d0dc'],5);p(ov(16,13,8,7),['#2b2632','#17131c','#4a4454'],4,0);p(many(ov(13,14,4,3),ov(19,15,4,2.6)),['#6fae3c','#3f6f24','#b4e07c'],3,0);p(ov(17,12,3,2),['#f58a2c','#b85414','#ffc070'],2,0)}
+  else if(kind==='X'){const GR=['#a4aeb8','#4e5862','#e4ecf2'],LD0=['#b8c2cc','#59636e','#f4f8fc'];p(ov(16,24.6,10,2.6),['#00000040','#00000040','#00000040'],0,0);p(poly(7.4,10,24.6,10,23,25,9,25),GR,4);for(const v of[11.6,15.2,18.8])R(g,'#6c7680',v,13,1.2,10.5);
+   if(open){p(ov(16,10,9.6,2.6),['#2a2630','#17131c','#4a4454'],1);p(poly(5,3,20,-1,21.4,2,6.4,6),LD0,2);p(ov(13,-.4,2.6,1.4),GR,1)}else{p(rr(5.4,6.4,21.2,4.6,2.2),LD0,2);p(poly(8,6.6,10.6,3.6,21.4,3.6,24,6.6),LD0,2);p(rr(13.4,1.2,5.2,3,1.4),GR,1)}}
  })}
 /* ───────── the fridge and the pantry, built into the counters ─────────
    One tall wooden cupboard holds both. It has the colours of the kitchen, the same plinth, and a worktop line where the counter meets it */
@@ -212,9 +213,9 @@ function layout(){
  const d=devicePixelRatio||1,W=Math.round(innerWidth*d),H=Math.round(innerHeight*d),el=[...document.querySelectorAll('.stage')].find(e=>e.offsetParent!==null||e.getClientRects().length);
  const r=el?el.getBoundingClientRect():{left:0,top:0,width:innerWidth,height:innerHeight};
  const k=[W,H,r.left|0,r.top|0,r.width|0,r.height|0,TH.id,mode==='play',S?.gm===3].join();if(k===key)return;key=k;SIDE=innerWidth>=1000&&mode==='play';globalThis.dinersBelow=!SIDE;const exW=SIDE?66:0,exH=SIDE?-8:innerWidth<=820&&mode!=='play'?0:mode==='play'&&innerHeight<700?58:98;
- sc=Math.max(1,Math.min(r.width*d/(KW-4+exW),r.height*d/(KH-14+exH)));hi=FINE?2*Math.ceil(sc/2-.01):Math.ceil(sc-.02);
+ sc=Math.max(1,Math.min(r.width*d/(KW-4+exW),r.height*d/(KH-14+exH)));/* room for the table cards at the top and the station bar at the bottom, also in a wide window */if(SIDE&&S?.gm===3)sc=Math.max(1,Math.min(sc,H/240));hi=FINE?2*Math.ceil(sc/2-.01):Math.ceil(sc-.02);
  lo.width=Math.ceil(W/sc)+1;lo.height=Math.ceil(H/sc)+1;cv.width=lo.width*hi;cv.height=lo.height*hi;cv.style.width=lo.width*sc/d+'px';cv.style.height=lo.height*sc/d+'px';
- ox=Math.round((r.left+r.width/2)*d/sc-(KW-exW)/2);oy=Math.round((r.top+r.height/2)*d/sc-(KH+exH)/2);if(SIDE)oy=Math.min(oy,Math.round(H/sc)-KH+6);KPX=ox*sc/d;farm(lo.width,lo.height,ox,oy);farmBg();topKey='';$('tip').style.left=(ox+KW/2)*sc/d+'px';$('hud').style.setProperty('--mid',(ox+KW/2)*sc/d+'px')}
+ ox=Math.round((r.left+r.width/2)*d/sc-(KW-exW)/2);oy=Math.round((r.top+r.height/2)*d/sc-(KH+exH)/2);if(SIDE)oy=Math.min(oy,Math.round(H/sc)-KH+6);if(SIDE&&S?.gm===3)oy=Math.min(oy,Math.floor(H*.907/sc)-KH);KPX=ox*sc/d;farm(lo.width,lo.height,ox,oy);farmBg();topKey='';$('tip').style.left=(ox+KW/2)*sc/d+'px';$('hud').style.setProperty('--mid',(ox+KW/2)*sc/d+'px')}
 const DEMO=[{x:136,y:28,d:3,m:0,k:0,h:'',w:0},{x:72,y:122,d:0,m:0,k:1,h:'',w:0},{x:200,y:122,d:2,m:0,k:2,h:'',w:0}];
 /* the title screen tours the cuisines */
 const TOUR=[0,1,2,3,4,5,6,7,8].map(b=>{const i=b*8+[3,6,1][b%3],t=TH=THEMES[i];const D=newState(2,0,1,[i,i,i]),K=D.T[0].k,cutable=slots().filter(q=>t.ing[q].cut);let n=0,b1=0;t.map.forEach((r,y)=>[...r].forEach((_,x)=>{const c=at(x,y),st=y*MW+x;if(c==='O'||c==='N'){const o=combos(c);if(o.length)K[st]={i:o[n%o.length],g:[1.1,0,1.2][n++%3]}}if(c==='B'&&cutable.length&&b1<3)K[st]={i:cutable[b1++%cutable.length],g:0};if(c==='P')K[st]={i:PLATE+t.menu[x%3].k,g:0}}));D.T[0].o=[{n:0,w:1,t:100,m:120,r:0},{n:1,w:0,t:58,m:120,r:1},{n:2,w:1,t:30,m:120,r:2}];return{i,S:D,list:DEMO.map((c,j)=>({...c,h:j===0?slots()[0]:PLATE+t.menu[j].k}))}});TH=THEMES[0];

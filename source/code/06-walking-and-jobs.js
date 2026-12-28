@@ -32,7 +32,7 @@ function grab(){
  if(FEA())return zKey('e');if(ADV())return aKey('e'); if(evOn())return evPress('e');if(moving()&&S.P[meId])return mvPick();if(LD)return closeLarder();
  if(mode!=='play'||S.ph!=='p'||!S.P[meId]||G||joinIn()||target<0)return;
  {const q=mates(S.P[meId].t).find(q=>q.p.w===target&&ALLST.includes(at(target%MW,Math.floor(target/MW))));if(q){flash(short(q)+' is working here');return}}
- const h=S.P[meId].h,ty=at(target%MW,Math.floor(target/MW)),T=S.T[S.P[meId].t];
+ if(trashE())return;const h=S.P[meId].h,ty=at(target%MW,Math.floor(target/MW)),T=S.T[S.P[meId].t];
  if(ty==='D'&&!h){flash('Press '+(coarse()?'Cook':'F')+' to make a drink');return}
  if(S.gm===3&&wild(crate(ty))&&!h){flash('Press '+(coarse()?'Cook':'F')+': '+gVerb(crate(ty)).toLowerCase());return}
  if(ty==='R'||ty==='G'){if(!h)return openLarder(target);if(send(target)==='put')sfx('ingredient_pop');else{flash('Put that down first, then open the '+HOMES[ty][1]);beep([160],.05)}return}

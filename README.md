@@ -25,6 +25,7 @@ A free online cooking game in pixel art. Play it at **https://jayjrc.github.io/C
 | `source/code/05, 06` | Rooms, keys, walking |
 | `source/code/08, 09, 10` | Minigames: farming, fishing and every cooking step |
 | `source/code/13, 14, 15` | The guide, practice, stations and teamwork |
+| `source/code/13a`, `source/page/04a` | Normal mode: table cards, station bar with the Q key, menu button, trash can |
 | `source/code/16` | NPC chefs |
 | `source/code/17` | Menus, settings, room codes, restart |
 | `source/code/18, 19, 20` | Adventure: places, rules, screen |

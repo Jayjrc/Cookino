@@ -13,14 +13,14 @@ const LESSON=[
  ['Put it on a plate','It is ready! Take the rice with E and put it on a plate with E.','It is ready! Take the rice with Grab and put it on a plate.',()=>inK((s,ty)=>s.i[0]===PLATE&&s.i.includes('2'))||S.T[0].d>0],
  ['Get an egg from the farm','Fresh food is outside. Follow the glow to the chickens and press F.','Fresh food is outside. Follow the glow to the chickens and tap Cook.',()=>got('E','3')],
  ['Fry the egg','Put the egg in a pan with E, then press F.','Put the egg in a pan with Grab, then tap Cook.',()=>got('3')&&!inK((s,ty)=>ty==='N'&&s.i==='E')],
- ['Fill the plate','Bring the egg to the same plate with E. The row at the top shows what is done.','Bring the egg to the same plate with Grab. The row at the top shows what is done.',()=>myH()===plate27()||inK(s=>s.i===plate27())||S.T[0].d>0],
+ ['Fill the plate','Bring the egg to the same plate with E. The green bar at the top shows what is done.','Bring the egg to the same plate with Grab. The green bar at the top shows what is done.',()=>myH()===plate27()||inK(s=>s.i===plate27())||S.T[0].d>0],
  ['Serve it','Take the plate with E and bring it to Serve. Press E there.','Take the plate with Grab and bring it to Serve. Tap Grab there.',()=>S.T[0].d>0],
  ['One more thing: a drink','Some tables want a drink too. Press F at Drinks to make it, then bring it to Serve with E.','Some tables want a drink too. Tap Cook at Drinks to make it, then bring it to Serve.',()=>!S.T[0].dk.length]];
 function lesson(dt,now){
  if(!tut||!S?.pr)return;const b=$('coachbox'),T=S.T[0];if(me.m)tut.walk+=dt*78;const L=LESSON[tut.i];
  if(L&&now-tut.t>800&&L[3]()){tut.i++;tut.t=now;sfx('correct',.5);if(tut.i===LESSON.length-1)T.dk=[{n:0,t:170,m:170}]}
  const k=tut.i+''+coarse();if(b.dataset.k!==k||b.hidden){b.dataset.k=k;b.hidden=false;const N=LESSON[tut.i],quit=el('button','plain',N?(after1?'Skip to the game':'Skip practice'):'Back to the start');quit.onclick=()=>after1?afterPractice():(doneTeaching(),leave());
-  if(N)b.replaceChildren(el('small','','Practice, step '+(tut.i+1)+' of '+LESSON.length),el('b','',N[0]),el('p','',KT(N[coarse()?2:1])),quit);else{const go=el('button','',after1?'Start the game':'Play with an NPC');go.onclick=()=>{if(after1)return afterPractice();doneTeaching();leave();tw1=true;solo(2)};if(after1)quit.hidden=true;b.replaceChildren(el('small','','Practice done'),el('b','','You can cook!'),el('p','',KT('In a team, everybody has a station and the glow shows your next job. Press Q to switch stations. If you get lost, just follow the glow.')),go,quit)}}}
+  if(N)b.replaceChildren(el('small','','Practice, step '+(tut.i+1)+' of '+LESSON.length),el('b','',N[0]),el('p','',KT(N[coarse()?2:1])),quit);else{const go=el('button','',after1?'Start the game':'Play with an NPC');go.onclick=()=>{if(after1)return afterPractice();doneTeaching();leave();tw1=true;solo(2)};if(after1)quit.hidden=true;b.replaceChildren(el('small','','Practice done'),el('b','','You can cook!'),el('p','',KT('In a team, everybody has a station and the glow shows your next job. Press Q to switch stations, and 1, 2 or 3 to open a table. If you get lost, just follow the glow.')),go,quit)}}}
 /* what a teammate is doing, in a few words */
 const DOING={chop:'chopping',shave:'shaving',whisk:'whisking',shape:'shaping',marinate:'marinating',bread:'breading'};
 function doing(q){
@@ -60,10 +60,10 @@ function coach(){
  const T=S.T[p.t],K=T.k,h=p.h,r=dishNow(),C=cooks(r),parts=steps(r).filter(k=>k.length===1),all=stations(),isPlate=i=>i&&i[0]===PLATE;
  const others=[],busy=new Set(),taken=new Set();for(const q of peers())if(!q.me&&S.P[q.id]?.t===p.t){others.push(S.P[q.id].h);busy.add(q.p.w);const c=claimOf(q);if(c>=0){const k=crate(at(c%MW,Math.floor(c/MW)));if(k)others.push(k);else if(!'RG'.includes(at(c%MW,Math.floor(c/MW))))taken.add(c)}}
  const near=f=>{let b=null,d=1e9;for(const o of all)if(!(taken.has(o.st)&&!h)&&!(T.f&&T.f[0]===o.st)&&f(o,K[o.st])){const e=Math.abs(o.x*16+8-me.x)+Math.abs(o.y*16+8-me.y);if(e<d){d=e;b=o}}return b};
- const go=(o,key,txt)=>o&&{st:o.st,key,txt},shelf=(o,s)=>(o.ty==='#'||isBd(o.ty))&&s,down=t=>go(near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',t)||go(near(o=>o.ty==='X'),'E','No room left. Throw it in the bin');
+ const go=(o,key,txt)=>o&&{st:o.st,key,txt},shelf=(o,s)=>(o.ty==='#'||isBd(o.ty))&&s,down=t=>go(near((o,s)=>o.ty==='#'&&!s)||near((o,s)=>o.ty==='B'&&!s),'E',t)||go(near(o=>o.ty==='X'),'E','No room left. Throw it in the trash');
  const holds=(o,s,c)=>s&&o.ty===c.ty&&s.i===c.c,takes=(o,s,c,x)=>o.ty===c.ty&&(!s||!TH.cook[o.ty][s.i])&&sub(add(s?s.i:'',x),c.c),pot=c=>STN1[c.ty],half=(o,s)=>isBd(o.ty)&&s&&C.some(c=>c.ty===o.ty&&sub(s.i,c.c));
  const whole=i=>isPlate(i)&&TH.menu.find(q=>q.k===i.slice(1)),used=x=>r.k.includes(x)||C.some(c=>c.c.includes(x)),verb=x=>VERB[TH.ing[x]?.cut||'chop'][0];
- if(h===BURNT)return go(near(o=>o.ty==='X'),'E','Throw the burnt food in the bin');
+ if(h===BURNT)return go(near(o=>o.ty==='X'),'E','Throw the burnt food in the trash');
  if(h===DRINK)return thirst(T)>0?go(near(o=>o.ty==='V'),'E','Give the drink to the server'):down('No table wants a drink now. Put it on a counter');
  const table=k=>go(near((o,s)=>o.ty==='P'&&s&&sub(add(s.i.slice(1),k),r.k)),'E','Put the '+(k.length>1?'plate':plain(k))+' on the plating table')||go(near((o,s)=>o.ty==='P'&&!s),'E','Put the '+(k.length>1?'plate':plain(k))+' on the plating table');
  if(isPlate(h)){

@@ -1,3 +1,5 @@
+/* table 1 red, 2 blue, 3 green, the same as the number signs */
+globalThis.TCLOTH=i=>[['#d8432f','#96281a','#ff8a70'],['#3b74d4','#234c94','#86b4ff'],['#3f9a45','#246a2c','#8cd88c']][(i|0)%3];
 /* Cookino menus. Everything about food and kitchens is in this file.
 
    MENUS     one block for each cuisine and stage, with five dishes and a drink. The notes above it explain the format.
@@ -432,16 +434,16 @@ FIESTA.pad=(R,g,x,y)=>{R(g,W,x-26,y-14,53,24);for(let b=0;b<4;b++){R(g,b%2?'#d8a
 BLOSSOM.pad=(R,g,x,y)=>{R(g,'#7d857a',x-26,y-12,53,21);for(let r=0;r<2;r++)for(let i=0;i<4;i++){R(g,'#c4ccbc',x-25+i*13,y-11+r*10,12,9);R(g,'#dde3d6',x-25+i*13,y-11+r*10,12,1)}};
 POCHA.wow=['Mashisseoyo!','Jinjja mashitda!','Daebak!'];
 POCHA.chairs=(R,g,x,y,i)=>{const c=i%2?['#e0483a','#a82c22','#ff8a70']:['#3f7fe0','#2856a8','#86b4ff'];for(const a of[x-22,x+13]){R(g,'#0004',a,y+2,10,2);R(g,O,a,y-7,9,10);R(g,c[1],a+1,y-4,7,6);R(g,O,a+3,y-3,3,5);R(g,c[0],a+1,y-6,7,3);R(g,c[2],a+2,y-6,4,1)}};
-POCHA.top=(R,g,x,y,i)=>{const c=i%2?['#3f7fe0','#2856a8','#86b4ff']:['#e0483a','#a82c22','#ff8a70'];R(g,'#0004',x-9,y+3,19,3);R(g,O,x-5,y-2,2,7);R(g,O,x+4,y-2,2,7);R(g,'#c8ccd8',x-4,y-2,1,6);R(g,'#c8ccd8',x+4,y-2,1,6);
+POCHA.top=(R,g,x,y,i)=>{const c=TCLOTH(i);R(g,'#0004',x-9,y+3,19,3);R(g,O,x-5,y-2,2,7);R(g,O,x+4,y-2,2,7);R(g,'#c8ccd8',x-4,y-2,1,6);R(g,'#c8ccd8',x+4,y-2,1,6);
  for(let r=0;r<10;r++){const w=[12,16,18,20,22,22,22,20,18,14][r];R(g,O,x-w/2,y-10+r,w,1)}for(let r=1;r<8;r++){const w=[0,12,16,18,20,20,18,16][r];R(g,c[0],x-w/2,y-10+r,w,1)}R(g,c[2],x-6,y-9,9,1);R(g,c[1],x-7,y-3,14,1);
  R(g,O,x+4,y-15,4,8);R(g,'#4ab080',x+5,y-12,2,4);R(g,'#8fe0b8',x+5,y-14,2,1);R(g,O,x-9,y-10,4,4);R(g,'#e8ecf4',x-8,y-9,2,2)};
 FIESTA.wow=['Sarap!','Ang sarap!','Salamat!'];
 FIESTA.chairs=(R,g,x,y)=>{for(const a of[x-23,x+13]){R(g,'#0003',a,y+2,11,2);R(g,W,a,y-13,11,16);R(g,'#b87a40',a+1,y-12,9,9);for(let k=0;k<3;k++){R(g,'#e6b878',a+2,y-11+k*3,7,1);R(g,'#8a5528',a+2+k*3,y-12,1,9)}R(g,'#d89a58',a+1,y-4,9,3);R(g,W,a+3,y-1,5,3)}};
-FIESTA.top=(R,g,x,y,i)=>{R(g,'#0003',x-10,y+3,21,3);R(g,W,x-7,y-2,3,7);R(g,W,x+5,y-2,3,7);R(g,W,x-11,y-10,23,9);R(g,'#eec07c',x-10,y-9,21,5);R(g,'#fbdca4',x-10,y-9,21,1);R(g,'#c88e4c',x-10,y-4,21,2);R(g,'#dba864',x-4,y-7,9,1);
+FIESTA.top=(R,g,x,y,i)=>{R(g,'#0003',x-10,y+3,21,3);R(g,W,x-7,y-2,3,7);R(g,W,x+5,y-2,3,7);R(g,W,x-11,y-10,23,9);{const c=TCLOTH(i);R(g,c[0],x-10,y-9,21,5);R(g,c[2],x-10,y-9,21,1);R(g,c[1],x-10,y-4,21,2);R(g,c[2],x-4,y-7,9,1)}
  R(g,W,x+3,y-16,7,8);R(g,'#4ea84a',x+4,y-15,5,4);R(g,'#9ad86a',x+4,y-15,2,2);R(g,['#e2452f','#38a0a0','#ffd84f'][i%3],x+4,y-11,5,2);R(g,W,x-10,y-11,4,4);R(g,'#fff3cf',x-9,y-10,2,2)};
 BLOSSOM.wow=['Oishii!','Umai!','Gochisousama!'];
 BLOSSOM.chairs=(R,g,x,y)=>{for(const a of[x-23,x+13]){R(g,'#0003',a,y+2,11,2);R(g,W,a,y-5,11,8);R(g,'#7a4a2c',a+1,y-1,9,3);R(g,'#c8382c',a+1,y-4,9,3);R(g,'#f0705a',a+1,y-4,9,1)}};
-BLOSSOM.top=(R,g,x,y)=>{R(g,'#0003',x-10,y+3,21,3);R(g,W,x-11,y-9,23,13);R(g,'#5f3820',x-9,y-1,19,4);R(g,'#a86a3c',x-10,y-8,21,5);R(g,'#d09060',x-10,y-8,21,1);R(g,'#8a5230',x-10,y-3,21,1);R(g,W,x+4,y-13,6,6);R(g,'#6f9c5a',x+5,y-12,4,3);R(g,'#a8d090',x+5,y-12,4,1);R(g,W,x-10,y-11,5,4);R(g,'#4a6a9c',x-9,y-10,3,2)}}
+BLOSSOM.top=(R,g,x,y,i)=>{R(g,'#0003',x-10,y+3,21,3);R(g,W,x-11,y-9,23,13);R(g,'#5f3820',x-9,y-1,19,4);R(g,'#a86a3c',x-10,y-8,21,5);R(g,'#d09060',x-10,y-8,21,1);R(g,'#8a5230',x-10,y-3,21,1);R(g,W,x+4,y-13,6,6);R(g,'#6f9c5a',x+5,y-12,4,3);R(g,'#a8d090',x+5,y-12,4,1);R(g,W,x-10,y-11,5,4);R(g,'#4a6a9c',x-9,y-10,3,2)}}
 
 /* ───────── Japanese kitchen: a ramen bar among cherry trees at night ───────── */
 {const O='#16121c',NIGHT=['#5a2a62','#b060a8','#ee9cd0','#ffe4f6'],NIGHT2=['#62306c','#c078b8','#f8b8e0','#fff4fc'];
@@ -544,7 +546,7 @@ const redBridge=(R,g,x,y0,w,y1)=>{x|=0;y0|=0;const O='#2a1420',n=y1-y0;R(g,'#0a1
  for(const a of[x,x+w-4]){R(g,O,a-1,y0,6,n+1);R(g,'#c8382c',a,y0,4,n);R(g,'#ff7a5a',a,y0,1,n);for(let y=0;y<n;y+=16){R(g,O,a-2,y0+y-5,8,9);R(g,'#e2503a',a-1,y0+y-4,6,7);R(g,'#ffd070',a-1,y0+y-4,6,2)}}};
 BLOSSOM.pad=(R,g,x,y)=>{R(g,O,x-27,y-13,55,23);R(g,'#4c3a34',x-26,y-12,53,21);for(let i=0;i<4;i++)R(g,'#5e4a40',x-26,y-11+i*5,53,3)};
 BLOSSOM.chairs=(R,g,x,y)=>{for(const a of[x-23,x+13]){R(g,'#0004',a,y+2,11,2);R(g,O,a+1,y-3,2,7);R(g,O,a+8,y-3,2,7);R(g,'#c8803c',a+1,y-2,1,5);R(g,'#c8803c',a+9,y-2,1,5);R(g,O,a,y-7,11,5);R(g,'#d8904a',a+1,y-6,9,3);R(g,'#f4bc74',a+1,y-6,9,1)}};
-BLOSSOM.top=(R,g,x,y)=>{R(g,'#0004',x-10,y+3,21,3);R(g,O,x-11,y-11,23,15);R(g,'#2e2a34',x-9,y-3,19,6);for(let i=0;i<6;i++)R(g,'#46424e',x-9+i*3,y-3,1,6);R(g,'#ecc080',x-10,y-10,21,6);R(g,'#ffe2b0',x-10,y-10,21,1);R(g,'#c08a48',x-10,y-4,21,1);R(g,O,x+5,y-15,4,6);R(g,'#c8302a',x+6,y-14,2,4);R(g,O,x-9,y-14,6,5);R(g,'#e8743a',x-8,y-13,4,3);R(g,'#fff0dc',x-8,y-13,4,1)};
+BLOSSOM.top=(R,g,x,y,i)=>{const c=TCLOTH(i);R(g,'#0004',x-10,y+3,21,3);R(g,O,x-11,y-11,23,15);R(g,'#2e2a34',x-9,y-3,19,6);for(let i=0;i<6;i++)R(g,'#46424e',x-9+i*3,y-3,1,6);R(g,c[0],x-10,y-10,21,6);R(g,c[2],x-10,y-10,21,1);R(g,c[1],x-10,y-4,21,1);R(g,O,x+5,y-15,4,6);R(g,'#c8302a',x+6,y-14,2,4);R(g,O,x-9,y-14,6,5);R(g,'#e8743a',x-8,y-13,4,3);R(g,'#fff0dc',x-8,y-13,4,1)};
 BLOSSOM.server={s:['#f7d0ae','#dba684'],h:['#2a2226','#161014','#564a50'],f:'ballcap',hat:['#fff6e8','#d8302a','#ffffff'],top:['#2a2a34','#18181f'],apron:'#f0601c'}}
 
 const KITCHENS={
