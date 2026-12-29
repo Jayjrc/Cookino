@@ -5,6 +5,8 @@
    kr the rice, three parts for each table. kf the food, six kinds for each table. kg the grill: fish, shrimp, eggplant, each [side, time, how well]. */
 /* one side is golden after 5 seconds. Up to 9.5 is perfect, after 18 it burns */
 const KGR=[5,9.5,18],KX=[106,320,534],KLN=[3,2,4],KLX=[306,345,379];
+/* the grill of the Philippines and of Japan. xs, y: where the hearts pop up when something burns */
+const zGrill=(X,dt,host,xs,y)=>X.kg.forEach((g,i)=>{if(!g.length||g[0]>2)return;g[1]+=dt*[.85,1,1.12][S.df];if(host&&g[1]>KGR[2]){X.kg[i]=[3,0,0];zPay(X,-2,xs[i],y,5)}});
 const kOpen=(t,X=S.Z)=>X.tm>=[[0,125,250],[0,60,190],[0,30,110]][X.n-1][t];
 const kWants=(t,X=S.Z)=>[1,2,3,4,5,6].filter(d=>X.kw[t]>>d&1),kAmt=(t,d,X=S.Z)=>X.kf[t*6+d-1];
 /* with one chef everything goes slower. While the lechon is carried it goes slower too */
@@ -32,7 +34,7 @@ const kLay=(X,id)=>{const L=Object.keys(S.P).filter(i=>S.P[i].h==='l0');if(X.lm)
 const kTill=[FT.team,FT.last-22];
 function kTick(X,dt,host,at,wAt){const sl=kSlow(X)*dt;
  /* the grill works like in Korea: lay it, flip it when it is golden, take it off when the other side is golden. Nothing cooks while a chef is right there with a full mind on it: it only burns after a good while */
- X.kg.forEach((g,i)=>{if(!g.length||g[0]>2)return;g[1]+=dt*[.85,1,1.12][S.df];if(host&&g[1]>KGR[2]){X.kg[i]=[3,0,0];zPay(X,-2,KLX[i],116,5)}});
+ zGrill(X,dt,host,KLX,116);
  for(let t=0;t<3;t++){const cx=KX[t];if(host&&!X.kt[t]&&kOpen(t,X)&&X.t>110)kNew(X,t);
   if(X.kt[t]===1){X.kl[t]=Math.max(0,X.kl[t]-sl);if(host&&kFull(t,X)){const h=4+(X.kl[t]/X.km[t]>.35?2:0);zPay(X,h,cx,176,3);X.sv++;kSit(X,t)}else if(host&&X.kl[t]<=0){X.lo++;zPay(X,-3,cx,176,4);kSit(X,t)}}
   else if(X.kt[t]===2){X.kl[t]=Math.max(0,X.kl[t]-dt*(X.ev===3&&X.lm?.4:1));for(let i=0;i<3;i++)X.kr[t*3+i]=Math.max(0,X.kr[t*3+i]-sl*(.6+rng(S.sd+t*19+i*7+X.kn[t]*5)*.9)/40);for(let d=1;d<7;d++)X.kf[t*6+d-1]=Math.max(0,X.kf[t*6+d-1]-sl*(.6+rng(S.sd+t*23+d*11+X.kn[t]*3)*.9)/44);

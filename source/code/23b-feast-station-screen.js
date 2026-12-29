@@ -10,9 +10,12 @@ function jTrain(X,g,now){const Z=S.Z,P=jT(Z),D=P.D,ox=Math.round(jOx(Z)*2)/2,L=z
  g.drawImage(L.b,ox-388,0,1050,166);
  if(Z.jp!==2)for(const x of[30,110,210,300,390,460,550,600,-76,-146,-236,-326])for(let k=0;k<4;k++){const a=ox/6+k*1.571;R(g,k?'#c8bcd8':'#f0c040',x+ox+Math.cos(a)*4-.8,152+Math.sin(a)*4-.8,1.8,1.8)}
  if(P.T===1)FART.steam(g,609+ox,48,Z.jp===2?5:10,26,.6,'#f4ecf4',now/(Z.jp===2?2600:900)%1)}
+/* a salmon as a picture: 0 golden, 1 raw, 2 burnt */
+const JSC=[],jSal=z=>JSC[z]??=(()=>{const[c,g]=mk(76,28);g.setTransform(2,0,0,2,0,0);g.imageSmoothingEnabled=false;FART.env(g,8,X=>FART.sal9(X,0,0,z));return c})();
 const jSmall=(X,g,k,x,y,c)=>{const[w,h]=FART.BX[k];X.g9=g;FART.piece9(X,k,Math.round(x-w*c/2),Math.round(y-h*c/2),c)};
 function jDraw(X,g,A,now,who){const Z=S.Z,t=calm?0:now/1000;
- A(200,()=>{FART.steam(g,56,302,7,24,.45,'#fff6e8',t*.3%1);FART.steam(g,156,300,6,18,.4,'#fff6e8',(t*.35+.3)%1);FART.steam(g,350,298,6,18,.35,'#fff6e8',(t*.35+.6)%1)});
+ A(200,()=>{FART.steam(g,56,302,7,24,.45,'#fff6e8',t*.3%1);FART.steam(g,350,298,6,18,.35,'#fff6e8',(t*.35+.6)%1)});
+ if(Z.tm<JLAST)Z.kg.forEach((e,i)=>{if(i<2&&e.length)A(336,()=>zCook(X,g,e,i,JLX[i],310,38,14,jSal,t,320))});
  if(Z.tm>=JLAST&&Z.jf>=0)A(257.2,()=>{/* one party bento, as long as the table */X.pl('pbx',164,36,82,218,p=>{p(rr(1,3,162,32,4),['#a8281c','#50100c','#e87860'],3);p(rr(1,1,162,31,4),['#c8382a','#6a140e','#ff8c74'],3);p(rr(5,5,154,23,2),['#2c1c24','#140a10','#4a3440'],1,0)});const L=[['rice',0],['sal',3.2],['egg',6.4],['shr',8.6],['roll',10.8],['rice',14],['broc',17.2],['bean',18.4],['sal',10.8,1],['lot',6.4,1],['roll',3.2,1],['pic',17.2,1],['egg',18.4,1]],n=Math.round(L.length*clamp(Z.jf/jGoal(Z),0,1));X.g9=g;for(const[k,x,r]of L.slice(0,n))FART.piece9(X,k,Math.round(88+x*7.3),224+(r?9:0),7);if(Z.jl){glow9(g,164,234,60)}});
  else Z.jb.forEach((b,i)=>A(257.2,()=>{const x=JBX[i];if(b[0]===1){const F=jOrder(Z,b[1]),P=[[3,0],[0,2],[3,2]],L=[],f=F?jFoods(F):b.slice(3).filter(v=>v>0);for(const d of b.slice(3)){const k=FART.FCODE[d],j=f.indexOf(d);if(!d)L.push(['rice',0,0]);else L.push([k,...P[Math.max(0,j)]])}FART.box9(X,x-22,224,6,[]);X.g9=g;for(const[k,a,c]of L)FART.piece9(X,k,x-22+a*6,224+c*6,6)}else if(b[0]===2){FART.wrap9(X,x-1,237,JWR[i])}else{g.globalAlpha=.35;for(const[a,c,w,h]of[[-24,0,48,1],[-24,28,48,1],[-24,0,1,28],[23,0,1,28]])R(g,'#6a3c1c',x+a,222+c,w,h);g.globalAlpha=1}}));
  if(!jEasy(Z))A(Z.jy,()=>{const x=Math.round(Z.jx),y=Math.round(Z.jy);FART.cartP(X,x,y);Z.jw.slice(0,3).forEach((b,i)=>FART.wrap9(X,x+[-18,10,-4][i],y+[-16,-16,-26][i],JWR[int(b[1],0,2)]))});
@@ -24,11 +27,13 @@ const glow9=(g,x,y,r)=>{g.globalAlpha=.25;disc(g,x,y,r,'#ffe880',.4);g.globalAlp
 function jSigns(X,g,now,who){const Z=S.Z,P=jT(Z);if(Z.p!==1||Z.tm>=JLAST)return;
  /* one card right under each window: the colour of its number, one picture for each food, and the time left */
  for(const o of Z.jo){const x=JWN[o[0]],F=jFoods(o),i=int(o[9],0,2),w=F.length*18+8,L=Math.round(x-w/2),u=o[2]/o[3],go=Z.jp===2&&!P.lesson;R(g,'#43230f',L-1,120,w+2,go?29:24);R(g,JCOL[i],L,121,w,go?27:22);R(g,u<.3&&go&&Math.floor(now/250)%2?'#ffd0c0':Z.jp===2?'#fff8e8':'#ece6f0',L+2,123,w-4,go?23:18);F.forEach((d,k)=>FART.ico9(X,FART.FCODE[d],L+13+k*18,132));if(go){R(g,'#c8b494',L+4,142,w-8,3);R(g,u>.5?'#5cb044':u>.28?'#f0a02a':'#e2452f',L+4,142,Math.round((w-8)*u),3)}}
+ /* flip it, or take it off */
+ Z.kg.forEach((e,i)=>{if(i<2&&e.length&&e[0]<3&&e[1]>=KGR[0])zSign(g,X,JLX[i],301,e[1]>KGR[1]+2,'icT',now)});
  if(Z.jp===2&&!P.lesson&&P.stop<900&&Z.jt<13)zSign(g,X,500,128,Z.jt<8,'icK',now)}
 /* the strip under the star bar: which trains come, and a mark under the one that is next or here */
 function jStrip(X,g){FART.stripP(X);const Z=S.Z,i=[4,1,3,2].indexOf(jT(Z).T);for(let k=0;k<3;k++)R(g,'#43230f',245+[10,46,78,120][i]+9+(i===2?5:0)-2+k,65-k*1,5-k*2,1.4)}
 /* the names of the places. The cart and the boxes only when they are in use */
-const jNames=()=>{const X=S.Z,e=jEasy(X),p=X.tm>=JLAST;return[...(p?[]:[['Rice',56,327],['Salmon grill',156,327],['Egg pan',255,327],['Shrimp fryer',349,327],['Vegetables',459,327]]),...(e||p?[]:[['Empty boxes',566,327],['Cart',clamp(X.jx,30,610),X.jy+8]]),['Packing table',205,281],...(p?[]:[['Save food here',478,281]])]};
+const jNames=()=>{const X=S.Z,e=jEasy(X),p=X.tm>=JLAST;return[...(p?[]:[['Rice',56,327],['Salmon',100,327],['Grill',156,335],['Egg pan',255,327],['Shrimp fryer',349,327],['Vegetables',459,327]]),...(e||p?[]:[['Empty boxes',566,327],['Cart',clamp(X.jx,30,610),X.jy+8]]),['Packing table',224,281],...(p?[]:[['Save food here',478,281]])]};
 let jW=null;
 /* the card at the top left: which bento, what to do now, which foods are in, and the three steps. Then the one place that glows */
 function jPaint(X,g,K,{txt,pic,box,F},now){if(X.p!==1)return;const last=X.tm>=JLAST,W=jW,ME=!!S.P[meId],rr0=(x,y,w,h,q,f,o,l=1.2)=>{g.beginPath();g.roundRect(x*K,y*K,w*K,h*K,q*K);if(o){g.lineWidth=l*K;g.strokeStyle=o;g.stroke()}if(f){g.fillStyle=f;g.fill()}},num=(i,x,y,q,on=1)=>{g.beginPath();g.arc(x*K,y*K,(q+1.1)*K,0,7);g.fillStyle='#43230f';g.fill();g.beginPath();g.arc(x*K,y*K,q*K,0,7);g.fillStyle=on?JCOL[i]:'#a89c8c';g.fill();F(q*1.45);g.fillStyle='#ffffff';g.fillText(i+1,x*K,(y+.5)*K)},tick=(x,y)=>{g.beginPath();g.arc(x*K,y*K,4*K,0,7);g.fillStyle='#3a9444';g.fill();g.strokeStyle='#ffffff';g.lineWidth=1.3*K;g.beginPath();g.moveTo((x-2)*K,y*K);g.lineTo((x-.5)*K,(y+1.7)*K);g.lineTo((x+2.2)*K,(y-1.6)*K);g.stroke()};

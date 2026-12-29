@@ -1,21 +1,22 @@
 /* ───────── the kamayan beach on the screen ───────── */
 /* a food from the leaves, as it is, still raw or burnt */
 const KTN={},kTone=(q,w,h,tone)=>KTN[q+tone]??=(()=>{const[c,g]=mk(w*2,h*2);g.setTransform(2,0,0,2,0,0);g.imageSmoothingEnabled=false;FART.env(g,8,X=>X.pl(q,w,h,0,0,()=>{}));if(tone){g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-atop';g.globalAlpha=tone===2?.74:.42;g.fillStyle=tone===2?'#1c1210':q==='zE'?'#5a2c84':'#8ca4b4';g.fillRect(0,0,w*2,h*2)}return c})();
+/* one food on the grill, here and in Japan: cx, cy its middle, pic(0 golden, 1 raw, 2 burnt) */
+function zCook(X,g,e,i,cx,cy,w,h,pic,t,by=cy+13){const tone=e[0]===3?2:e[0]===1?e[1]<KGR[0]-.2?1:0:0,u=e[0]===2?clamp(e[1]/.55,0,1):1,hop=u<1?-20*Math.sin(u*3.14):0,sy=u<1?Math.cos(u*6.283):1,H=Math.max(2,Math.abs(sy)*h),y=cy+hop;
+   /* it flies up, turns over once and lands in the fire with a burst of sparks */
+   g.save();g.translate(cx,y);g.scale(1,sy<0?-1:1);g.drawImage(pic(u<.5?1:tone),Math.round(-w/2),Math.round(-H/2),w,H);g.restore();
+   if(e[0]===2&&e[1]<1.1){const v=e[1]/1.1;for(let k=0;k<12;k++){const a=k*.524+i;g.globalAlpha=1-v;R(g,k%2?'#ffe26a':'#ff9a3c',cx+Math.cos(a)*(8+v*26),cy+Math.sin(a)*(5+v*15)-v*8,2,2)}g.globalAlpha=1;if(u>=1)for(const a of[-12,0,12])FART.firePl(X,cx+a,cy+10,.7)}
+   if(e[0]<3&&e[1]>KGR[0]){const v=.5+.5*Math.sin(t*9);g.globalAlpha=.25+.3*v;for(const a of[-1,1])R(g,'#fff4b0',cx+a*w*.42,cy-8+v*2,2,2);g.globalAlpha=1}
+   /* a small bar shows how far this side is: green is the moment to flip */
+   if(e[0]<3){const W=26,x=cx-13,G=KGR,z=clamp(e[1]/G[2],0,1);R(g,'#43230f',x-1,by,W+2,4.4);R(g,'#e8d8b8',x,by+1,W*G[0]/G[2],2.4);R(g,'#5cc040',x+W*G[0]/G[2],by+1,W*(G[1]-G[0])/G[2],2.4);R(g,'#e2452f',x+W*G[1]/G[2],by+1,W*(1-G[1]/G[2]),2.4);R(g,'#ffffff',x+W*z-1,by-1,2.4,6);R(g,'#43230f',x+W*z-1.6,by-1,.7,6)}
+   FART.steam(g,cx,cy-12,e[0]===3?9:e[1]>KGR[1]?9:5,e[0]===3?28:22,e[0]===3?.6:.4,e[0]===3||e[1]>KGR[1]?'#5a4c54':'#fff6e8',(t*.4+i*.3)%1)}
 /* where the food lies on a table: two rows of up to four, spread evenly. Every kind the group wants shows at least once */
 const kRows=w=>{const n=w.length,m=n<3?n+1:Math.min(4,n),R=[[],[]];for(let k=0;k<m;k++){R[0].push(w[k%n]);R[1].push(w[(k+(n>4?4:n>2?2:1))%n])}return R.map((r,j)=>{const W=r.map(d=>ZLF[d][1]),s=W.reduce((a,b)=>a+b),gap=(162-s)/(r.length+1);let x=5+gap;return r.map((d,i)=>{const X=x+W[i]/2;x+=W[i]+gap;return[d,X,j?47:10]})}).flat()};
 function kDraw(X,g,A,now,who){const Z=S.Z,t=calm?0:now/1000,hold=who.filter(o=>o.h==='l0'),fire=(Z.lc<2||Z.lc===4)&&!Z.lm&&Z.ly<154&&Z.lx<80;
  A(142.2,()=>{FART.steam(g,146,92,7,24,.45,'#fff6e8',t*.3%1);FART.steam(g,209,100,6,18,.4,'#fff6e8',t*.35%1);FART.steam(g,243,100,6,18,.4,'#fff6e8',(t*.35+.4)%1);
   for(let i=0;i<9;i++)R(g,Math.sin(t*9+i*2)>0?'#ff9a3c':'#e2502c',28+i*7,133+(i%2)*2,3,2);if(fire){FART.pigR(X,56,142,Math.round(Z.lr));FART.steam(g,56,96,4,18,.3,'#fff6e8',t*.4%1)}if(Z.lc===2||Z.lc===3)FART.carv8(X,595,142);
   for(let i=0;i<9;i++){g.globalAlpha=.14+.12*Math.sin(t*6+i*1.7);disc(g,288+(i*37)%100,108+(i*13)%14,4,'#ffd060');g.globalAlpha=1}
-  if(Z.tm<FT.last)Z.kg.forEach((e,i)=>{if(!e.length)return;const[q,w,h]=ZLF[KLN[i]],tone=e[0]===3?2:e[0]===1?e[1]<KGR[0]-.2?1:0:0,u=e[0]===2?clamp(e[1]/.55,0,1):1,hop=u<1?-20*Math.sin(u*3.14):0,sy=u<1?Math.cos(u*6.283):1,H=Math.max(2,Math.abs(sy)*h),y=112+hop;
-   /* it flies up, turns over once and lands in the fire with a burst of sparks */
-   g.save();g.translate(KLX[i],y);g.scale(1,sy<0?-1:1);g.drawImage(kTone(q,w,h,u<.5?1:tone),Math.round(-w/2),Math.round(-H/2),w,H);g.restore();
-   if(e[0]===2&&e[1]<1.1){const v=e[1]/1.1;for(let k=0;k<12;k++){const a=k*.524+i;g.globalAlpha=1-v;R(g,k%2?'#ffe26a':'#ff9a3c',KLX[i]+Math.cos(a)*(8+v*26),112+Math.sin(a)*(5+v*15)-v*8,2,2)}g.globalAlpha=1;if(u>=1)for(const a of[-12,0,12])FART.firePl(X,KLX[i]+a,122,.7)}
-   if(e[0]<3&&e[1]>KGR[0]){const v=.5+.5*Math.sin(t*9);g.globalAlpha=.25+.3*v;for(const a of[-1,1])R(g,'#fff4b0',KLX[i]+a*w*.42,104+v*2,2,2);g.globalAlpha=1}
-   /* a small bar shows how far this side is: green is the moment to flip */
-   if(e[0]<3){const W=26,x=KLX[i]-13,G=KGR,z=clamp(e[1]/G[2],0,1);R(g,'#43230f',x-1,125,W+2,4.4);R(g,'#e8d8b8',x,126,W*G[0]/G[2],2.4);R(g,'#5cc040',x+W*G[0]/G[2],126,W*(G[1]-G[0])/G[2],2.4);R(g,'#e2452f',x+W*G[1]/G[2],126,W*(1-G[1]/G[2]),2.4);R(g,'#ffffff',x+W*z-1,124,2.4,6);R(g,'#43230f',x+W*z-1.6,124,.7,6)}
-   FART.steam(g,KLX[i],100,e[0]===3?9:e[1]>KGR[1]?9:5,e[0]===3?28:22,e[0]===3?.6:.4,e[0]===3||e[1]>KGR[1]?'#5a4c54':'#fff6e8',(t*.4+i*.3)%1)});
-  });
+  if(Z.tm<FT.last)Z.kg.forEach((e,i)=>{if(!e.length)return;const[q,w,h]=ZLF[KLN[i]];zCook(X,g,e,i,KLX[i],112,w,h,z=>kTone(q,w,h,z),t)})});
  KX.forEach((cx,k)=>{const P=Z.kt[k],x0=cx-86,y0=214;if(!P)return;const cheer=j=>Z.p===2||zPops.some(p=>p.k<4&&Math.abs(p.x-cx)<60&&now-p.a<1300)||P===2&&!calm&&Math.floor(now/700+j*1.7+k)%5===0?'~':'';
   if(P!==3)[[-58,0],[0,2],[56,4]].forEach(([d,i],j)=>zPut(A,g,0,(i+k*2+Z.kn[k]*3)%5,cx+d,214,cheer(j),0));if(P===2||P===4)[[-58,4],[0,1],[56,3]].forEach(([d,i],j)=>zPut(A,g,0,(i+k+Z.kn[k]*3)%5,cx+d,307,cheer(j+3),3));
   /* the banana leaves. A dashed line shows where the next one goes */
