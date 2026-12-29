@@ -4,13 +4,18 @@ const KTN={},kTone=(q,w,h,tone)=>KTN[q+tone]??=(()=>{const[c,g]=mk(w*2,h*2);g.se
 /* where the food lies on a table: two rows of up to four, spread evenly. Every kind the group wants shows at least once */
 const kRows=w=>{const n=w.length,m=n<3?n+1:Math.min(4,n),R=[[],[]];for(let k=0;k<m;k++){R[0].push(w[k%n]);R[1].push(w[(k+(n>4?4:n>2?2:1))%n])}return R.map((r,j)=>{const W=r.map(d=>ZLF[d][1]),s=W.reduce((a,b)=>a+b),gap=(162-s)/(r.length+1);let x=5+gap;return r.map((d,i)=>{const X=x+W[i]/2;x+=W[i]+gap;return[d,X,j?47:10]})}).flat()};
 function kDraw(X,g,A,now,who){const Z=S.Z,t=calm?0:now/1000,hold=who.filter(o=>o.h==='l0'),fire=(Z.lc<2||Z.lc===4)&&!Z.lm&&Z.ly<154&&Z.lx<80;
- A(142.2,()=>{FART.steam(g,142,96,7,24,.45,'#fff6e8',t*.3%1);FART.steam(g,209,100,6,18,.4,'#fff6e8',t*.35%1);FART.steam(g,243,100,6,18,.4,'#fff6e8',(t*.35+.4)%1);
+ A(142.2,()=>{FART.steam(g,146,92,7,24,.45,'#fff6e8',t*.3%1);FART.steam(g,209,100,6,18,.4,'#fff6e8',t*.35%1);FART.steam(g,243,100,6,18,.4,'#fff6e8',(t*.35+.4)%1);
   for(let i=0;i<9;i++)R(g,Math.sin(t*9+i*2)>0?'#ff9a3c':'#e2502c',28+i*7,133+(i%2)*2,3,2);if(fire){FART.pigR(X,56,142,Math.round(Z.lr));FART.steam(g,56,96,4,18,.3,'#fff6e8',t*.4%1)}if(Z.lc===2||Z.lc===3)FART.carv8(X,595,142);
-  /* the shared fire: grey when it dies, high flames when it is fanned too much */
-  if(Z.kh<.34){g.globalAlpha=clamp((.42-Z.kh)*1.7,0,.62);R(g,'#2a2228',282,104,112,21);g.globalAlpha=1}
-  else for(let i=0;i<7;i++){g.globalAlpha=.14+.12*Math.sin(t*6+i*1.7);disc(g,290+(i*37)%96,108+(i*13)%14,4,'#ffd060');g.globalAlpha=1}
-  if(Z.tm<FT.last)Z.kg.forEach((e,i)=>{if(!e.length)return;const[q,w,h]=ZLF[KLN[i]],tone=e[0]===3?2:e[0]===1&&e[1]<5.6?1:0,hop=e[0]===2&&e[1]<.35?-7*Math.sin(e[1]/.35*3.14):0;g.drawImage(kTone(q,w,h,tone),Math.round(KLX[i]-w/2),Math.round(112-h/2+hop),w,h);FART.steam(g,KLX[i],100,e[0]===3?9:4,e[0]===3?28:18,e[0]===3?.6:.35,e[0]===3?'#5a4c54':'#fff6e8',(t*.4+i*.3)%1)});
-  if(Z.kh>.92)for(let i=0;i<8;i++)FART.firePl(X,288+i*14,120+(i%2)*4,1+((Math.floor(now/110)+i)%3)*.12)});
+  for(let i=0;i<9;i++){g.globalAlpha=.14+.12*Math.sin(t*6+i*1.7);disc(g,288+(i*37)%100,108+(i*13)%14,4,'#ffd060');g.globalAlpha=1}
+  if(Z.tm<FT.last)Z.kg.forEach((e,i)=>{if(!e.length)return;const[q,w,h]=ZLF[KLN[i]],tone=e[0]===3?2:e[0]===1?e[1]<KGR[0]-.2?1:0:0,u=e[0]===2?clamp(e[1]/.55,0,1):1,hop=u<1?-20*Math.sin(u*3.14):0,sy=u<1?Math.cos(u*6.283):1,H=Math.max(2,Math.abs(sy)*h),y=112+hop;
+   /* it flies up, turns over once and lands in the fire with a burst of sparks */
+   g.save();g.translate(KLX[i],y);g.scale(1,sy<0?-1:1);g.drawImage(kTone(q,w,h,u<.5?1:tone),Math.round(-w/2),Math.round(-H/2),w,H);g.restore();
+   if(e[0]===2&&e[1]<1.1){const v=e[1]/1.1;for(let k=0;k<12;k++){const a=k*.524+i;g.globalAlpha=1-v;R(g,k%2?'#ffe26a':'#ff9a3c',KLX[i]+Math.cos(a)*(8+v*26),112+Math.sin(a)*(5+v*15)-v*8,2,2)}g.globalAlpha=1;if(u>=1)for(const a of[-12,0,12])FART.firePl(X,KLX[i]+a,122,.7)}
+   if(e[0]<3&&e[1]>KGR[0]){const v=.5+.5*Math.sin(t*9);g.globalAlpha=.25+.3*v;for(const a of[-1,1])R(g,'#fff4b0',KLX[i]+a*w*.42,104+v*2,2,2);g.globalAlpha=1}
+   /* a small bar shows how far this side is: green is the moment to flip */
+   if(e[0]<3){const W=26,x=KLX[i]-13,G=KGR,z=clamp(e[1]/G[2],0,1);R(g,'#43230f',x-1,125,W+2,4.4);R(g,'#e8d8b8',x,126,W*G[0]/G[2],2.4);R(g,'#5cc040',x+W*G[0]/G[2],126,W*(G[1]-G[0])/G[2],2.4);R(g,'#e2452f',x+W*G[1]/G[2],126,W*(1-G[1]/G[2]),2.4);R(g,'#ffffff',x+W*z-1,124,2.4,6);R(g,'#43230f',x+W*z-1.6,124,.7,6)}
+   FART.steam(g,KLX[i],100,e[0]===3?9:e[1]>KGR[1]?9:5,e[0]===3?28:22,e[0]===3?.6:.4,e[0]===3||e[1]>KGR[1]?'#5a4c54':'#fff6e8',(t*.4+i*.3)%1)});
+  });
  KX.forEach((cx,k)=>{const P=Z.kt[k],x0=cx-86,y0=214;if(!P)return;const cheer=j=>Z.p===2||zPops.some(p=>p.k<4&&Math.abs(p.x-cx)<60&&now-p.a<1300)||P===2&&!calm&&Math.floor(now/700+j*1.7+k)%5===0?'~':'';
   if(P!==3)[[-58,0],[0,2],[56,4]].forEach(([d,i],j)=>zPut(A,g,0,(i+k*2+Z.kn[k]*3)%5,cx+d,214,cheer(j),0));if(P===2||P===4)[[-58,4],[0,1],[56,3]].forEach(([d,i],j)=>zPut(A,g,0,(i+k+Z.kn[k]*3)%5,cx+d,307,cheer(j+3),3));
   /* the banana leaves. A dashed line shows where the next one goes */
@@ -23,14 +28,14 @@ function kDraw(X,g,A,now,who){const Z=S.Z,t=calm?0:now/1000,hold=who.filter(o=>o
  if((Z.lc===1||Z.lc===4)&&!fire){let a=hold[0],b=hold[1];if(Z.lm&&a){if(!b){b={x:clamp(a.x+(a.x>320?-92:92),16,624),y:a.y};zPut(A,g,0,2,Math.round(b.x),Math.round(b.y),'~',0)}A(Math.max(a.y,b.y)+.5,()=>FART.pig8(X,Math.round((a.x+b.x)/2),Math.round(Math.max(a.y,b.y)-21)))}else A(Z.ly-.5,()=>{X.shad(Z.lx,Z.ly,50,.26);FART.pig8(X,Math.round(Z.lx),Math.round(Z.ly-14))})}
  }
 function kSigns(X,g,now,who){const Z=S.Z;if(Z.p!==1)return;const late=Z.tm>=FT.last;
- if(!late){if(Z.kh<.42&&(Z.kg.some(e=>e.length)||Z.kh<.25)||Z.kh>.9)zSign(g,X,280,100,Z.kh>.9||Z.kh<.14,'fan8',now);Z.kg.forEach((e,i)=>{if(e.length&&e[0]<3&&e[1]>=5.8)zSign(g,X,KLX[i]+(i?0:6),104,e[1]>12,'icT',now)})}
+ if(!late){Z.kg.forEach((e,i)=>{if(e.length&&e[0]<3&&e[1]>=KGR[0])zSign(g,X,KLX[i]+(i?0:6),102,e[1]>KGR[1]+2,'icT',now)})}
  KX.forEach((cx,k)=>{const P=Z.kt[k];if(late)return;if(P===3)zSign(g,X,cx,246,0,'icL',now);
   if(P===2){let b=-1,v=.37;for(let i=0;i<3;i++)if(Z.kr[k*3+i]<v&&!(i===1&&Z.ks[1]>1&&Z.ks[0]===k)){v=Z.kr[k*3+i];b=i}if(b>=0)zSign(g,X,cx-48+b*48,244,v<=.02,'icR',now)}
   if(Z.ks[1]===2&&Z.ks[0]===k)zSign(g,X,cx,234,0,'icE',now)});
  /* two people have to hold the lechon: green for each one who does */
  if(Z.ev===3&&!Z.lm&&Z.lc<2&&Z.p===1){const lx=Math.round(clamp(Z.lx,26,614)),ly=Math.round(Z.ly<154&&Z.lx<80?98:Z.ly-42),n=who.filter(o=>o.h==='l0').length;X.pl('pw8',44,28,lx-22,ly-26,p=>{p(poly(18,20,26,20,22,27),['#fff6e0','#b89868','#ffffff'],1);p(rr(1,1,42,22,4),['#fff6e0','#b89868','#ffffff'],2)});FART.who8(X,lx-9,ly-14,n>0?1:0);FART.who8(X,lx+9,ly-14,n>1?1:0)}}
 /* which place glows */
-const kGlow=o=>o.lane>=0?[KLX[o.lane]-18,98,KLX[o.lane]+18,128]:o.fan?ZST[0][3].r:o.tb>=0&&o.id<106?[KX[o.tb]-87,213,KX[o.tb]+87,273]:o.id===57?ZST[0][2].r:o.leaf?[261,313,379,345]:o.carve?[553,104,637,144]:o.id===60?[S.Z.lx-(S.Z.lc?76:50),S.Z.ly-40,S.Z.lx+(S.Z.lc?76:50),S.Z.ly+2]:o.tb>=0?[KX[o.tb]-87,213,KX[o.tb]+87,273]:null;
+const kGlow=o=>o.lane>=0?[KLX[o.lane]-18,98,KLX[o.lane]+18,128]:o.tb>=0&&o.id<106?[KX[o.tb]-87,213,KX[o.tb]+87,273]:o.id===57?ZST[0][2].r:o.leaf?[261,313,379,345]:o.carve?[553,104,637,144]:o.id===60?[S.Z.lx-(S.Z.lc?76:50),S.Z.ly-40,S.Z.lx+(S.Z.lc?76:50),S.Z.ly+2]:o.tb>=0?[KX[o.tb]-87,213,KX[o.tb]+87,273]:null;
 /* the card over a table: what is still missing. A bar for the time */
 function kPaint(X,g,K,{txt,pic,box},now){if(X.p!==1)return;const near=(x,W)=>zName.some(q=>Math.abs(q.x-x)<W/2+9&&q.fy>150&&q.fy-42<176),bar=(x,y,W,u)=>{g.fillStyle='#43230f';g.fillRect((x-W/2)*K,y*K,W*K,3.6*K);g.fillStyle=u>.5?'#5cb044':u>.28?'#f0a02a':'#e2452f';g.fillRect((x-W/2+.7)*K,(y+.6)*K,(W-1.4)*clamp(u,0,1)*K,2.4*K)};
  KX.forEach((cx,k)=>{const P=X.kt[k];if(P!==1&&P!==2||X.tm>=FT.last)return;const M=[];if(P===1&&X.kv[k]<2)M.push(-1);if(P===1&&kLack(k,0,X))M.push(0);for(const d of kWants(k,X))if(kLack(k,d,X))M.push(d);if(!M.length&&P===2)return;const W=Math.max(38,M.length*19+8),sis=X.ks[1]===1&&X.ks[0]===k||kAsks(k,X),x=cx-(sis?16:0),u=P===1?X.kl[k]/X.km[k]:1-X.kb[k]/([22,14,11][S.df]*[1.5,1.1,1][X.n-1]),hot=u<.28;
@@ -46,7 +51,7 @@ function kTip(X,h,H,st){const n=Object.values(S.P).filter(p=>p.h==='l0').length,
  if(H.k==='f'&&H.d===7)return'Quick, before it cools! Bring it to the table';
  if(zRdy(h)&&H.d<7&&!X.kv.some((v,t)=>v>1&&kLack(t,H.d,X))&&X.kt.some((p,t)=>p===1&&X.kv[t]<2))return'The table needs banana leaves first';
  if(zRdy(h))return kWantsNow(H.d,X)?H.d===0?'Pour the rice where the leaf is empty':H.d===8?'Bring it to a guest who asked':'Lay it on a table where it is missing':'Not needed yet. Save it at the bottom left';
- if(X.tm>=FT.last)return X.o.length?'Halo-halo for dessert!':'Dessert is coming';if(kLeaf(X)>0)return'Take banana leaves from the pile below';if(X.kg.some(e=>e.length&&e[0]<3&&e[1]>=5.8))return'The grill needs you: flip it or take it off';if(X.kh<.3&&X.kg.some(e=>e.length))return'The fire is dying. Fan it with F';
+ if(X.tm>=FT.last)return X.o.length?'Halo-halo for dessert!':'Dessert is coming';if(kLeaf(X)>0)return'Take banana leaves from the pile below';if(X.kg.some(e=>e.length&&e[0]<3&&e[1]>=KGR[0]))return'The grill is ready: flip it or take it off';
  if(X.ks[1]===2)return'Mix the sisig at the table with F';if(X.ks[1]===1)return'Sisig! Take the hot plate from the stove';if(X.ev===3&&!X.lm&&X.lc<2)return solo?'The lechon is ready! Lift it with E':'The lechon is ready! Two chefs lift it';if(X.kt.some(p=>p===3)&&X.tm<FT.last)return'A group has left. Clear the table with E';
  const w=X.sp.find(e=>e.length&&kWantsNow(e[1],X));if(w)return zN(w[1])+' waits at the bottom left';
- if(X.lc===2&&X.ev===3){const d=[9,10,11].find(d=>kNeed(d,X)>0);if(d)return'Chop the lechon with F. They want '+['crispy skin','belly','ribs'][d-9]}let b=-1,v=-9;for(let d=0;d<7;d++)if(kNeed(d,X)>0&&kUrge(d,X)>v){v=kUrge(d,X);b=d}if(b>=0)return zN(b)+': start at the '+zS().find(q=>q.k===zD(b).st[0][0]).w.toLowerCase();return X.kt.includes(1)?'Everything is being made. Help your team':'All full. Cook ahead or fan the fire'}
+ if(X.lc===2&&X.ev===3){const d=[9,10,11].find(d=>kNeed(d,X)>0);if(d)return'Chop the lechon with F. They want '+['crispy skin','belly','ribs'][d-9]}let b=-1,v=-9;for(let d=0;d<7;d++)if(kNeed(d,X)>0&&kUrge(d,X)>v){v=kUrge(d,X);b=d}if(b>=0)return zN(b)+': start at the '+zS().find(q=>q.k===zD(b).st[0][0]).w.toLowerCase();return X.kt.includes(1)?'Everything is being made. Help your team':'All full. Cook ahead'}

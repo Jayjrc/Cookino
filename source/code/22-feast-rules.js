@@ -16,7 +16,7 @@ const zOut=A=>{const o={};for(const k in A)o[k]=aR(A[k]);return o};
 const zC=()=>THEMES[S.mx[0]].cu;
 /* the places to work: k name, r how far it reaches, n how many chefs fit, w what the sign says */
 const ZST=[
- [{k:'fire',r:[8,100,104,142],n:1,w:'Roasting fire'},{k:'pot',r:[110,92,174,142],n:1,w:'Rice pot'},{k:'stove',r:[190,94,262,142],n:2,w:'Sisig stove'},{k:'grill',r:[276,96,400,142],n:1,w:'Charcoal grill'},{k:'prep',r:[414,97,554,142],n:3,w:'Prep table'},{k:'halo',r:[402,301,454,356],n:2,w:'Halo-halo'},{k:'carve',r:[552,106,638,142],n:2,w:'Carving table'}],
+ [{k:'fire',r:[8,100,104,142],n:1,w:'Roasting fire'},{k:'pot',r:[112,92,180,142],n:1,w:'Rice pot'},{k:'stove',r:[190,94,262,142],n:2,w:'Sisig stove'},{k:'grill',r:[276,96,400,142],n:1,w:'Charcoal grill'},{k:'prep',r:[414,97,554,142],n:3,w:'Prep table'},{k:'halo',r:[584,304,636,356],n:2,w:'Halo-halo'},{k:'carve',r:[552,106,638,142],n:2,w:'Carving table'}],
  [{k:'coal',r:[22,60,84,102],n:3,w:'Fire pit'},{k:'meat',r:[160,60,280,102],n:3,w:'Meat'},{k:'side',r:[356,60,480,102],n:3,w:'Side dishes'},{k:'mush',r:[556,60,628,102],n:2,w:'Mushrooms'},{k:'prep',r:[154,146,218,170],n:2,w:'Prep table',mid:1},{k:'stove',r:[399,142,487,170],n:2,w:'Clay pot stove'},{k:'jars',r:[4,322,96,350],n:2,w:'Kimchi jars'}],
  [{k:'rice',r:[24,304,88,352],n:1,w:'Rice'},{k:'grill',r:[112,304,200,352],n:2,w:'Salmon grill'},{k:'pan',r:[222,304,288,352],n:2,w:'Egg pan'},{k:'fry',r:[310,304,388,352],n:2,w:'Shrimp fryer'},{k:'veg',r:[410,304,508,352],n:3,w:'Vegetables'},{k:'box',r:[530,304,602,352],n:1,w:'Empty boxes'}]];
 const zS=()=>ZST[zC()],zRect=(s,i)=>{const[a,b,c,d]=s.r;return[a+(c-a)*i/s.n,b,a+(c-a)*(i+1)/s.n,d]};
@@ -78,7 +78,7 @@ function zAct(S,id,st,kd,q){const X=S.Z,p=S.P[id];if(!X||!p||S.ph!=='p')return''
 /* only food that is finished in the kitchen may wait on the three places */
 const zKeep=h=>{const s=zStep(h),q=zH(h);return q.k==='f'&&(zRdy(h)||!!s&&s[0]==='table')&&!(zC()===0&&(q.d===7||q.d===8))};
 /* ───────── the clock and the guests. The host runs this, the others only let the clocks run ───────── */
-const ZGOAL=[[[[75,115,145],[130,200,255],[160,250,320]],[[65,100,130],[105,165,210],[140,220,280]],[[60,95,120],[85,130,165],[105,160,205]]],[[[85,130,165],[105,165,210],[125,195,250]],[[95,145,185],[125,195,250],[160,250,320]],[[95,145,185],[115,180,230],[160,250,325]]],[[[70,110,145],[90,140,180],[110,165,220]],[[75,120,155],[85,130,165],[120,190,245]],[[75,115,150],[75,115,145],[120,190,245]]]],zGoals=()=>ZGOAL[zC()][S.df][S.Z.n-1],zStars=()=>zGoals().filter(g=>S.Z.h>=g).length;
+const ZGOAL=[[[[85,130,165],[135,215,275],[180,280,360]],[[80,130,165],[120,190,240],[160,245,315]],[[80,125,160],[115,175,225],[140,220,280]]],[[[85,130,165],[105,165,210],[125,195,250]],[[95,145,185],[125,195,250],[160,250,320]],[[95,145,185],[115,180,230],[160,250,325]]],[[[70,110,145],[90,140,180],[110,165,220]],[[75,120,155],[85,130,165],[120,190,245]],[[75,115,150],[75,115,145],[120,190,245]]]],zGoals=()=>ZGOAL[zC()][S.df][S.Z.n-1],zStars=()=>zGoals().filter(g=>S.Z.h>=g).length;
 const zCap=X=>X.n+1+(S.df>1&&X.n>1?1:0)+(X.n>1&&X.tm>=FT.rush&&X.tm<FT.last?1:0),zWait=(X,d)=>([125,58,48][S.df]+(zD(d).st.length>1?14:0))*[1.3,1.08,1][X.n-1];
 /* the next dish: a bag with everything on the menu, so nothing comes back too soon */
 const zBag=X=>{const L=[0,1,2,3,4,5,6,7,8].filter(d=>!zD(d).last);const k=X.oi++,r=Math.floor(k/L.length);return[...L].sort((a,b)=>rng(S.sd+r*917+a*31)-rng(S.sd+r*917+b*31))[k%L.length]};
@@ -111,7 +111,7 @@ function zTick(S,dt,host,wAt){const X=S.Z;S.t=600;if(S.ph==='c'){S.cd-=dt;if(S.c
  if(X.t<=0||fin){X.p=2;X.t=0;for(const i in S.P){S.P[i].h='';S.P[i].q=[0,0,0]}}}
 /* ───────── on this player's screen: walking ───────── */
 const ZWK=[[12,148,628,320],[8,103,632,322],[10,176,630,297]];
-const ZWL=[[...KTX().map(x=>[x-86,203,x+86,305]),[402,299,454,360],[259,313,381,360]],
+const ZWL=[[...KTX().map(x=>[x-86,203,x+86,305]),[584,304,640,360]],
  [[152,148,289,169],[397,144,489,169],[106,158,138,172],[304,158,336,172],[502,158,534,172],...ZTB.map(x=>[x-77,219,x+77,306]),[0,182,40,200],[606,180,640,198]],
  [[72,217,252,275],[388,217,568,275]]];
 function KTX(){return[106,320,534]}

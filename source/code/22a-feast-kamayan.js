@@ -2,8 +2,9 @@
    Lay the leaves full before the group sits down. Then all six eat at once, and the team fills the holes. One charcoal grill for everybody.
    kt a table: 0 closed, 1 being laid, 2 eating, 3 has to be cleared, 4 dessert. kl and km the time left. kw which foods this group wants.
    kv how many banana leaves lie on it: food only goes on two leaves.
-   kr the rice, three parts for each table. kf the food, six kinds for each table. kg the grill: fish, shrimp, eggplant, each [side, time, how well]. kh the fire */
-const KX=[106,320,534],KLN=[3,2,4],KLX=[306,345,379];
+   kr the rice, three parts for each table. kf the food, six kinds for each table. kg the grill: fish, shrimp, eggplant, each [side, time, how well]. */
+/* one side is golden after 5 seconds. Up to 9.5 is perfect, after 18 it burns */
+const KGR=[5,9.5,18],KX=[106,320,534],KLN=[3,2,4],KLX=[306,345,379];
 const kOpen=(t,X=S.Z)=>X.tm>=[[0,125,250],[0,60,190],[0,30,110]][X.n-1][t];
 const kWants=(t,X=S.Z)=>[1,2,3,4,5,6].filter(d=>X.kw[t]>>d&1),kAmt=(t,d,X=S.Z)=>X.kf[t*6+d-1];
 /* with one chef everything goes slower. While the lechon is carried it goes slower too */
@@ -30,8 +31,8 @@ const kFull=(t,X)=>X.kv[t]>1&&![0,1,2].some(i=>X.kr[t*3+i]<.5)&&!kWants(t,X).som
 const kLay=(X,id)=>{const L=Object.keys(S.P).filter(i=>S.P[i].h==='l0');if(X.lm){const a=zAt(id),b=L.filter(i=>i!==id).map(zAt)[0];if(a){const m=b||[a[0]+(a[0]>320?-92:92),a[1]];X.lx=clamp((a[0]+m[0])/2,70,570);X.ly=clamp((a[1]+m[1])/2,156,196)}}S.P[id].h='';S.P[id].q=[0,0,0];if(L.length<3)X.lm=0};
 const kTill=[FT.team,FT.last-22];
 function kTick(X,dt,host,at,wAt){const sl=kSlow(X)*dt;
- X.kh=Math.max(0,X.kh-dt/[62,44,38][X.n-1]*[.8,1,1.15][S.df]);
- X.kg.forEach((g,i)=>{if(!g.length||g[0]>2)return;const f=X.kh>.94?2:X.kh>.34?1:X.kh>.08?.45:0;g[1]+=dt*f;if(host&&g[1]>[21,16,13][S.df]){X.kg[i]=[3,0,0];zPay(X,-2,KLX[i],116,5)}});
+ /* the grill works like in Korea: lay it, flip it when it is golden, take it off when the other side is golden. Nothing cooks while a chef is right there with a full mind on it: it only burns after a good while */
+ X.kg.forEach((g,i)=>{if(!g.length||g[0]>2)return;g[1]+=dt*[.85,1,1.12][S.df];if(host&&g[1]>KGR[2]){X.kg[i]=[3,0,0];zPay(X,-2,KLX[i],116,5)}});
  for(let t=0;t<3;t++){const cx=KX[t];if(host&&!X.kt[t]&&kOpen(t,X)&&X.t>110)kNew(X,t);
   if(X.kt[t]===1){X.kl[t]=Math.max(0,X.kl[t]-sl);if(host&&kFull(t,X)){const h=4+(X.kl[t]/X.km[t]>.35?2:0);zPay(X,h,cx,176,3);X.sv++;kSit(X,t)}else if(host&&X.kl[t]<=0){X.lo++;zPay(X,-3,cx,176,4);kSit(X,t)}}
   else if(X.kt[t]===2){X.kl[t]=Math.max(0,X.kl[t]-dt*(X.ev===3&&X.lm?.4:1));for(let i=0;i<3;i++)X.kr[t*3+i]=Math.max(0,X.kr[t*3+i]-sl*(.6+rng(S.sd+t*19+i*7+X.kn[t]*5)*.9)/40);for(let d=1;d<7;d++)X.kf[t*6+d-1]=Math.max(0,X.kf[t*6+d-1]-sl*(.6+rng(S.sd+t*23+d*11+X.kn[t]*3)*.9)/44);
@@ -67,20 +68,19 @@ function kAct(S,X,p,id,ids,bit,st,kd,q,H,hold,drop,f){const h=p.h;
  if(st===30){if(h||X.ks[1]!==1||Object.values(S.P).some(p=>p.h.startsWith('f7')))return'no';X.kc=0;hold(f(7,0),[.9,1,0]);return'take'}
  if(st===31){if(H.d!==7||H.k!=='f'||X.ks[1]!==1)return'no';X.ks=[X.ks[0],2,60];zPay(X,X.kc<16?2:1,KX[X.ks[0]],196);drop();return'put'}
  if(st===32){if(X.ks[1]!==2)return'no';const t=X.ks[0];X.ks=[t,3,13];X.sv++;zPay(X,4+(q>=.75?1:0),KX[t],176,1);return'serve'}
- if(st===40){if(X.kh>.98)return'hot';X.kh=Math.min(1.08,X.kh+.24);return'fan'}
  if(st>40&&st<44){const i=st-41;if(X.kg[i].length)return'no';const d=KLN[i];if(h?!(H.k==='f'&&H.d===d&&H.s===zD(d).st.length-1):d===3||kNeed(d,X)<1&&!kSoon(d,X)&&host)return'no';X.kg[i]=[1,0,h?mark(p.q)||.8:.8];if(h)drop();return'lay'}
- if(st>43&&st<47){const g=X.kg[st-44];if(!g.length||g[0]!==1||g[1]<6&&host)return'no';g[2]=(g[2]+(g[1]<10?1:.6))/2;g[0]=2;g[1]=0;return'flip'}
- if(st>46&&st<50){const i=st-47,g=X.kg[i];if(h||!g.length||g[0]!==2||g[1]<6&&host)return'no';const m=(g[2]+(g[1]<10?1:.6))/2;X.kg[i]=[];hold(f(KLN[i],zD(KLN[i]).st.length),[m,1,bit]);return'take'}
+ if(st>43&&st<47){const g=X.kg[st-44];if(!g.length||g[0]!==1||g[1]<KGR[0]-.3&&host)return'no';const ok=g[1]<KGR[1];g[2]=(g[2]+(ok?1:.6))/2;g[0]=2;g[1]=0;if(ok)zPay(X,1,KLX[st-44],96,9);return ok?'perfect':'flip'}
+ if(st>46&&st<50){const i=st-47,g=X.kg[i];if(h||!g.length||g[0]!==2||g[1]<KGR[0]-.3&&host)return'no';const m=(g[2]+(g[1]<KGR[1]?1:.6))/2;X.kg[i]=[];hold(f(KLN[i],zD(KLN[i]).st.length),[m,1,bit]);return'take'}
  if(st>49&&st<53){if(X.kg[st-50][0]!==3)return'no';X.kg[st-50]=[];return'out'}
  return'no'}
 /* everything in reach at the beach */
 function kSpots(X,h,H,step,rdy,add,work,take){const late=X.tm>=FT.last,G0=ZST[0][3].r;
- /* the grill: fan, lay, flip, take */
+ /* the grill: lay, flip, take */
  if(!late&&H.k!=='l'){KLN.forEach((d,i)=>{const g=X.kg[i],r=[KLX[i]-17,118,KLX[i]+17,142],at=[KLX[i],104],nm=zLow(d);
    if(!g.length){if(h?H.k==='f'&&H.d===d&&step&&step[0]==='grill':d!==3&&(kNeed(d,X)>0||kSoon(d,X))){const now=!!h||kNeed(d,X)>0;add(50+i,h?[G0[0],118,G0[2],142]:r,'e','Lay the '+nm.replace('grilled ','')+' on the grill',()=>{if(send(41+i,29)==='lay')sfx('sizzle',.4);else zGone()},{on:1,gl:1,first:h?1:.3,lane:i,at:h?null:[KLX[i],92],dish2:h?-1:d,bp:h?12:now?6.6+kUrge(d,X):3})}return}
    if(g[0]===3)add(53+i,r,'f','Scrape off the burnt '+nm.replace('grilled ',''),()=>{send(50+i,29);sfx('whoosh',.3)},{on:1,gl:1,first:1.4,lane:i,bp:h?0:9});
-   else if(g[1]>=5.8){if(g[0]===1)add(53+i,r,'f','Flip the '+nm.replace('grilled ',''),()=>{if(send(44+i,29)==='flip'){sfx('sizzle',.4);sfx('correct',.3)}},{on:1,gl:1,first:1.4,lane:i,bp:11});else if(!h)add(50+i,r,'e','Take the '+nm,()=>{if(send(47+i,29)==='take')sfx('ingredient_pop')},{on:1,gl:1,first:1.4,lane:i,bp:11.5});else add(50+i,r,'e','Free your hands to take the '+nm,()=>aNo('Free your hands first. Leave the food on a leaf'),{on:0})}});
-  const low=X.kh<.42;add(56,G0,'f',X.kh>.9?'The fire is too hot! Do not fan':'Fan the fire',()=>{const r=send(40,29);if(r==='fan')sfx('whoosh',.4);if(r==='hot')aNo('The fire is too hot already');aHit=1},{on:X.kh<.88,gl:low,first:low?.7:0,fan:1,bp:low&&X.kg.some(g=>g.length)?10.5:X.kh<.25?6:0})}
+   else if(g[1]>=KGR[0]){if(g[0]===1)add(53+i,r,'f','Flip the '+nm.replace('grilled ',''),()=>{const q=send(44+i,29);if(q==='flip'||q==='perfect'){sfx('sizzle',.7);sfx('whoosh',.35);if(q==='perfect')sfx('correct',.5);aHit=1}},{on:1,gl:1,first:1.4,lane:i,bp:11});else if(!h)add(50+i,r,'e','Take the '+nm,()=>{if(send(47+i,29)==='take')sfx('ingredient_pop')},{on:1,gl:1,first:1.4,lane:i,bp:11.5});else add(50+i,r,'e','Free your hands to take the '+nm,()=>aNo('Free your hands first. Leave the food on a leaf'),{on:0})}});
+  }
  KX.forEach((cx,t)=>{const r=[cx-84,213,cx+84,295],P=X.kt[t];if(!P)return;
   if(P===3&&!late){if(!h)add(100+t,r,'e','Clear the table for the next group',()=>{if(send(6+t,29)==='clear')sfx('correct',.4)},{on:1,gl:1,first:.6,tb:t,bp:8.6});return}
   if(P===1&&!late&&H.k==='g')add(100+t,r,'e',X.kv[t]>1?'This table has its leaves':'Lay the leaf on table '+(t+1),()=>{if(X.kv[t]>1)return aNo('This table has its leaves');if(send(61+t,29)==='leaf')sfx('ingredient_pop')},{on:X.kv[t]<2,gl:X.kv[t]<2,first:.8,tb:t,bp:X.kv[t]<2?12.5+X.kv[t]:0});
