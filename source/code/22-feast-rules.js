@@ -1,13 +1,13 @@
 /* ===== Feast: one team, no rivals, cook and serve at the same time (Jay, Dec 27 and 28) =====
    This part: what all three places share, and the whole of Korea. The Philippines is in 22a, Japan in 22b.
    S.Z is the whole game, like S.A in Adventure. The host decides and everyone follows. The stage is 640 by 360.
-   In somebody's hands: f, then the dish, then how many stations are done, then the portions. k hot charcoal, b side dishes, l the lechon, e empty boxes, w a wrapped bento and its foods, c the cart */
+   In somebody's hands: f, then the dish, then how many stations are done, then the portions. k hot charcoal, b side dishes, l the lechon, e empty boxes, @ a wrapped bento, its number and its foods, g banana leaves, c the cart */
 const FEA=()=>!!S&&S.gm===6&&!!S.Z;
 const FLEN=420,FT={two:135,team:240,rush:285,last:375};
 const zNew=()=>({p:0,t:12,tm:0,n:1,h:0,sv:0,lo:0,fi:0,ev:0,et:0,z:[],zn:0,o:[],nx:[],oi:0,ot:3,rd:{},sp:[[],[],[]],
  co:[0,0,0],gr:[[],[],[],[],[],[]],sb:[3,3,3,3,3,3,3,3,3],tb:[[],[],[]],se:[0,0,0],
- kt:[0,0,0],kl:[0,0,0],km:[1,1,1],kn:[0,0,0],kw:[0,0,0],kr:Array(9).fill(0),kf:Array(18).fill(0),kb:[0,0,0],kj:[0,0,0],kg:[[],[],[]],kh:.7,ks:[0,0,0],kz:0,kc:0,kp:[0,0,0],ko:[0,0,0],lr:0,lc:0,lm:0,lx:56,ly:152,
- ji:0,jp:0,jt:9,jo:[],jb:[[1,0,0],[1,0,0],[1,0,0]],jw:[],jx:570,jy:208,jf:0,js:0,jl:0});
+ kt:[0,0,0],kv:[0,0,0],kl:[0,0,0],km:[1,1,1],kn:[0,0,0],kw:[0,0,0],kr:Array(9).fill(0),kf:Array(18).fill(0),kb:[0,0,0],kj:[0,0,0],kg:[[],[],[]],kh:.7,ks:[0,0,0],kz:0,kc:0,kp:[0,0,0],ko:[0,0,0],lr:0,lc:0,lm:0,lx:56,ly:152,
+ ji:0,jp:0,jt:9,jo:[],jb:[[1,0,0],[1,0,0],[1,0,0]],jq:0,jz:[-1,-1,-1],jw:[],jx:570,jy:208,jf:0,js:0,jl:0});
 const zNum=v=>typeof v==='number'&&isFinite(v)?clamp(v,-999,99999):0,zDeep=(v,d=0)=>Array.isArray(v)?d>2?0:v.slice(0,18).map(e=>zDeep(e,d+1)):zNum(v);
 const ZDEEP=/^(sp|gr|tb|o|z|nx|kg|jo|jb|jw)$/,ZOPEN=/^(o|z|nx|jo|jw)$/;
 const zIn=x=>{const A=zNew();if(!x||typeof x!=='object')return A;for(const k in A){const w=A[k],v=x[k];if(v===undefined)continue;if(typeof w==='number')A[k]=zNum(v);else if(Array.isArray(w)&&Array.isArray(v)){const q=zDeep(v),deep=ZDEEP.test(k);A[k]=(deep?q.map(e=>Array.isArray(e)?e:[]):q.map(e=>Array.isArray(e)?0:e));if(!ZOPEN.test(k)){A[k]=A[k].slice(0,w.length);while(A[k].length<w.length)A[k].push(deep?[]:0)}}}
@@ -16,18 +16,18 @@ const zOut=A=>{const o={};for(const k in A)o[k]=aR(A[k]);return o};
 const zC=()=>THEMES[S.mx[0]].cu;
 /* the places to work: k name, r how far it reaches, n how many chefs fit, w what the sign says */
 const ZST=[
- [{k:'fire',r:[8,100,104,142],n:1,w:'Roasting fire'},{k:'pot',r:[110,92,174,142],n:1,w:'Rice pot'},{k:'stove',r:[190,94,262,142],n:2,w:'Sisig stove'},{k:'grill',r:[276,96,400,142],n:1,w:'Charcoal grill'},{k:'prep',r:[414,97,554,142],n:3,w:'Prep table'},{k:'halo',r:[570,87,622,142],n:2,w:'Halo-halo'}],
+ [{k:'fire',r:[8,100,104,142],n:1,w:'Roasting fire'},{k:'pot',r:[110,92,174,142],n:1,w:'Rice pot'},{k:'stove',r:[190,94,262,142],n:2,w:'Sisig stove'},{k:'grill',r:[276,96,400,142],n:1,w:'Charcoal grill'},{k:'prep',r:[414,97,554,142],n:3,w:'Prep table'},{k:'halo',r:[402,301,454,356],n:2,w:'Halo-halo'},{k:'carve',r:[552,106,638,142],n:2,w:'Carving table'}],
  [{k:'coal',r:[22,60,84,102],n:3,w:'Fire pit'},{k:'meat',r:[160,60,280,102],n:3,w:'Meat'},{k:'side',r:[356,60,480,102],n:3,w:'Side dishes'},{k:'mush',r:[556,60,628,102],n:2,w:'Mushrooms'},{k:'prep',r:[154,146,218,170],n:2,w:'Prep table',mid:1},{k:'stove',r:[399,142,487,170],n:2,w:'Clay pot stove'},{k:'jars',r:[4,322,96,350],n:2,w:'Kimchi jars'}],
  [{k:'rice',r:[24,304,88,352],n:1,w:'Rice'},{k:'grill',r:[112,304,200,352],n:2,w:'Salmon grill'},{k:'pan',r:[222,304,288,352],n:2,w:'Egg pan'},{k:'fry',r:[310,304,388,352],n:2,w:'Shrimp fryer'},{k:'veg',r:[410,304,508,352],n:3,w:'Vegetables'},{k:'box',r:[530,304,602,352],n:1,w:'Empty boxes'}]];
 const zS=()=>ZST[zC()],zRect=(s,i)=>{const[a,b,c,d]=s.r;return[a+(c-a)*i/s.n,b,a+(c-a)*(i+1)/s.n,d]};
 /* the menu. n the picture, l the name, st the way through the kitchen: a place, and the short jobs done there. last: the finale. raw: what it looks like on the way */
 const ZD=[
- [{n:'Garlic rice',st:[['pot',['pgar','pric']]],raw:['#fff4d8','#e0a040']},{n:'Lumpia',st:[['prep',['lu0','lu2']],['stove',['pfry']]],raw:['#f8e4bc','#c8785a']},{n:'Grilled shrimp',st:[['grill',[]]],raw:['#a8b0b0','#e0ece8']},{n:'Grilled fish',st:[['prep',['pstf']],['grill',[]]],raw:['#a8b8c8','#e2452f']},{n:'Grilled eggplant',st:[['grill',[]]],raw:['#6a3c88','#6a7c38']},{n:'Salted egg and tomato',st:[['prep',['ptom','pegg','pmix']]],raw:['#e84428','#ffffff']},{n:'Mango',st:[['prep',['pman','psco','popn']]],raw:['#ffc83c','#f0a02c']},{n:'Sisig',st:[],raw:['#b0683a','#ffb02c']},{n:'Halo-halo',last:1,st:[['halo',['hbea','hice','htop']]],raw:['#d8f0fc','#6c3ca4']}],
+ [{n:'Garlic rice',st:[['pot',['pgar','pric']]],raw:['#fff4d8','#e0a040']},{n:'Lumpia',st:[['prep',['lu0','lu2']],['stove',['pfry']]],raw:['#f8e4bc','#c8785a']},{n:'Grilled shrimp',st:[['grill',[]]],raw:['#a8b0b0','#e0ece8']},{n:'Grilled fish',st:[['prep',['pstf']],['grill',[]]],raw:['#a8b8c8','#e2452f']},{n:'Grilled eggplant',st:[['grill',[]]],raw:['#6a3c88','#6a7c38']},{n:'Salted egg and tomato',st:[['prep',['ptom','pegg','pmix']]],raw:['#e84428','#ffffff']},{n:'Mango',st:[['prep',['pman','psco','popn']]],raw:['#ffc83c','#f0a02c']},{n:'Sisig',st:[],raw:['#b0683a','#ffb02c']},{n:'Halo-halo',last:1,st:[['halo',['hbea','hice','htop']]],raw:['#d8f0fc','#6c3ca4']},{n:'skin',l:'Crispy skin',st:[['carve',['plec']]],raw:['#b84a1c','#ffa850']},{n:'belly',l:'Lechon belly',st:[['carve',['plec']]],raw:['#f4e0c8','#d8842c']},{n:'ribs',l:'Lechon ribs',st:[['carve',['plec']]],raw:['#a8441c','#fff4e0']}],
  [{n:'Pork belly',st:[['meat',[]],['table',['scis']]],g:[7,15,22],raw:['#f08c88','#ffc8c4']},{n:'Short ribs',st:[['meat',[]],['table',[]]],g:[5.5,11,16],raw:['#c04a44','#f8ecd8']},{n:'Mushrooms and garlic',st:[['mush',[]],['prep',['kmus']],['table',[]]],g:[7,15,22],raw:['#fbecc8','#a86c3c']},{n:'Kimchi',st:[['jars',['kjar']],['prep',['kcut']]],raw:['#e0481c','#ffb878']},{n:'Scallion salad',st:[['prep',['kscl','ktos']]],raw:['#6cb838','#fff8e4']},{n:'Steamed egg',st:[['prep',['kwhi']],['stove',['kpuf']]],raw:['#ffd860','#fff4a8']},{n:'Kimchi jjigae',l:'Kimchi stew',st:[['prep',['kprk']],['stove',['kstw','ktof']]],raw:['#e0481c','#f0a090']},{n:'Kimchi fried rice',last:1,st:[['table',['krc','kfry','kegg']]],raw:['#fff6e8','#e8743c']},{n:'Boricha',l:'Barley tea',st:[['stove',['ktea','kpou']]],raw:['#b8742c','#e8b878']}],
 
  [{n:'rice',l:'Rice',st:[['rice',['jric']]],raw:['#fffaf4','#d8341c']},{n:'sal',l:'Salmon',st:[['grill',['jsam']]],raw:['#ff9058','#ffe0c8']},{n:'egg',l:'Rolled egg',st:[['pan',['eggcrack','eggsheet']]],raw:['#ffd84f','#fff6b0']},{n:'shr',l:'Fried shrimp',st:[['fry',['jtem']]],raw:['#f0a840','#f0562c']},{n:'roll',l:'Rolls',st:[['veg',['jrol','jsix']]],raw:['#2c4438','#fffaf4']},{n:'broc',l:'Broccoli',st:[['veg',[]]],raw:['#5cb03c','#b8f080']},{n:'pic',l:'Pickles',st:[['veg',[]]],raw:['#f07ca8','#ffd0e4']},{n:'bean',l:'Beans',st:[['veg',[]]],raw:['#74c048','#ccf49c']},{n:'lot',l:'Lotus root',st:[['veg',[]]],raw:['#e8d0a0','#fff6dc']}]];
-const zD=d=>ZD[zC()][int(d,0,8)],zN=d=>zD(d).l||zD(d).n,zLow=d=>zN(d).replace(/^[A-Z]/,c=>c.toLowerCase()),zFin=()=>ZD[zC()].findIndex(d=>d.last);
-const zH=h=>({k:h[0]||'',d:int(+h[1]||0,0,8),s:int(+h[2]||0,0,5),u:int(+h[3]||0,0,3)}),zRdy=h=>{const q=zH(h);return q.k==='f'&&q.s>=zD(q.d).st.length},zStep=h=>{const q=zH(h);return q.k==='f'?zD(q.d).st[q.s]||null:null};
+const zD=d=>ZD[zC()][int(d,0,ZD[zC()].length-1)],zN=d=>zD(d).l||zD(d).n,zLow=d=>zN(d).replace(/^[A-Z]/,c=>c.toLowerCase()),zFin=()=>ZD[zC()].findIndex(d=>d.last);
+const zH=h=>({k:h[0]||'',d:int(parseInt(h[1],36)||0,0,11),s:int(+h[2]||0,0,5),u:int(+h[3]||0,0,3)}),zRdy=h=>{const q=zH(h);return q.k==='f'&&q.s>=zD(q.d).st.length},zStep=h=>{const q=zH(h);return q.k==='f'?zD(q.d).st[q.s]||null:null};
 /* ───────── where the guests sit in Korea: two at each table who ask ───────── */
 const ZTB=[122,320,518];
 const zBub=s=>zC()===0?[KX[int(s/3|0,0,2)]+[-58,0,56][s%3],174]:[[62,172],[214,238],[370,172],[412,238],[578,172],[612,238]][s]||[320,180];
@@ -35,9 +35,9 @@ const zAct1=(t=S.Z.tm)=>[0,1,2,3,4,5].filter(s=>t>=[0,FT.two,195][s>>1]);
 const zOpen=(t,X=S.Z)=>X.tm>=[0,FT.two,195][t];
 /* ───────── what the kitchen still needs ───────── */
 const zFly=(d,X=S.Z)=>{let n=0;for(const i in S.P){const q=zH(S.P[i].h);if(q.k==='f'&&q.d===d)n++}for(const s of X.sp)if(s.length&&s[0]===1&&s[1]===d)n++;if(zC()===1)for(const g of X.gr)if(g.length&&g[0]===d+1&&g[1]<4)n++;if(zC()===0)X.kg.forEach((g,i)=>{if(g.length&&g[0]<3&&[3,2,4][i]===d)n++});return n};
-const zNeed=(d,X=S.Z)=>{const C=zC();return C===0&&d<8?kNeed(d,X):C===2?jNeed(d,X):X.o.filter(o=>o[1]===d).length-zFly(d,X)};
+const zNeed=(d,X=S.Z)=>{const C=zC();return C===0&&d!==8?kNeed(d,X):C===2?jNeed(d,X):X.o.filter(o=>o[1]===d).length-zFly(d,X)};
 /* the three places to leave food. X.nx holds who asks next in Korea: [seat, dish] */
-const ZSP=[[[282,334],[320,334],[358,334]],[[229,138],[253,138],[277,138]],[[422,236],[478,236],[534,236]]],zSoon=()=>S.Z.nx.filter(e=>Array.isArray(e)&&e.length>1),zSoonD=d=>zSoon().some(e=>e[1]===d);
+const ZSP=[[[132,333],[170,333],[208,333]],[[229,138],[253,138],[277,138]],[[422,236],[478,236],[534,236]]],zSoon=()=>S.Z.nx.filter(e=>Array.isArray(e)&&e.length>1),zSoonD=d=>zSoon().some(e=>e[1]===d);
 const zAsk=(d,X=S.Z)=>X.o.filter(o=>o[1]===d).length,zEarly=(X=S.Z)=>{let n=0;for(let d=0;d<9;d++)n+=Math.max(0,zFly(d,X)-zAsk(d,X));return n};
 /* may this dish be started before a guest asks: a cloud shows it, it can be finished in the kitchen, and there is a place left for it */
 const zAhead=(d,X=S.Z)=>{const C=zC();return C===0?kSoon(d,X):C===2?false:!zD(d).st.some(q=>q[0]==='table')&&zD(d).st.length>0&&zAsk(d,X)+X.nx.filter(e=>e[1]===d).length>zFly(d,X)&&zEarly(X)<3};
@@ -51,15 +51,15 @@ const zLast=X=>X.t<62;
 /* where a chef stands. Only the host asks */
 const zAt=id=>{const o=peers().find(o=>o.id===id);return!o?null:o.me?[me.x,me.y]:[num(o.p.x,0,960),num(o.p.y,0,540)]};
 /* ───────── what a chef does. kd says what, st where, q how well ───────── */
-function zAct(S,id,st,kd,q){const X=S.Z,p=S.P[id];if(!X||!p||S.ph!=='p')return'';const ids=Object.keys(S.P).sort(),bit=1<<Math.max(0,ids.indexOf(id)),h=p.h,H=zH(h),C=zC(),hold=(i,m)=>{p.h=i;if(m)p.q=m},drop=()=>{p.h='';p.q=[0,0,0]},f=(d,s,u='')=>'f'+d+s+u,more=()=>mix(p.q,[clamp(num(q,0,1,.5),0,1),1,bit]);
+function zAct(S,id,st,kd,q){const X=S.Z,p=S.P[id];if(!X||!p||S.ph!=='p')return'';const ids=Object.keys(S.P).sort(),bit=1<<Math.max(0,ids.indexOf(id)),h=p.h,H=zH(h),C=zC(),hold=(i,m)=>{p.h=i;if(m)p.q=m},drop=()=>{p.h='';p.q=[0,0,0]},f=(d,s,u='')=>'f'+d.toString(36)+s+u,more=()=>mix(p.q,[clamp(num(q,0,1,.5),0,1),1,bit]);
  if(kd===30){if(X.p===0){X.rd[id]=1;return'ok'}return''}
  if(X.p!==1)return'';
- if(kd===20){const d=int(st,0,8);if(h)return'full';if(zNeed(d)<1&&!zAhead(d)&&host)return'none';const z=!zD(d).st[0]||!zD(d).st[0][1].length;hold(f(d,z?1:0,z&&C===2?jPort(d,X):''),[z?.9:0,z?1:0,0]);return'take'}
+ if(kd===20){const d=int(st,0,11);if(h)return'full';if(zNeed(d)<1&&!zAhead(d)&&host)return'none';const z=!zD(d).st[0]||!zD(d).st[0][1].length;hold(f(d,z?1:0,z&&C===2?jPort(d,X):''),[z?.9:0,z?1:0,0]);return'take'}
  if(kd===21){const s=zStep(h);if(!s||s[0]==='table')return'no';const n=H.s+1,fin=n>=zD(H.d).st.length;hold(f(H.d,n,fin?C===0&&H.d===0?3:C===2?jPort(H.d,X):'':''),more());return'done'}
  /* the three places: E puts down, E picks up */
  if(kd===22){const i=int(st,0,2);if(X.sp[i].length||!zKeep(h))return'no';X.sp[i]=[1,H.d,H.s,H.u,...p.q];drop();return'put'}
  if(kd===23){const i=int(st,0,2),s=X.sp[i];if(!s.length||h)return'no';X.sp[i]=[];hold(f(s[1],s[2],s[3]||''),[s[4]||0,s[5]||0,s[6]||0]);return'take'}
- if(kd===31){if(st===99){if(!h)return'no';if(H.k==='l'){kLay(X,id);return'put'}if(H.k==='e')return drop(),'put';drop();return'put'}
+ if(kd===31){if(st===99){if(!h)return'no';if(H.k==='l'){kLay(X,id);return'put'}if(H.k==='@')jLost(X,h);drop();return'put'}
   const o=S.P[ids[st]];if(!o||o===p||o.h||!h||'lc'.includes(H.k))return'no';o.h=h;o.q=[...p.q];drop();return'throw'}
  if(C===0)return kAct(S,X,p,id,ids,bit,st,kd,q,H,hold,drop,f);if(C===2)return jAct(S,X,p,id,bit,st,kd,q,H,hold,drop);
  if(kd===24){if(!zRdy(h))return'no';const t=int(st,0,2),d=H.d;
@@ -78,7 +78,7 @@ function zAct(S,id,st,kd,q){const X=S.Z,p=S.P[id];if(!X||!p||S.ph!=='p')return''
 /* only food that is finished in the kitchen may wait on the three places */
 const zKeep=h=>{const s=zStep(h),q=zH(h);return q.k==='f'&&(zRdy(h)||!!s&&s[0]==='table')&&!(zC()===0&&(q.d===7||q.d===8))};
 /* ───────── the clock and the guests. The host runs this, the others only let the clocks run ───────── */
-const ZGOAL=[[[[90,135,175],[140,220,280],[175,275,350]],[[80,120,155],[125,195,250],[155,240,310]],[[60,90,120],[95,145,185],[125,195,250]]],[[[85,130,165],[105,165,210],[125,195,250]],[[95,145,185],[125,195,250],[160,250,320]],[[95,145,185],[115,180,230],[160,250,325]]],[[[75,115,150],[90,145,185],[115,185,235]],[[70,110,145],[75,120,155],[90,140,180]],[[65,105,130],[55,85,110],[70,105,140]]]],zGoals=()=>ZGOAL[zC()][S.df][S.Z.n-1],zStars=()=>zGoals().filter(g=>S.Z.h>=g).length;
+const ZGOAL=[[[[75,115,145],[130,200,255],[160,250,320]],[[65,100,130],[105,165,210],[140,220,280]],[[60,95,120],[85,130,165],[105,160,205]]],[[[85,130,165],[105,165,210],[125,195,250]],[[95,145,185],[125,195,250],[160,250,320]],[[95,145,185],[115,180,230],[160,250,325]]],[[[70,110,145],[90,140,180],[110,165,220]],[[75,120,155],[85,130,165],[120,190,245]],[[75,115,150],[75,115,145],[120,190,245]]]],zGoals=()=>ZGOAL[zC()][S.df][S.Z.n-1],zStars=()=>zGoals().filter(g=>S.Z.h>=g).length;
 const zCap=X=>X.n+1+(S.df>1&&X.n>1?1:0)+(X.n>1&&X.tm>=FT.rush&&X.tm<FT.last?1:0),zWait=(X,d)=>([125,58,48][S.df]+(zD(d).st.length>1?14:0))*[1.3,1.08,1][X.n-1];
 /* the next dish: a bag with everything on the menu, so nothing comes back too soon */
 const zBag=X=>{const L=[0,1,2,3,4,5,6,7,8].filter(d=>!zD(d).last);const k=X.oi++,r=Math.floor(k/L.length);return[...L].sort((a,b)=>rng(S.sd+r*917+a*31)-rng(S.sd+r*917+b*31))[k%L.length]};
@@ -111,15 +111,15 @@ function zTick(S,dt,host,wAt){const X=S.Z;S.t=600;if(S.ph==='c'){S.cd-=dt;if(S.c
  if(X.t<=0||fin){X.p=2;X.t=0;for(const i in S.P){S.P[i].h='';S.P[i].q=[0,0,0]}}}
 /* ───────── on this player's screen: walking ───────── */
 const ZWK=[[12,148,628,320],[8,103,632,322],[10,176,630,297]];
-const ZWL=[KTX().map(x=>[x-86,203,x+86,305]),
+const ZWL=[[...KTX().map(x=>[x-86,203,x+86,305]),[402,299,454,360],[259,313,381,360]],
  [[152,148,289,169],[397,144,489,169],[106,158,138,172],[304,158,336,172],[502,158,534,172],...ZTB.map(x=>[x-77,219,x+77,306]),[0,182,40,200],[606,180,640,198]],
  [[72,217,252,275],[388,217,568,275]]];
 function KTX(){return[106,320,534]}
 const zOpenAt=(x,y,C=zC())=>{const b=ZWK[C];if(x<b[0]||x>b[2]||y<b[1]||y>b[3])return false;return!ZWL[C].some(r=>x>r[0]-6&&x<r[2]+6&&y>r[1]&&y<r[3]+2)};
-const zHome=i=>[[[213,196],[427,196],[320,198]],[[220,130],[360,130],[320,190]],[[320,232],[290,250],[350,250]]][zC()][i%3];
+const zHome=i=>[[[213,196],[427,196],[320,198]],[[220,130],[360,130],[320,190]],[[270,232],[368,232],[270,285]]][zC()][i%3];
 /* the lechon needs two. They stay close to each other: nobody can run ahead */
 const zMate=()=>{for(const o of peers())if(o.id!==meId&&S.P[o.id]?.h==='l0')return[num(o.p.x,0,960),num(o.p.y,0,540)];return null};
-const zTied=(x,y)=>{const h=aHand2(),X=S.Z;if(h==='c')return x>56&&y<209;if(h!=='l')return true;if(!X.lm)return false;const b=zMate();if(!b)return Object.keys(S.P).length<2&&y<196;const d=Math.hypot(x-b[0],y-b[1]),d0=Math.hypot(me.x-b[0],me.y-b[1]);return y<200&&(d<=82||d<d0)&&(d>=57||d>d0)};
+const zTied=(x,y)=>{const h=aHand2(),X=S.Z;if(h==='c')return x>56&&y<209;if(h!=='l')return true;if(!X.lm)return false;const b=zMate();if(!b)return Object.keys(S.P).length<2&&y<196;const d=Math.hypot(x-b[0],y-b[1]),d0=Math.hypot(me.x-b[0],me.y-b[1]);return y<200&&(d<=108||d<d0)&&(d>=84||d>d0)};
 function zMove(dt){const X=S.Z;me.m=0;if(X.p!==1||G||!S.P[meId])return;const k=(...a)=>a.some(q=>keys.has(q));let x=(k('d','arrowright')?1:0)-(k('a','arrowleft')?1:0)+stick.x,y=(k('s','arrowdown')?1:0)-(k('w','arrowup')?1:0)+stick.y;const l=Math.hypot(x,y);dashCd-=dt;dash-=dt;
  if(!zOpenAt(me.x,me.y)){let b=1e9,t=null;for(let j=ZWK[zC()][1];j<=ZWK[zC()][3];j+=4)for(let i=ZWK[zC()][0];i<=ZWK[zC()][2];i+=4)if(zOpenAt(i,j)){const d=Math.hypot(i-me.x,j-me.y);if(d<b){b=d;t=[i,j]}}if(t)[me.x,me.y]=t}
  if(l<=.2)return;if(l>1){x/=l;y/=l}me.m=1;me.d=Math.abs(x)>Math.abs(y)*1.05?x<0?1:2:y<0?3:0;const v=(dash>0?240:118)*zWalk()*dt,n=Math.max(1,Math.ceil(v/2));
@@ -131,7 +131,7 @@ const zBusy=n=>peers().find(o=>!o.me&&S.P[o.id]&&o.p.w===n),zGone=()=>aNo('Nobod
 /* everything in reach. f and e: what the two keys do here. gl: it glows. bp: how much an NPC wants it */
 function zSpots(){const X=S.Z,C=zC(),h=aHand(),H=zH(h),L=[],ST=zS(),step=zStep(h),rdy=zRdy(h),add=(id,r,k,tx,go,o)=>L.push({id,r,k,tx,go,...o});if(X.p!==1)return L;
  const work=(id,jobs,cb,pk,wt)=>{const w=zBusy(id);if(w)return aNo(short(w)+' is working here');zJob(jobs,cb,pk,wt)},take=(d)=>{const r=send(d,20);if(r==='none')zGone();return r==='take'},say=j=>FART.JOBN[j]||HGS[j]||'';
- ST.forEach((s,si)=>{if(C===0&&/grill|fire/.test(s.k)||s.k==='box'||C===2&&X.jf>=0&&X.tm>=JLAST)return;for(let i=0;i<s.n;i++){const id=10+si*4+i,r=zRect(s,i),up=[(r[0]+r[2])/2,s.r[1]-8],busy=!!zBusy(id);
+ ST.forEach((s,si)=>{if(C===0&&(/grill|fire/.test(s.k)||s.k==='carve'&&X.lc!==2)||s.k==='box'||C===2&&X.tm>=JLAST)return;for(let i=0;i<s.n;i++){const id=10+si*4+i,r=zRect(s,i),up=[(r[0]+r[2])/2,s.r[1]-8],busy=!!zBusy(id);
   /* the food in your hands goes here next */
   if(step&&step[0]===s.k){const j=step[1];add(id,r,'f',say(j[0])||zN(H.d),()=>work(id,j,q=>{if(send(0,21,q)==='done')sfx('oven_ding',.4)}),{on:!busy,gl:1,at:up,bp:10});}
   else if(!h){const d=zPick(s.k);if(d>=0){const now=zNeed(d)>0,calm1=now||C===0||!X.o.some(o=>zNeed(o[1])>0&&zD(o[1]).st[0]&&!zD(o[1]).last),wish=now?6+zUrge(d):calm1?3:1.5,j=zD(d).st[0][1];if(!j.length)add(id,r,'e','Take the '+(d===2&&C===1?'mushrooms and garlic':zLow(d)),()=>{if(take(d))sfx('ingredient_pop')},{on:1,gl:calm1,at:calm1?up:null,dish:d,bp:wish});
@@ -139,9 +139,9 @@ function zSpots(){const X=S.Z,C=zC(),h=aHand(),H=zH(h),L=[],ST=zS(),step=zStep(h
    else if(!/^(coal|side)$/.test(s.k)&&!s.mid)add(id,r,'f',s.w,()=>aNo('Nobody needs this now'),{on:0})}
   }});
  /* the three places for food that is ready. Only E, and one press does one thing */
- if(!(C===2&&X.tm>=JLAST)){const nm=['leaf','tray','mat'][C],put=zKeep(h),wants=put&&zWants(H.d);
+ if(!(C===2&&X.tm>=JLAST)){const nm=['tray','tray','mat'][C],put=zKeep(h),wants=put&&zWants(H.d);
   ZSP[C].forEach(([x,y],i)=>{const e=X.sp[i],r=C===1?[x-10,y-14,x+10,y+30]:C===0?[x-17,y-12,x+17,y+12]:[x-24,y-20,x+24,y+38];
-   if(put&&!e.length)add(140+i,r,'e','Put it on the '+nm,()=>{if(send(i,22)==='put')sfx('ingredient_pop')},{on:1,gl:!wants,spot:i,first:-.1,bp:wants||X.sp.findIndex(e=>!e.length)!==i?0:7});
+   if(put&&!e.length)add(140+i,r,'e','Put it on the '+nm,()=>{if(send(i,22)==='put')sfx('ingredient_pop')},{on:1,gl:!wants,spot:i,first:C===0&&me.y>306&&!wants?1:-.1,bp:wants||X.sp.findIndex(e=>!e.length)!==i?0:7});
    else if(put&&X.sp.every(e=>e.length))add(140+i,r,'e','This '+nm+' is full',()=>{sfx('oops',.4);aNo('All three are full. Keep it in your hands')},{on:0,first:-1});
    else if(!h&&e.length){const w=zWants(e[1]);add(140+i,r,'e','Take the '+zLow(e[1]),()=>{if(send(i,23)==='take')sfx('ingredient_pop')},{on:1,gl:w,spot:i,first:w?.6:-.4,bp:w?11:0})}})}
  if(C===0)kSpots(X,h,H,step,rdy,add,work,take);if(C===2)jSpots(X,h,H,step,rdy,add,work,take);
@@ -161,7 +161,7 @@ function zSpots(){const X=S.Z,C=zC(),h=aHand(),H=zH(h),L=[],ST=zS(),step=zStep(h
  return L}
 /* does somebody wait for this dish right now */
 const zWants=d=>{const X=S.Z,C=zC();return C===0?kWantsNow(d,X):C===2?jWants(d,X):X.o.some(o=>o[1]===d)};
-const zUrge=d=>{const X=S.Z,C=zC();if(C===2)return jUrge(d,X);if(C===0&&d<8)return kUrge(d,X);const o=X.o.filter(o=>o[1]===d).map(o=>1-o[2]/o[3]);return o.length?Math.max(...o)*2:-1.5};
+const zUrge=d=>{const X=S.Z,C=zC();if(C===2)return jUrge(d,X);if(C===0&&d!==8)return kUrge(d,X);const o=X.o.filter(o=>o[1]===d).map(o=>1-o[2]/o[3]);return o.length?Math.max(...o)*2:-1.5};
 const zDist=r=>Math.hypot(Math.max(r[0]-me.x,0,me.x-r[2]),Math.max(r[1]-me.y,0,me.y-r[3]));
 /* the best thing to do for each key */
 function zFind(L,k){let b=null,s=1e9;for(const o of L){if(k&&o.k!==k)continue;const d=zDist(o.r);if(d>19)continue;const v=d+(o.on?0:60)-(o.first||0)*24+(o.low?18:0)+Math.abs((o.r[0]+o.r[2])/2-me.x)*.02;if(v<s){s=v;b=o}}return b}
@@ -178,7 +178,7 @@ function zPath(b,r){const{c,W,H,m}=zGrid(),id=(x,y)=>y*W+x,near=(x,y)=>Math.hypo
   for(const[a,d]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const X=x+a,Y=y+d;if(X<0||Y<0||X>=W||Y>=H)continue;const k=id(X,Y);if(from[k]!==-2||!m[k]||a&&d&&(!m[id(X,y)]||!m[id(x,Y)]))continue;from[k]=n;q.push(k)}}return null}
 function zBotPick(b){const h=aHand(),L=zSpots().filter(o=>o.on&&o.bp>0),others=bots.filter(o=>o!==b),going=new Set(others.map(o=>o.go)),dish=new Set(others.filter(o=>o.path&&o.dish>=0).map(o=>o.dish)),hum=peers().filter(o=>!isNpc(o.id)&&S.P[o.id]);let v=-1e9,w=null;
  for(const o of L){if(!o.mash&&going.has(o.id)||zBusy(o.id)&&!o.mash)continue;if(o.dish>=0&&dish.has(o.dish)&&zNeed(o.dish)<2)continue;let s=o.bp*30-zDist(o.r)*.16;if(!h&&!o.mash&&hum.some(q=>!S.P[q.id].h&&zDistTo(q.p,o.r)<34&&zDistTo(q.p,o.r)<zDist(o.r)))s-=o.team?0:140;if(s>v){v=s;w=o}}
- if(w)return w;if(h){const H=zH(h);b.idle=(b.idle||0)+1;if(b.idle>('fw'.includes(H.k)?12:4)){b.idle=0;return'drop'}}return null}
+ if(w)return w;if(h){const H=zH(h);b.idle=(b.idle||0)+1;if(b.idle>('f@'.includes(H.k)?14:4)){b.idle=0;return'drop'}}return null}
 const zDistTo=(p,r)=>{const x=num(p.x,0,960),y=num(p.y,0,540);return Math.hypot(Math.max(r[0]-x,0,x-r[2]),Math.max(r[1]-y,0,y-r[3]))};
 /* how good a helper an NPC is: how long a job takes, how fast it walks, how long it thinks. On Medium and Hard they are slow, so the players matter */
 const zSl=b=>b.sk||[[1.15,90,.9],[1.5,82,1.4],[1.65,80,1.6]][S.df];
