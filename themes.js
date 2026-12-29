@@ -110,7 +110,7 @@ const leafy=(R,g,x,y,r,[o,d,m,l])=>{x|=0;y|=0;const row=(k,c,oy)=>{for(let i=-k;
 const frontAt=(h,ky,H,deep=52)=>{const low=h-ky-H,y=ky+H+(globalThis.dinersBelow?66:low>deep+44?deep:7);return h-y>=20?y:null};
 const clamp2=(v,a,b)=>Math.max(a,Math.min(b,v));
 /* the left side: columns of scenery from beside the tables (or the kitchen, when the tables are below it) out to the edge */
-const leftCols=kx=>{const o=[];let z=globalThis.dinersBelow?kx-12:kx-78;if(z>=20){const w=Math.min(52,Math.max(34,z-1));o.push([z-w|0,w]);for(z-=w+9;z>=52;z-=61)o.push([z-52|0,52])}return o};
+const leftCols=kx=>{const o=[];if(globalThis.farmLand)return o;/* Normal mode has its own scenery there */let z=globalThis.dinersBelow?kx-12:kx-78;if(z>=20){const w=Math.min(52,Math.max(34,z-1));o.push([z-w|0,w]);for(z-=w+9;z>=52;z-=61)o.push([z-52|0,52])}return o};
 /* ───────── town streets for the Korean and Japanese kitchens: joined-up rows of different buildings, pavements and street furniture.
    Every shop is a kind of shop, such as a pharmacy or a convenience store. None is a real one. lit(colour,x,y,w,h) makes something glow ───────── */
 const wordW=t=>[...t].reduce((n,c)=>n+(c<'~'?c==='I'?5:7:10),0);

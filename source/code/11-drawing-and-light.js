@@ -25,6 +25,14 @@ const leaves=(g,t,w,h,n,C,v=1)=>{for(let i=0;i<n;i++){const u=(rn(i+2)+t*(.045+r
 const flies=(g,t,x0,y0,w,h,n)=>{for(let i=0;i<n;i++){const a=.5+.5*Math.sin(t*1.7+i*2.3);if(a<.35)continue;const x=x0+rn(i+3)*w+Math.sin(t*.5+i)*7,y=y0+rn(i+17)*h+Math.cos(t*.4+i*2)*5;g.drawImage(puff('#fff0a0',4,a>.7?4:2),Math.round(x-4.5),Math.round(y-4.5));R(g,'#fffbe0',Math.round(x),Math.round(y),1,1)}};
 /* is this computer keeping up? If not, the small moving things go first */
 let slow=0,lastN=0,lite=false;const pace=now=>{const d=now-lastN;lastN=now;if(d>5&&d<200)slow+=(d-slow)*.02;lite=lite?slow>24:slow>36};
+const nLamp=(C,s)=>dsp('nlamp'+C+s,68,88,(p,g)=>{const ST=['#a8a4a4','#5e5a60','#d8d4d2'],W=['#8a5a38','#4a2c1a','#c08c5c'],B=['#d8b84a','#8e7024','#fff0a0'],lit=(x,y,w,h,c)=>{for(let i=0;i<w;i++)for(let j=0;j<h;j++)if(Math.hypot((i-w/2)/w*2,(j-h/2)/h*2)<.8&&(i+j)%2)R(g,c,x+i,y+j,1,1)};
+ if(!s){p(ov(35,83,24,4),['#1a101c50','#1a101c50','#1a101c50'],0,0);
+  if(C===2){p(rr(20,76,28,8,2),ST,3);p(rr(28,56,12,21,2),ST,4);p(rr(21,50,26,7,2),ST,3)}
+  else{const P=C?W:B;p(many(ov(26,80,8,5),ov(38,81,9,5),ov(32,77,8,5)),ST,3);p(rr(29,10,6,68,1),P,2);p(rr(24,13,30,5,1),P,2);p(tube([33,30,44,18],1.6),P,1);for(const y of C?[]:[26,42,58])R(g,B[1],29,y,6,1);p(tube([48,17,48,24],.6),['#3a2030','#3a2030','#3a2030'],0,0)}
+  for(const[x,c]of[[16,'#ffd92e'],[20,'#ff80bc'],[50,'#ffffff'],[54,'#ffd92e']]){R(g,'#4c8c34',x,79,1,5);R(g,c,x-1,77,3,3)}}
+ if(C===2){p(rr(24,35,20,16,2),s?['#ffd884','#c07c2c','#fff4c8']:ST,2);for(const x of[24,33,42])p(rr(x-1,35,3,16,1),ST,1);p(curve(12,36,22,31,27,24,34,20,41,24,46,31,56,36,34,40,12,36),ST,5);p(ov(34,19,4,4.6),ST,3)}
+ else if(C===1){p(rr(41,23,14,4,1),W,1);p(rr(40,26,16,12,4),['#f0503a','#a02818','#ffb08c'],3);p(rr(40,37,16,12,4),['#4a7ce0','#203c88','#a8ccff'],3);if(s)lit(42,28,12,19,'#ffe8a0');p(rr(41,48,14,4,1),W,1);p(tube([48,52,48,59],.9),['#ffc83c','#a87414','#fff0a0'],1)}
+ else{p(poly(48,22,52,33,63,33,54,40,58,51,48,44,38,51,42,40,33,33,44,33),['#ffd070','#b87420','#fff4c0'],3);p(ov(48,38,5,5),['#ff8a5c','#b83c20','#ffd0b0'],2);if(s)lit(40,30,16,16,'#fff6d0');p(tube([44,50,43,59],.9),['#f07ab0','#a03468','#ffc0dc'],0);p(tube([52,50,53,59],.9),['#f07ab0','#a03468','#ffc0dc'],0)}});
 /* ───── Normal ───── */
 const PAL3=[{amb:[1.0,1.0,.97]},{amb:[1.05,.85,.7]},{amb:[.55,.62,.93]}],POLES0=[[231,139],[231,188]],poleL=()=>POLES0.slice(0,1);let nk='',nMap,nTop;
 const tileOpen=(x,y)=>at(x,y)==='.'||at(x,y)==='|';
@@ -38,9 +46,9 @@ function buildNormal(w,h){const m=TH.course,X0=ox+OX,Y0=oy+OY,P=PAL3[m],A=[X0+76
    else if((b+6)%16<13&&at(tx,ty)==='#'){/* worktops: brushed steel pulls the light into long streaks, wood only shines a little */const s=(Math.exp(-(((a-76)/44)**2))+Math.exp(-(((a-128)/18)**2))*.7+(m?0:.25))*(.5+.5*Math.sin(y*2.4+rn(y)*3))*(steel?.55:.18)*(m?1:.7),z=Math.round((s+by*.05)*10)/10;if(z>0){v[0]+=z;v[1]+=z*.94;v[2]+=z*.82}}}
   return v});
  nTop=over(w,h,g=>{if(m===0)for(const x of[.05,.34,.75,.98])beam(g,w*x+30,-4,10,w*x-26,h,36,'#fffbe0',.2);if(m===1)for(const[x,k]of[[-.07,30],[.27,40],[.66,36]])beam(g,w*x,-6,k*.5,w*x+170,h,k,'#ffcf86',.28);if(m===2)beam(g,A[0],Y0+14,9,A[0],A[1]+60,62,'#ffd79a',.3);
-  if(m)poleL().forEach(([x,y],i)=>{glow(g,ox+x,oy+y-31,m===2?24:15,'#ffd890',m===2?.6:.4);g.drawImage(lantern(i?'#ff8a72':'#ffd27a'),ox+x-6.5,oy+y-43,14,20)})})}
-/* the pole itself stands in the garden, so people can walk in front of it */
-const pole=(g,row)=>{if(g!==kx||GM!==3||!TH.course||mode!=='play')return;for(const[x,y]of poleL())if(Math.floor((y-OY)/16)===row){R(g,'#1a101c40',x-6,y+2,15,2);R(g,'#1a101c40',x-4,y+4,11,1);R(g,'#2a1c2e',x-1,y-26,3,26);R(g,'#7a5650',x,y-26,1,25);R(g,'#2a1c2e',x-3,y-26,7,2);R(g,'#2a1c2e',x-4,y-2,9,5);R(g,'#8a8494',x-3,y-1,7,3);R(g,'#c4bed0',x-3,y-1,7,1);R(g,'#5a5464',x-3,y+1,7,1)}};
+  if(m)poleL().forEach(([x,y],i)=>{glow(g,ox+x+(TH.cu===2?0:7),oy+y-(TH.cu===2?22:26),m===2?24:15,'#ffd890',m===2?.6:.4);g.drawImage(nLamp(TH.cu,1),ox+x-17,oy+y-41,34,44)})})}
+/* the night lamp of the farm, one for each country, in the same fine dots as the rest. part 1 is only what shines, and goes on top of the light */
+const pole=(g,row)=>{if(g!==kx||GM!==3||!TH.course||mode!=='play')return;for(const[x,y]of poleL())if(Math.floor((y-OY)/16)===row)putFine(g,nLamp(TH.cu,0),x-17,y-41)};
 function normal(g,now){const w=lo.width,h=lo.height,k=[TH.id,TH.course,w,h,ox,oy,S.th,SIDE,seats.length].join();if(k!==nk){nk=k;buildNormal(w,h)}pace(now);const t=calm?3:now/1000,m=TH.course;
  g.save();g.imageSmoothingEnabled=false;g.globalCompositeOperation='hard-light';g.drawImage(nMap,0,0,w,h);g.globalCompositeOperation='source-over';g.drawImage(nTop,0,0,w,h);
  if(!lite){for(const[i,x]of[121,137].entries())if(at(x>>4,0)==='O')steam(g,t+i*1.3,ox+OX+x,oy+OY+1,{h:40,n:11,w:9,r:6,c:m===2?'#a9b4e6':'#ffffff',a:m===2?1:.7});

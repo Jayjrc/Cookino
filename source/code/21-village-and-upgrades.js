@@ -1,26 +1,32 @@
 /* ===== Farm: a living village round the kitchen. Everything here is drawn in the same fine dots as the garden ===== */
-let fvK='',fvA=null,fvB=null,fvE=[];
+let fvX=9e9,fvK='',fvA=null,fvB=null,fvE=[];
 function farmVillage(){const W=lo.width*2,H=lo.height*2,k=[TH.kit,TH.id,W,H,ox,oy].join();if(k===fvK)return;fvK=k;const C=TH.cu,B=C===2?oy*2+4:oy*2+25,[a,g]=mk(W,H),[b,g2]=mk(W,H),[t,tg]=mk(480,270),[t2,tg2]=mk(480,270);
  /* one half of the village is drawn, and the other half is its mirror, so the hills meet */
- for(let y=0;y<80;y++)R(tg,mixC('#6cc0ec','#d4f0fa',Math.floor(y/80*8)/8),0,y,480,1);SCA(-1,0,{lk:[]},tg,X=>X.land(C,98,{folk:0,nofence:1}));if(C===0)SCA(-1,0,{lk:[]},tg2,X=>X.fence(98,-8,488,['#d8b85a','#8e7024','#f8e8a0']));
+ for(let y=0;y<80;y++)R(tg,mixC('#6cc0ec','#d4f0fa',Math.floor(y/80*8)/8),0,y,480,1);SCA(-1,0,{lk:[]},tg,X=>X.land(C,98,{folk:0,nofence:1,jeju:C===1}));if(C===0)SCA(-1,0,{lk:[]},tg2,X=>X.fence(98,-8,488,['#d8b85a','#8e7024','#f8e8a0']));
+ /* a very tall window shows more sky, not the field that lies under the village */for(let y=0;y<B;y++)R(g,'#6cc0ec',0,y,W,1);
  const y0=C===2?100:C?98:108;for(let i=0;i*480<W+480;i++)for(const[q,c]of[[g,t],[g2,t2]]){q.save();q.translate(L0F()+i*480,0);if(i%2){q.translate(480,0);q.scale(-1,1)}if(B>0)q.drawImage(c,0,Math.max(0,y0-B),480,Math.min(B,y0),0,Math.max(0,B-y0),480,Math.min(B,y0));q.restore()}
- fvE=[];if(C===0){/* the sea, with its waves, and clean sand where the old palm and parasol stood */const I=fbx.getImageData(0,0,W,H),D=I.data,O=g.getImageData(0,0,W,H),P=O.data,G0=new Set([...yardStyle().g].map(c=>parseInt(c.slice(1),16))),E=new Array(H).fill(-1);
-  for(let y=0;y<H;y++)for(let x=W-1;x>W*.5;x--){const i=(y*W+x)*4;if((D[i]<<16|D[i+1]<<8|D[i+2])===0x8fe0ea){E[y]=x;break}}
-  for(let y=0;y<H;y++)if(E[y]<0||y&&y<H*.8&&Math.abs(E[y]-E[y-1])>14&&E[y-1]>0)E[y]=E[y-1]??-1;for(let y=H-1;y>=0;y--)if(E[y]<0)E[y]=E[y+1]??W;
-  const c1=hexC('#5cc8e4'),c2=hexC('#1c7cc0'),gx=2*(ox+YX)+186,sd=[[240,220,168],[228,204,148],[248,234,192]];
-  for(let y=Math.max(0,B);y<H;y++){for(let x=E[y]+1;x<W;x++){const i=(y*W+x)*4,u=Math.min(1,(x-E[y])/150),v=Math.floor(u*9+((x+y)&1)*.5)/9;for(let q=0;q<3;q++)P[i+q]=c1[q]+(c2[q]-c1[q])*v;P[i+3]=255}
-   for(let x=gx;x<E[y]-2;x++){const i=(y*W+x)*4,h=D[i]<<16|D[i+1]<<8|D[i+2],r=D[i],gg0=D[i+1],b0=D[i+2],sand=r>205&&gg0>165&&gg0<242&&b0>105&&b0<212;if(sand||G0.has(h)||h===0xffffff&&(y>H*.74||x>E[y]-20)||h===0x8fe0ea||h===0x4fb4dc||h===0xd8bc84)continue;const s=sd[spk(x>>1,y)%7===0?1:spk(x>>2,y)%9===0?2:0];P[i]=s[0];P[i+1]=s[1];P[i+2]=s[2];P[i+3]=255}}
-  g.putImageData(O,0,0);fvE=E;SCA(-1,0,{lk:[]},g,X=>{const x=y=>fvE[clamp(y,0,H-1)];X.palm(x(oy*2+250)-34,oy*2+252);X.palm(x(oy*2+340)-52,oy*2+346);X.flow(x(oy*2+290)-40,oy*2+294,1);X.flow(x(oy*2+200)-38,oy*2+186,3)})}
+ const bare=C===1?mk(480,270):null;if(bare){for(let y=0;y<80;y++)R(bare[1],mixC('#6cc0ec','#d4f0fa',Math.floor(y/80*8)/8),0,y,480,1);SCA(-1,0,{lk:[]},bare[1],X=>X.land(C,98,{folk:0,nofence:1,jeju:1,bare:1}))}
+ fvE=[];if(C===0){/* where the water starts on every line */for(let y=0;y<H;y++){let x=2*(ox+YX)+84;while(x<W&&waterAt(x-2*(ox+YX),y-2*oy)>0)x++;fvE[y]=x}}
+ /* the village ends at the shore: beyond it there is open sea and sky, not houses */
+ fvX=W+999;if(C<2&&B>30){let c=W;if(C===0)c=fvE[Math.min(H-1,B+2)];else for(let x=W-1;x>2*(ox+YX);x--)if(waterAt(x-2*(ox+YX),B-2*oy+4)>=0){c=x;break}
+  if(c<W-4){if(bare){/* the last whole house stands well before the big tree. After it there are only trees */let q=0;for(let i=0;i*480<W+480;i++)for(const e of[13,109,139,213,313,353,420,457]){const x=L0F()+i*480+(i%2?480-e:e);if(x<c-100&&x>q)q=x}g.save();g.beginPath();g.rect(q,0,W-q,B);g.clip();g.clearRect(q,0,W-q,B);for(let y=0;y<B;y++)R(g,'#6cc0ec',q,y,W-q,1);for(let i=0;i*480<W+480;i++){g.save();g.translate(L0F()+i*480,0);if(i%2){g.translate(480,0);g.scale(-1,1)}g.drawImage(bare[0],0,Math.max(0,y0-B),480,Math.min(B,y0),0,Math.max(0,B-y0),480,Math.min(B,y0));g.restore()}g.restore()}
+  fvX=C?c:c-50;const hz=Math.min(B-14,Math.max(24,B-(C?38:46))),x0=C?c-14:c-92,w=W-x0;for(const q of[g,g2])q.clearRect(x0,0,w,B);for(let y=0;y<hz;y++)R(g,mixC('#6cc0ec','#d4f0fa',Math.max(0,Math.min(8,Math.floor((y+y0-B)/80*8)))/8),x0,y,w,1);
+   /* the colours of the water just below, paler towards the horizon */const wr0=fbx.getImageData(0,B+2,W,14).data,wr=new Array(W*4);for(let x=0;x<W;x++){/* the middle value of a small patch, so no foam line is drawn out upwards */const V=[];for(let y=0;y<14;y+=2)for(const e of[-3,0,3]){const i=(y*W+Math.min(W-1,Math.max(0,x+e)))*4;V.push([wr0[i]+wr0[i+1]+wr0[i+2],i])}V.sort((a,b)=>a[0]-b[0]);const i=V[V.length>>1][1];for(let q=0;q<3;q++)wr[x*4+q]=wr0[i+q]}const wq=0,far=[190,232,244];for(let y=hz;y<B;y++)for(let x=x0;x<W;x++){const q=Math.max(c+8,Math.min(W-1,Math.round(x-(B-y)*(C===0?1:.5)+((x*7+y*13)%9-4)*1.2)))*4,v=Math.min(1,Math.floor((y-hz+1)/(B-hz)*6+((x+y)&1)*.5)/6);R(g,`rgb(${[0,1,2].map(i=>Math.round(far[i]+(wr[q+i]-far[i])*v))})`,x,y,1,1)}
+   if(C===1){/* the far mountain runs down to the sea, it does not stop */const D=g.getImageData(x0-3,0,1,B).data;let y1=0;while(y1<hz&&Math.hypot(D[y1*4]-127,D[y1*4+1]-168,D[y1*4+2]-184)>30)y1++;if(y1<hz-2)for(let x=x0;x<x0+150;x++){const u=(x-x0)/150,yy=y1+(hz-y1)*(1-Math.pow(1-u,1.5))+Math.sin(x*.4)*.6;for(let y=Math.round(yy);y<hz;y++)R(g,(x*5+y*11)%23<2?'#6c98a8':'#7fa8b8',x,y,1,1)}}
+   if(C===0){g.drawImage(karst(2),c+150,hz-16);g.drawImage(karst(1),c+92,hz-24);g.drawImage(karst(2),c+196,hz-16)}else{
+   /* far away on the horizon: the sunrise peak, or a volcano */for(let x=0;x<74;x++){const X1=c+44+x,q=x/73,h=1?Math.min(13,Math.sin(q*Math.PI)**.45*13)+(x%5===0?1:0):Math.max(0,17-Math.abs(q-.5)*46+Math.sin(x)*.6)+Math.sin(q*Math.PI)*3;for(let y=0;y<h;y++)R(g,1?(y>h-4?'#7cb488':y%3?'#8894a0':'#98a4ae'):(y>h-3?'#a4bcd0':'#88a4c0'),X1,hz-1-y,1,1)}
+   }
+   R(g,'#ffffffa0',x0,hz,w,1);if(FART){if(C)FART.coast8(g,C,c,B+2);else FART.point8(g,g2,c,B,hz)}}}
  fvA=a;fvB=b}
 const L0F=()=>(2*ox%480)-480;
 /* what moves: people on the village road, animals, boats and the light on the water */
 function farmLife(wg,now){farmVillage();const W=lo.width*2,H=lo.height*2,C=TH.cu,B=C===2?oy*2+4:oy*2+25,L=2*ox,T0=2*oy,low=H-(T0+412),F=calm?0:Math.floor(now/100)%24,t=calm?0:now/1000;wg.save();wg.setTransform(1,0,0,1,0,0);wg.drawImage(fvA,0,0);
  SCA(-1,F,{lk:[]},wg,X=>{const g=wg;
-  if(C===0){for(let i=0;i<80;i++){const y=B+6+rnd(i,3)*(H-B-10),e=fvE[Math.floor(y)]??W,x=e+10+rnd(i)*(W-e-10)+Math.sin(t*1.3+i)*5;if(x<W)R(g,i%3?'#ffffff80':'#d8f6ffb0',x,y,5+rnd(i,7)*12,1)}for(let y=B;y<H;y+=1){const e=fvE[y];if(e<W&&y%2===0)R(g,'#ffffffb0',e+Math.round(Math.sin(y*.12+t*2)*3)+2,y,3,1)}
-   const s=y=>fvE[clamp(Math.round(y),0,H-1)];X.boat(s(T0+352)+58+Math.sin(t*.4)*5,T0+352,0);X.crb(s(T0+392)-90,T0+200,.3)}
-  if(B>30){const n=Math.ceil(W/190);for(let i=0;i<n;i++){const sp=20000+i*3100;X.folkWalk(i%4,30+i*190,B-(C===0?14:3),120,(now/sp+i*.37)-X.T,1)}if(C===0)X.gull(L+120,16,.2);else if(C===1){X.gull(W-120,30,.2);X.gull(W-60,T0+300,.7)}}
+  if(C===0){for(let i=0;i<80;i++){const y=B+6+rnd(i,3)*(H-B-10),e=fvE[Math.floor(y)]??W,x=e+10+rnd(i)*(W-e-10)+Math.sin(t*1.3+i)*5;if(x<W)R(g,i%3?'#ffffff80':'#d8f6ffb0',x,y,5+rnd(i,7)*12,1)}for(let y=B+24;y<H;y+=2){const e=fvE[y];if(e<W-6)R(g,'#ffffff90',e+5+Math.round(Math.sin(y*.05+t*1.4)*3),y,4,1)}
+   const s=y=>fvE[clamp(Math.round(y),0,H-1)];FART?FART.bangka(X,s(T0+318)+78+Math.sin(t*.4)*5,T0+330+Math.sin(t*1.1)):0;X.crb(2*(ox+YX)+238,T0+350,.3)}
+  if(B>30){const n=C===1?0/* no people behind the wall in Korea */:Math.ceil(W/190);for(let i=0;i<n;i++){const sp=20000+i*3100;if(30+i*190+150>fvX-40)continue;/* nobody walks on the sea */X.folkWalk(i%4,30+i*190,B-(C===0?14:3),120,(now/sp+i*.37)-X.T,1)}if(C===0)X.gull(L+120,16,.2);else if(C===1){X.gull(W-120,30,.2);X.gull(W-60,T0+300,.7)}}
   wg.drawImage(fvB,0,0);
-  if(L>90&&low>16){const y=H-8;X.dog(L-86,y,0,C===1?['#fbf2e0','#c4b094','#ffffff']:['#f0c488','#b07c44','#ffe4b8']);if(C===1)X.magpie(L-34,y,1,.3);else if(C===2)X.kitty(L-34,y,1);else X.hen(L-34,y,1,.2);X.flow(12,y-2,C+1)}
+  if(L>90&&low>16){const y=H-8;X.dog(L-86,y,0,C);X.kitty(L-34,y,1,C);X.flow(12,y-2,C+1)}
   if(low>16){const x=L+ (WX-8)*2+60;if(C===0){X.hen(x,H-9,0,.5);X.hen(x+40,H-7,1,.1)}else if(C===1)X.hen(x-20,H-7,0,.4);else X.magpie(x-16,H-8,0,.5)}});
  wg.restore()}
 /* ===== Farm upgrades: before every stage each team picks one of three ===== */
