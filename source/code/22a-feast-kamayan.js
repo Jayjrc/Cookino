@@ -4,7 +4,7 @@
    kv how many banana leaves lie on it: food only goes on two leaves.
    kr the rice, three parts for each table. kf the food, six kinds for each table. kg the grill: fish, shrimp, eggplant, each [side, time, how well]. */
 /* one side is golden after 5 seconds. Up to 9.5 is perfect, after 18 it burns */
-const KGR=[5,9.5,18],KX=[106,320,534],KLN=[3,2,4],KLX=[306,345,379];
+const KGR=[5,9.5,18],KX=[106,320,534],KLN=[3,2,4],KLX=[300,345,385];
 /* the grill of the Philippines and of Japan. xs, y: where the hearts pop up when something burns */
 const zGrill=(X,dt,host,xs,y)=>X.kg.forEach((g,i)=>{if(!g.length||g[0]>2)return;g[1]+=dt*[.85,1,1.12][S.df];if(host&&g[1]>KGR[2]){X.kg[i]=[3,0,0];zPay(X,-2,xs[i],y,5)}});
 const kOpen=(t,X=S.Z)=>X.tm>=[[0,125,250],[0,60,190],[0,30,110]][X.n-1][t];

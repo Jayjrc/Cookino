@@ -11,25 +11,25 @@ function zCook(X,g,e,i,cx,cy,w,h,pic,t,by=cy+13){const tone=e[0]===3?2:e[0]===1?
    if(e[0]<3){const W=26,x=cx-13,G=KGR,z=clamp(e[1]/G[2],0,1);R(g,'#43230f',x-1,by,W+2,4.4);R(g,'#e8d8b8',x,by+1,W*G[0]/G[2],2.4);R(g,'#5cc040',x+W*G[0]/G[2],by+1,W*(G[1]-G[0])/G[2],2.4);R(g,'#e2452f',x+W*G[1]/G[2],by+1,W*(1-G[1]/G[2]),2.4);R(g,'#ffffff',x+W*z-1,by-1,2.4,6);R(g,'#43230f',x+W*z-1.6,by-1,.7,6)}
    FART.steam(g,cx,cy-12,e[0]===3?9:e[1]>KGR[1]?9:5,e[0]===3?28:22,e[0]===3?.6:.4,e[0]===3||e[1]>KGR[1]?'#5a4c54':'#fff6e8',(t*.4+i*.3)%1)}
 /* where the food lies on a table: two rows of up to four, spread evenly. Every kind the group wants shows at least once */
-const kRows=w=>{const n=w.length,m=n<3?n+1:Math.min(4,n),R=[[],[]];for(let k=0;k<m;k++){R[0].push(w[k%n]);R[1].push(w[(k+(n>4?4:n>2?2:1))%n])}return R.map((r,j)=>{const W=r.map(d=>ZLF[d][1]),s=W.reduce((a,b)=>a+b),gap=(162-s)/(r.length+1);let x=5+gap;return r.map((d,i)=>{const X=x+W[i]/2;x+=W[i]+gap;return[d,X,j?47:10]})}).flat()};
+const kRows=w=>{const n=w.length,m=n<2?2:3,R=[[],[]];for(let k=0;k<m;k++){R[0].push(w[k%n]);R[1].push(w[(k+(n>4?3:n>2?2:1))%n])}return R.map((r,j)=>{const W=r.map(d=>ZLF[d][1]),s=W.reduce((a,b)=>a+b),gap=(162-s)/(r.length+1);let x=5+gap;return r.map((d,i)=>{const X=x+W[i]/2;x+=W[i]+gap;return[d,X,j?45:12]})}).flat()};
 function kDraw(X,g,A,now,who){const Z=S.Z,t=calm?0:now/1000,hold=who.filter(o=>o.h==='l0'),fire=(Z.lc<2||Z.lc===4)&&!Z.lm&&Z.ly<154&&Z.lx<80;
  A(142.2,()=>{FART.steam(g,146,92,7,24,.45,'#fff6e8',t*.3%1);FART.steam(g,209,100,6,18,.4,'#fff6e8',t*.35%1);FART.steam(g,243,100,6,18,.4,'#fff6e8',(t*.35+.4)%1);
   for(let i=0;i<9;i++)R(g,Math.sin(t*9+i*2)>0?'#ff9a3c':'#e2502c',28+i*7,133+(i%2)*2,3,2);if(fire){FART.pigR(X,56,142,Math.round(Z.lr));FART.steam(g,56,96,4,18,.3,'#fff6e8',t*.4%1)}if(Z.lc===2||Z.lc===3)FART.carv8(X,595,142);
-  for(let i=0;i<9;i++){g.globalAlpha=.14+.12*Math.sin(t*6+i*1.7);disc(g,288+(i*37)%100,108+(i*13)%14,4,'#ffd060');g.globalAlpha=1}
+  for(let i=0;i<9;i++){g.globalAlpha=.14+.12*Math.sin(t*6+i*1.7);disc(g,280+(i*41)%120,108+(i*13)%14,4,'#ffd060');g.globalAlpha=1}
   if(Z.tm<FT.last)Z.kg.forEach((e,i)=>{if(!e.length)return;const[q,w,h]=ZLF[KLN[i]];zCook(X,g,e,i,KLX[i],112,w,h,z=>kTone(q,w,h,z),t)})});
  KX.forEach((cx,k)=>{const P=Z.kt[k],x0=cx-86,y0=214;if(!P)return;const cheer=j=>Z.p===2||zPops.some(p=>p.k<4&&Math.abs(p.x-cx)<60&&now-p.a<1300)||P===2&&!calm&&Math.floor(now/700+j*1.7+k)%5===0?'~':'';
   if(P!==3)[[-58,0],[0,2],[56,4]].forEach(([d,i],j)=>zPut(A,g,0,(i+k*2+Z.kn[k]*3)%5,cx+d,214,cheer(j),0));if(P===2||P===4)[[-58,4],[0,1],[56,3]].forEach(([d,i],j)=>zPut(A,g,0,(i+k+Z.kn[k]*3)%5,cx+d,307,cheer(j+3),3));
   /* the banana leaves. A dashed line shows where the next one goes */
   A(230.5,()=>{const n=P===1?Z.kv[k]:2;if(n>0)FART.leafP(X,x0+2,y0+3,k);if(n>1)FART.leafP(X,x0+58,y0+3,k+1);else{const x=x0+(n?58:2),y=y0+3,pt=u=>{const L=[[1,25],[10,9],[34,3],[70,3],[98,9],[111,24],[98,41],[72,47],[34,47],[10,41]],i=Math.floor(u*10)%10,f=u*10%1,a=L[i],b=L[(i+1)%10];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};for(let i=0;i<150;i++)if((i+Math.floor(t*6))%9<5){const[a,b]=pt(i/150);R(g,'#fff8c8',x+a-.8,y+b-.8,2,2)}}});
   A(231,()=>{const w=kWants(k,Z);if(P===1&&Z.kv[k]<2)return;if(P===3||P===4)for(let i=0;i<(P===3?46:14);i++)R(g,['#fffaf0','#e8c88c','#c86a3c','#8a5a34'][i%4],x0+16+rnd9(i+k)*138,y0+10+rnd9(i+8+k)*40,i%3?2:3,1.6);if(P>2)return;
-   for(let i=0;i<3;i++){const r=Z.kr[k*3+i],x=x0+14+i*48;if(r>.36)X.pl('zr0',58,22,x,y0+16,()=>{});else{if(P===1&&r<=.02){g.globalAlpha=.3;X.pl('zr0',58,22,x,y0+16,()=>{});g.globalAlpha=1}else if(r>.02)X.pl('zr1',32,18,x+13,y0+18,()=>{});if(P===2)for(let j=0;j<9;j++)R(g,'#fffaf0',x+6+rnd9(j+i*9+k)*44,y0+17+rnd9(j+i*5+4)*19,2,1.4)}}
+   for(let i=0;i<3;i++){const r=Z.kr[k*3+i],x=x0+9+i*48;if(r>.36)X.pl('zr0',58,22,x,y0+16,()=>{});else{if(P===1&&r<=.02){g.globalAlpha=.3;X.pl('zr0',58,22,x,y0+16,()=>{});g.globalAlpha=1}else if(r>.02)X.pl('zr1',32,18,x+13,y0+18,()=>{});if(P===2)for(let j=0;j<9;j++)R(g,'#fffaf0',x+6+rnd9(j+i*9+k)*44,y0+17+rnd9(j+i*5+4)*19,2,1.4)}}
    const seen={};kRows(w).forEach(([d,x,y])=>{const n=seen[d]=(seen[d]||0)+1,a=kAmt(k,d,Z),on=a>(n<2?.02:n<3?.42:.66),[q,ww,h]=ZLF[d];if(!on&&!(P===1||a<=.02&&n<2))return;g.globalAlpha=on?1:.3;X.pl(q,ww,h,Math.round(x0+x-ww/2),Math.round(y0+y-h/2),()=>{});g.globalAlpha=1});
    if(Z.ks[1]>1&&Z.ks[0]===k){FART.sisP(X,cx,y0+27,Z.ks[1]===2?0:2);FART.steam(g,cx,y0+18,7,24,.55,'#fff6e8',t*.4%1)}})});
  /* the lechon on its pole */
  if((Z.lc===1||Z.lc===4)&&!fire){let a=hold[0],b=hold[1];if(Z.lm&&a){if(!b){b={x:clamp(a.x+(a.x>320?-92:92),16,624),y:a.y};zPut(A,g,0,2,Math.round(b.x),Math.round(b.y),'~',0)}A(Math.max(a.y,b.y)+.5,()=>FART.pig8(X,Math.round((a.x+b.x)/2),Math.round(Math.max(a.y,b.y)-21)))}else A(Z.ly-.5,()=>{X.shad(Z.lx,Z.ly,50,.26);FART.pig8(X,Math.round(Z.lx),Math.round(Z.ly-14))})}
  }
 function kSigns(X,g,now,who){const Z=S.Z;if(Z.p!==1)return;const late=Z.tm>=FT.last;
- if(!late){Z.kg.forEach((e,i)=>{if(e.length&&e[0]<3&&e[1]>=KGR[0])zSign(g,X,KLX[i]+(i?0:6),102,e[1]>KGR[1]+2,'icT',now)})}
+ if(!late){Z.kg.forEach((e,i)=>{if(e.length&&e[0]<3&&e[1]>=KGR[0])zSign(g,X,KLX[i],102,e[1]>KGR[1]+2,'icT',now)})}
  KX.forEach((cx,k)=>{const P=Z.kt[k];if(late)return;if(P===3)zSign(g,X,cx,246,0,'icL',now);
   if(P===2){let b=-1,v=.37;for(let i=0;i<3;i++)if(Z.kr[k*3+i]<v&&!(i===1&&Z.ks[1]>1&&Z.ks[0]===k)){v=Z.kr[k*3+i];b=i}if(b>=0)zSign(g,X,cx-48+b*48,244,v<=.02,'icR',now)}
   if(Z.ks[1]===2&&Z.ks[0]===k)zSign(g,X,cx,234,0,'icE',now)});

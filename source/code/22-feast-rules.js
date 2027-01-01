@@ -16,8 +16,8 @@ const zOut=A=>{const o={};for(const k in A)o[k]=aR(A[k]);return o};
 const zC=()=>THEMES[S.mx[0]].cu;
 /* the places to work: k name, r how far it reaches, n how many chefs fit, w what the sign says */
 const ZST=[
- [{k:'fire',r:[8,100,104,142],n:1,w:'Roasting fire'},{k:'pot',r:[112,92,180,142],n:1,w:'Rice pot'},{k:'stove',r:[190,94,262,142],n:2,w:'Sisig stove'},{k:'grill',r:[276,96,400,142],n:1,w:'Charcoal grill'},{k:'prep',r:[414,97,554,142],n:3,w:'Prep table'},{k:'halo',r:[584,304,636,356],n:2,w:'Halo-halo'},{k:'carve',r:[552,106,638,142],n:2,w:'Carving table'}],
- [{k:'coal',r:[22,60,84,102],n:3,w:'Fire pit'},{k:'meat',r:[160,60,280,102],n:3,w:'Meat'},{k:'side',r:[356,60,480,102],n:3,w:'Side dishes'},{k:'mush',r:[556,60,628,102],n:2,w:'Mushrooms'},{k:'prep',r:[154,146,218,170],n:2,w:'Prep table',mid:1},{k:'stove',r:[399,142,487,170],n:2,w:'Clay pot stove'},{k:'jars',r:[4,322,96,350],n:2,w:'Kimchi jars'}],
+ [{k:'fire',r:[8,100,104,142],n:1,w:'Roasting fire'},{k:'pot',r:[112,92,180,142],n:1,w:'Rice pot'},{k:'stove',r:[190,94,262,142],n:2,w:'Sisig stove'},{k:'grill',r:[268,96,410,142],n:1,w:'Charcoal grill'},{k:'prep',r:[414,97,554,142],n:3,w:'Prep table'},{k:'halo',r:[584,304,636,356],n:2,w:'Halo-halo'},{k:'carve',r:[552,106,638,142],n:2,w:'Carving table'}],
+ [{k:'coal',r:[22,60,84,102],n:3,w:'Fire pit'},{k:'meat',r:[160,60,280,102],n:3,w:'Meat'},{k:'side',r:[356,60,480,102],n:3,w:'Side dishes'},{k:'mush',r:[556,60,628,102],n:2,w:'Mushrooms'},{k:'prep',r:[154,146,207,170],n:2,w:'Prep table',mid:1},{k:'stove',r:[399,142,487,170],n:2,w:'Clay pot stove'},{k:'jars',r:[4,322,96,350],n:2,w:'Kimchi jars'}],
  [{k:'rice',r:[24,304,88,352],n:1,w:'Rice'},{k:'grill',r:[112,304,200,352],n:2,w:'Salmon grill'},{k:'pan',r:[222,304,288,352],n:2,w:'Egg pan'},{k:'fry',r:[310,304,388,352],n:2,w:'Shrimp fryer'},{k:'veg',r:[410,304,508,352],n:3,w:'Vegetables'},{k:'box',r:[530,304,602,352],n:1,w:'Empty boxes'},{k:'ice',r:[89,304,111,352],n:1,w:'Salmon'}]];
 const zS=()=>ZST[zC()],zRect=(s,i)=>{const[a,b,c,d]=s.r;return[a+(c-a)*i/s.n,b,a+(c-a)*(i+1)/s.n,d]};
 /* the menu. n the picture, l the name, st the way through the kitchen: a place, and the short jobs done there. last: the finale. raw: what it looks like on the way */
@@ -37,7 +37,7 @@ const zOpen=(t,X=S.Z)=>X.tm>=[0,FT.two,195][t];
 const zFly=(d,X=S.Z)=>{let n=0;for(const i in S.P){const q=zH(S.P[i].h);if(q.k==='f'&&q.d===d)n++}for(const s of X.sp)if(s.length&&s[0]===1&&s[1]===d)n++;if(zC()===1)for(const g of X.gr)if(g.length&&g[0]===d+1&&g[1]<4)n++;if(zC()===0)X.kg.forEach((g,i)=>{if(g.length&&g[0]<3&&[3,2,4][i]===d)n++});return n};
 const zNeed=(d,X=S.Z)=>{const C=zC();return C===0&&d!==8?kNeed(d,X):C===2?jNeed(d,X):X.o.filter(o=>o[1]===d).length-zFly(d,X)};
 /* the three places to leave food. X.nx holds who asks next in Korea: [seat, dish] */
-const ZSP=[[[132,333],[170,333],[208,333]],[[229,138],[253,138],[277,138]],[[422,236],[478,236],[534,236]]],zSoon=()=>S.Z.nx.filter(e=>Array.isArray(e)&&e.length>1),zSoonD=d=>zSoon().some(e=>e[1]===d);
+const ZSP=[[[129,333],[178,333],[227,333]],[[220,138],[245,138],[270,138]],[[422,236],[478,236],[534,236]]],zSoon=()=>S.Z.nx.filter(e=>Array.isArray(e)&&e.length>1),zSoonD=d=>zSoon().some(e=>e[1]===d);
 const zAsk=(d,X=S.Z)=>X.o.filter(o=>o[1]===d).length,zEarly=(X=S.Z)=>{let n=0;for(let d=0;d<9;d++)n+=Math.max(0,zFly(d,X)-zAsk(d,X));return n};
 /* may this dish be started before a guest asks: a cloud shows it, it can be finished in the kitchen, and there is a place left for it */
 const zAhead=(d,X=S.Z)=>{const C=zC();return C===0?kSoon(d,X):C===2?false:!zD(d).st.some(q=>q[0]==='table')&&zD(d).st.length>0&&zAsk(d,X)+X.nx.filter(e=>e[1]===d).length>zFly(d,X)&&zEarly(X)<3};
