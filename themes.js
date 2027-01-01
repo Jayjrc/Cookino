@@ -5,7 +5,7 @@ globalThis.TCLOTH=i=>[['#d8432f','#96281a','#ff8a70'],['#3b74d4','#234c94','#86b
    MENUS     one block for each cuisine and stage, with five dishes and a drink. The notes above it explain the format.
    KITCHENS  map: 9 rows of 17. Floor ".", counter "#", chopping board "B", pot "O", pan "N", plating table "P", drinks "D",
              serving window "V", compost "X", and a to k are the ingredient crates (a spare crate becomes a plain counter).
-             Keep row 8, second from the bottom, clear: chefs start there. Music is in music/v2/, three tracks named after the kitchen.
+             Keep row 8, second from the bottom, clear: chefs start there. Music is in music/, three tracks named after the kitchen.
    FOODS     ingredients: [name, sprite, main colour, dark, light, how it is prepared at a board: 1 to chop, or shave, whisk, shape, marinate, bread]
    A picture is a list of rectangles: colour letter from INK, then x,y,width,height. */
 const INK={o:'#4a2412',w:'#ffffff',W:'#e2dcc8',c:'#fff0cf',y:'#f6c868',Y:'#dc9a3a',b:'#8a4b26',B:'#5f2f16',t:'#b5733c',g:'#6fb53a',G:'#3f7d2c',r:'#e2452f',R:'#a8281f',n:'#f58a2c',s:'#f58a68',S:'#ffd0b8',p:'#ee9a92',u:'#8a56b8',U:'#c3a0e6',i:'#eafaff',I:'#a8dcf2',k:'#1f3d30',a:'#7a3a33',f:'#fbdfe6',e:'#ffd84f',d:'#e5a9ba',m:'#d9a04e',l:'#c9dfa0'};

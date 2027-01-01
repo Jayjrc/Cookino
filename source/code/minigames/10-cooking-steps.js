@@ -454,7 +454,7 @@ function beep(f,d=.06){if(!sound||!ac||asBot)return;f.forEach((v,i)=>{const o=ac
 /* sounds are in the music and sfx folders, or all beside this page if the folders were lost in an upload */
 let oneLevel=false;const getAudio=async p=>{const f=p.split('/').pop();if(oneLevel)return fetch(f);const a=await fetch(p);if(a.ok)return a;const b=await fetch(f);if(b.ok)oneLevel=true;return b};
 const fx=new Map();const clip=async n=>{if(!fx.has(n))fx.set(n,getAudio('sfx/'+n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).catch(()=>null));return fx.get(n)};
-async function sfx(n,v=.55){if(!sound||!ac||asBot)return;const b=await clip(n);if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=v;s.connect(g).connect(outF);s.start()}
+async function sfx(n,v=.55){if(!sound||!ac||asBot)return;const z=n==='sizzle',b=await clip(z?'sizzle_loop':n);if(!b)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=z?v*.6:v;s.connect(g).connect(outF);s.start();/* food that is turned over: a short piece of the frying sound */if(z){g.gain.setTargetAtTime(0,ac.currentTime+.5,.15);s.stop(ac.currentTime+1.3)}}
 let hum='',humS=null;async function hiss(n){if(n===hum)return;hum=n;if(humS){try{humS.stop()}catch{}humS=null}if(!n||!sound||!ac)return;const b=await clip(n);if(!b||hum!==n)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=.25;s.connect(g).connect(outF);s.start();humS=s}
 addEventListener('click',e=>{if(e.target.closest?.('button')&&!e.target.closest('#game,#pads'))sfx('ui_tap',.4)});
 for(const t of['pointerdown','pointerup','click','touchend','keydown'])addEventListener(t,wake,true);
@@ -471,10 +471,10 @@ async function song(){
  try{let b=tracks.get(id);if(!b){b=await ac.decodeAudioData(await(await getAudio('music/'+id+'.mp3')).arrayBuffer());tracks.set(id,b);if(tracks.size>3)tracks.delete(tracks.keys().next().value)}
   if(playing!==id)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=!/^(winner|loser)/.test(id);g.gain.value=.7;s.connect(g).connect(outM);s.start();voice={s,g};musBad=false;musBtn()}catch{if(playing===id){playing='';musBad=true;musBtn()}}}
 function conduct(){
- const tune=S?S.tu:1;let w='v2/menu_'+(S?S.mm:menuTune);
- if(S&&mode==='play'&&S.gm===6&&S.Z)w=S.Z.p===2?(zStars()?'winner_':'presenting_')+tune:S.Z.p===1&&S.Z.t<=15?'timer_'+tune:'v2/'+THEMES[S.th].kit+'_'+S.mu;else if(S&&mode==='play'&&S.gm===5)w=S.A.i===7?'winner_'+tune:S.A.p===1&&S.A.t<=12&&S.A.i>3?'timer_'+tune:'v2/'+THEMES[S.th].kit+'_'+S.mu;else if(S&&mode==='play')w=S.ph==='v'||S.gm===4&&S.ph!=='p'?'presenting_'+tune:S.ph==='p'&&S.t<=15?'timer_'+tune:'v2/'+THEMES[S.th].kit+'_'+S.mu;
+ const tune=S?S.tu:1;let w='menu_'+(S?S.mm:menuTune);
+ if(S&&mode==='play'&&S.gm===6&&S.Z)w=S.Z.p===2?(zStars()?'winner_':'presenting_')+tune:S.Z.p===1&&S.Z.t<=15?'timer_'+tune:''+THEMES[S.th].kit+'_'+S.mu;else if(S&&mode==='play'&&S.gm===5)w=S.A.i===7?'winner_'+tune:S.A.p===1&&S.A.t<=12&&S.A.i>3?'timer_'+tune:''+THEMES[S.th].kit+'_'+S.mu;else if(S&&mode==='play')w=S.ph==='v'||S.gm===4&&S.ph!=='p'?'presenting_'+tune:S.ph==='p'&&S.t<=15?'timer_'+tune:''+THEMES[S.th].kit+'_'+S.mu;
  else if(S&&mode==='end'){const m=S.P[meId]?.t??0,a=S.T[m].s,b=S.T[1-m].s;w=performance.now()-endAt<(WIN+1.9)*1000?'':flop()?'loser_'+tune:!vs()||a>b?'winner_'+tune:a<b?'loser_'+tune:'presenting_'+tune}
  if(w!==wanted){wanted=w;song();for(const i of['mus1','mus2'])$(i).title=TITLES[w]?'Playing: '+TITLES[w]:''}}
 /* shown when you point at the Music button */
-const TITLES={'v2/filipino_1':'Fiesta rondalla','v2/filipino_2':'Harana by the sea','v2/filipino_3':'Jeepney groove','v2/japanese_1':'Lantern festival','v2/japanese_2':'Ramen counter','v2/japanese_3':'Canal in bloom','v2/korean_1':'Neon pocha','v2/korean_2':'Night market drums','v2/korean_3':'City lights','v2/menu_1':'Sunrise farm','v2/menu_2':'Town square waltz','v2/menu_3':'Let’s cook!'};
+const TITLES={'filipino_1':'Fiesta rondalla','filipino_2':'Harana by the sea','filipino_3':'Jeepney groove','japanese_1':'Lantern festival','japanese_2':'Ramen counter','japanese_3':'Canal in bloom','korean_1':'Neon pocha','korean_2':'Night market drums','korean_3':'City lights','menu_1':'Sunrise farm','menu_2':'Town square waltz','menu_3':'Let’s cook!'};
 

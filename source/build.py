@@ -7,7 +7,8 @@ HERE = pathlib.Path(__file__).resolve().parent
 OUT = HERE.parent / "index.html"
 
 page = sorted((HERE / "page").glob("*.html"))
-code = sorted((HERE / "code").glob("*.js"))
+# the folders in source/code are only for finding things. The numbers give the order
+code = sorted((HERE / "code").rglob("*.js"), key=lambda p: p.name)
 # the last page part closes the game, so all the code goes before it
 parts = page[:-1] + code + page[-1:]
 text = "".join(p.read_text(encoding="utf-8") for p in parts)
