@@ -342,7 +342,7 @@ function nextJob(){
  if(G.t==='bite')fishStart();G.m=null;if(MG[G.t])mgStart();
  if(G.t==='notes')G.notes=Array.from({length:G.n},(_,i)=>({k:'f',at:1.5+i*(.95-L.spd*.28),r:0}));
  $('gt').textContent=(G.list.length>1?(G.at+1)+' of '+G.list.length+'. ':'')+G.title;$('gh').textContent=KT(how());
- $('ga').hidden=/^(stir|fold|tilt)$/.test(G.t);{const a=G.gk==='egg'?'Catch':ACT[G.t];$('ga').textContent=a+(coarse()?'':' ('+KN('f')+')')}$('gb').hidden=true;$('gx').textContent=coarse()?'Stop':'Stop ('+KN('q')+')';if(G.m?.farm)farmTell(G.look);if(G.t==='cook')ckStart();if(G.m?.steps||G.m?.done)mgSay(G.m.steps?wStep():'press')}
+ $('ga').hidden=/^(stir|fold|tilt)$/.test(G.t);{const a=G.gk==='egg'?'Catch':ACT[G.t];$('ga').textContent=a+(coarse()?'':' ('+KN('f')+')')}$('gb').hidden=true;$('gx').textContent=coarse()?'Stop':'Stop ('+KN('q')+')';if(G.m?.farm)farmTell();if(G.t==='cook')ckStart();if(G.m?.steps||G.m?.done)mgSay(G.m.steps?wStep():'press')}
 const gChef=()=>{if(FEA())return me.x/640;if(ADV())return me.x/(aBig()?960:480);const m=parseFloat($('hud').style.getPropertyValue('--mid'));return KPX&&m?(KPX+(m-KPX)*me.x/(KW/2))/innerWidth:.3};
 function jobRoom(){const b=$('game'),c=$('tip');if(!G||b.hidden)return;b.classList.toggle('kb',!coarse());if(!coarse()){b.style.top=b.style.width=b.style.left='';if(b.gg!==G.list){b.gg=G.list;b.classList.toggle('lf',gChef()>=.5)}return}b.style.top=b.style.width='';const q=c.hidden?null:c.getBoundingClientRect(),H=innerHeight;if(!q||!q.height||q.bottom>H*.4)return;const a=b.getBoundingClientRect(),z=a.width/b.offsetWidth||1,low=q.bottom+6;if(a.top>=low)return;const sd=$('side').getBoundingClientRect(),w=Math.min(b.offsetWidth,sd.width&&sd.left>innerWidth*.6?(2*sd.left-innerWidth)/z-8:9999,((H-low-10)/z-(b.offsetHeight-$('gcv').offsetHeight))*1.82+36);if(w<330)return;b.style.width=Math.floor(w)+'px';b.style.top=Math.round((low+H-4)/2)+'px'}
 setInterval(jobRoom,250);
@@ -361,7 +361,7 @@ function press(k='f'){
  if(G.lock>0)return;
  if(G.t==='chop'){const d=Math.abs(G.x-(G.i+1)/(G.n+1))/L.win;G.tries++;if(d<=1){G.sum+=close(d);G.i++;G.lock=.12;sfx('chop_single');if(G.i>=G.n)endGame(G.sum/G.tries)}else{G.lock=.3;G.slip=.3;beep([140])}}
  if(G.t==='flip'){const d=Math.abs(G.v-.7)/(L.win*1.1);G.sum+=d<=1?close(d):clamp(.5-(d-1)*.3,0,.5);nextSide()}}
-function release(){if(G&&G.t==='cook'&&G.m){if(G.m.D.p==='keep'){G.hold=false;G.m.want=null;return}return ckRelease()}if(G&&(G.t==='roll'||G.t==='wrap'))G.hold=false;if(G&&G.t==='bite'&&!G.over)biteLift();if(G&&G.t==='grip')G.hold=false;if(G&&G.t==='pour'&&G.hold&&!G.over){G.hold=false;const d=Math.abs(G.v-G.aim)/L2();endGame(d<=1?close(d):clamp(.5-(d-1)*.2,0,.5))}}
+function release(){if(G&&G.t==='farm')G.hold=false;if(G&&G.t==='cook'&&G.m){if(G.m.D.p==='keep'){G.hold=false;G.m.want=null;return}return ckRelease()}if(G&&(G.t==='roll'||G.t==='wrap'))G.hold=false;if(G&&G.t==='bite'&&!G.over)biteLift();if(G&&G.t==='grip')G.hold=false;if(G&&G.t==='pour'&&G.hold&&!G.over){G.hold=false;const d=Math.abs(G.v-G.aim)/L2();endGame(d<=1?close(d):clamp(.5-(d-1)*.2,0,.5))}}
 const L2=()=>G.L.win*.7;
 function nextSide(){G.i++;G.jump=.35;G.v=0;beep([300,420],.04);if(G.i>=G.n)endGame(G.sum/G.n)}
 function spin(d){if(!G||G.t!=='stir'||G.over||G.fr)return;G.a+=d;G.turn+=d;if(G.turn<0)G.turn=0;if(G.turn>=G.n*Math.PI*2)endGame(clamp(1.5-G.T/(G.n*G.L.par)*.5-G.tries*.05,.2,1))}
@@ -381,7 +381,7 @@ const F57={a:'7E1111117E',b:'7F49494936',c:'3E41414122',d:'7F4141221C',e:'7F4949
 const glyph=(g,k,x,y,c)=>{const h=F57[KEYS[k]??''];if(!h)return;for(let i=0;i<5;i++){const v=parseInt(h.slice(i*2,i*2+2),16);for(let j=0;j<7;j++)if(v>>j&1)R(g,c,x+i,y+j,1,1)}};
 const cap=(g,k,x,y,on)=>{R(g,PAL.o,x-8,y-8,17,17);R(g,on?'#ffd84f':'#e6d3ae',x-7,y-7,15,13);R(g,on?'#c98325':'#b79a63',x-7,y+6,15,2);glyph(g,k,x-2,y-4,PAL.o)};
 const pieces=(cx,cy,r,z)=>{const it=G.item[0]===PLATE||G.item==='~'?'':G.item;[...it].forEach((c,i,a)=>{const w=G.a*.9+i*Math.PI*2/a.length+1;big(c,cx+Math.cos(w)*r-5*z,cy+Math.sin(w)*r*.8-4*z,z)})};
-function game(dt){game0(dt);$('hud').classList.toggle('bk',book>=0);if(G&&FINE)LT.lamp(gg,performance.now(),G)}
+function game(dt){game0(dt);$('hud').classList.toggle('bk',book>=0);if(G&&FINE&&G.t!=='farm')LT.lamp(gg,performance.now(),G)}
 function game0(dt){
  if(!G)return;const g=gg,L=G.L,p=S.P[meId],k=p&&S.T[p.t].k[G.st];
  if(G.kind==='feast'?!p||S.ph!=='p'||S.Z?.p!==1:G.kind==='adv'?!p||S.ph!=='p'||S.A?.i!==G.ai||S.A.p!==1:!p||S.ph!=='p'||(G.kind==='serve'?p.h!==G.was:G.kind==='drink'?p.h:G.kind==='gather'?!!p.h:G.kind==='fire'?!G.over&&S.T[p.t].f?.[0]!==G.st:!k||k.i!==G.was||G.kind==='grip'&&(k.g>=1||!mates(p.t).some(q=>q.p.tj===G.st))))return closeGame();

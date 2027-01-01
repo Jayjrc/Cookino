@@ -50,7 +50,6 @@ $('acv').addEventListener('pointerdown',e=>{if(mode!=='play'||!S||!S.P[meId]||S.
 /* the big moments of Adventure: drag to push or pull, tap to hit */
 addEventListener('pointermove',e=>{const b=goBeat;if(!b||e.pointerId!==b.id)return;let x=(e.clientX-b.x)/42,y=(e.clientY-b.y)/42;const l=Math.hypot(x,y);if(l<.3){stick.x=stick.y=0;return}b.m=1;if(l>1){x/=l;y/=l}stick.x=x;stick.y=y});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{const b=goBeat;if(!b||e.pointerId!==b.id)return;goBeat=null;stick.x=stick.y=0;if(!b.m&&t==='pointerup'&&mode==='play'&&S&&ADV()&&aBeat())aCombo('f')});
-function farmHand(x,y,t){if(t==='down')farmTouch(x,y)}
 /* ───────── mini games by hand: swipe to cut, rub to beat and squeeze, slide the spoon, hold to pour. 320 by 176 ───────── */
 function pointerPlay(){let P=null,ang=null;const XY=e=>{const r=gc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*176]},spinA=(x,y)=>Math.atan2(y-88,x-160),
  cutX=x=>{const c=bigCut(G.item);return(x-(160-c.width/2)-G.i*2.5)/c.width},
