@@ -182,6 +182,6 @@ function larderUI(){
  const x=el('button','plain',coarse()?'Close':'Close ('+KN('q')+')');x.onclick=closeLarder;
  b.replaceChildren(top,shelves(h,list,(o,e)=>{if(o.x){ldMsg='No dish tonight uses '+o.x.n+'. Pick something else';beep([160],.05);return}const r=send(LD.st,15+slots().indexOf(o.q));if(r==='take'){sfx('ingredient_pop');closeLarder()}else{ldMsg=r==='empty'?'Out of '+nameOf(o.q)+'. '+deliveryTxt(T):'Your hands are full';beep([160],.05)}}),...(coarse()?[]:[el('p','lkeys','W A S D or arrows to move, E to take it')]),x);shelfMark()}
 /* clicking the fridge, the cupboard or anything else in the kitchen with the mouse */
-function clickWorld(e){if(mode!=='play'||S?.gm!==3||S.ph!=='p'||G||!S.P[meId])return;if(LD)return closeLarder();const k=(devicePixelRatio||1)/sc,x=Math.floor((e.clientX*k-ox-OX)/16),y=Math.floor((e.clientY*k-oy-OY)/16),up=y<0&&y>-3?0:y,ty=at(x,up);if(up<0||!'RG'.includes(ty))return;
+function shelfClick0(e){if(mode!=='play'||S?.gm!==3||S.ph!=='p'||G||!S.P[meId])return;if(LD)return closeLarder();const k=(devicePixelRatio||1)/sc,x=Math.floor((e.clientX*k-ox-OX)/16),y=Math.floor((e.clientY*k-oy-OY)/16),up=y<0&&y>-3?0:y,ty=at(x,up);if(up<0||!'RG'.includes(ty))return;
  if(Math.hypot(x*16+8-me.x,up*16+8-me.y)>44){flash('Walk up to the '+HOMES[ty][1]+' first');return}if(S.P[meId].h){flash('Put that down first');return}openLarder(up*MW+x)}
 

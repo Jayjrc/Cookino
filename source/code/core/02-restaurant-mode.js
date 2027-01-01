@@ -171,7 +171,7 @@ const rLive=(g,now)=>{const c=rCu();if(c===0)rGap(g,OX,OY,now);else if(c===2)rTr
    kinds: 1 bayanihan (carry the hut on the beat), 2 boodle fight (fill the long table), 3 kimjang (rub the kimchi, fill the jars), 4 tteok and 6 mochi (pound on the beat), 5 flowing noodles (catch them).
    S.R.ev is [kind, seconds so far, team score, which noodles are caught]. The guests wait and nothing burns meanwhile. First EVIN seconds to read, then EVLEN to play, then the result */
 const EVIN=4,EVLEN=15,EVOUT=3.2,EVK=[[1,2,1],[3,4,3],[5,6,5]],EVMAX=30;
-const EVT=[0,['Bayanihan!','Neighbors carry a whole house together. Press F when the ring closes on the yellow circle!','beat'],['Boodle fight!','Fill the long banana leaf table for everyone. Press E and F in turn, as fast as you can!','mash'],['Kimjang day!','Rub the chili paste into the cabbage and fill the jars. Press E and F in turn, as fast as you can!','mash'],['Pound the tteok!','Swing the big hammer together. Press F when the ring closes on the yellow circle!','beat'],['Flowing noodles!','Press F when noodles float past your ring. If you miss, a teammate can still catch them!','flow'],['Pound the mochi!','Swing the big hammer together. Press F when the ring closes on the yellow circle!','beat']];
+const EVT=[0,['Bayanihan!','Neighbors carry a whole house together. Press E when the ring closes on the yellow circle!','beat'],['Boodle fight!','Fill the long banana leaf table for everyone. Press E as fast as you can!','mash'],['Kimjang day!','Rub the chili paste into the cabbage and fill the jars. Press E as fast as you can!','mash'],['Pound the tteok!','Swing the big hammer together. Press E when the ring closes on the yellow circle!','beat'],['Flowing noodles!','Press E when noodles float past your ring. If you miss, a teammate can still catch them!','flow'],['Pound the mochi!','Swing the big hammer together. Press E when the ring closes on the yellow circle!','beat']];
 const evOn=()=>REST()&&S.ph==='p'&&!!S.R.ev,evHow=()=>EVT[S.R.ev[0]][2],evPlay=()=>{const t=S.R.ev[1]-EVIN;return t>=0&&t<=EVLEN};
 const evStep=()=>[1.15,1,.88][S.cs]-S.df*.06,evBeats=()=>Math.floor((EVLEN-1.2)/evStep()),evBeatAt=i=>1.2+i*evStep(),evWin=()=>[.24,.2,.16][S.df];
 /* the noodles: when each one starts, how long it floats, and where the rings are */
@@ -189,7 +189,7 @@ const evCatch=(e,i)=>{if(e[3]>>i&1)return;e[3]|=1<<i;e[2]+=evGold(i)?2:1};
 /* a press. The timing is judged on each player's own computer */
 let evK='',evKey='e',evBuf=0,evSent=0,evHit=0,evMiss=0,evDone=-1,evFx=[];
 function evPress(k){if(!evOn()||!S.P[meId]||!evPlay())return;const h=evHow(),t=S.R.ev[1]-EVIN;
- if(h==='mash'){if(coarse()||k==='any')k=evKey;if(k!==evKey){beep([150],.03);return}evKey=evKey==='e'?'f':'e';evBuf++;evHit=.12;beep([evKey==='e'?330:415],.03);if(evBuf>=6)evFlush();return}
+ if(h==='mash'){evKey=evKey==='e'?'f':'e';evBuf++;evHit=.12;beep([evKey==='e'?330:415],.03);if(evBuf>=6)evFlush();return}
  if(h==='beat'){const i=Math.round((t-1.2)/evStep());if(i<0||i>=evBeats()||i===evDone)return;evDone=i;const d=Math.abs(t-evBeatAt(i));if(d<=evWin()){send(0,30,.05);evHit=.3;beep([523,659],.05);evFx.push([d<evWin()*.4?'Perfect!':'Good!',performance.now()])}else{evMiss=.3;beep([150]);evFx.push(['Too '+(t<evBeatAt(i)?'early':'late'),performance.now()])}return}
  const L=evTeam(),z=evZone(Math.max(0,L.findIndex(p=>p.me)),L.length),e=S.R.ev;let b=-1,m=9;for(let i=0;i<evN();i++)if(!(e[3]>>i&1)){const d=Math.abs((t-evNood(i))/evFlow()-z);if(d<m){m=d;b=i}}
  if(b>=0&&m<[.085,.07,.055][S.df]){send(b,31);evHit=.25;beep(evGold(b)?[784,988]:[587,740],.05);evFx.push([evGold(b)?'Golden noodles!':'Got it!',performance.now()])}else{evMiss=.25;beep([150])}}
@@ -251,7 +251,7 @@ function evScene(g,now){const X=S.R,e=X.ev,[kind,t0,sc,caught]=e,t=t0-EVIN,L=evT
   look1.forEach((k,i)=>{const z=evZone(i,n),x=z*320,y=Y(z),mine=i===mi,hot=mine&&evHit>0;for(let a=0;a<40;a++){const q=a/40*6.283;R(g,hot?'#ffffff':mine?'#ffd23a':'#ffffff90',x+Math.cos(q)*24,y+Math.sin(q)*15,3,3)}evWho(g,k,x,172,2,cheer||(hot?'~':''),cheer?0:3)});for(let i=0;i<Math.min(8,Math.round(f*8));i++)evPl(g,'bw',26,18,4+i*39.5,2,p=>{p(poly(2,6,24,6,19,16,7,16),['#e2452f','#96241a','#ff9a80'],4);p(ov(13,6,10,4),['#fffaf0','#d8ccb4','#ffffff'],2)})}
  /* the ring that closes on the beat */
  if(h==='beat'&&run&&ib<evBeats()){const u=clamp(near,0,1),x=160,y=kind===1?154:46,r=13+u*(kind===1?22:34);const rg=(r,c,w)=>{for(let a=0;a<72;a++){const q=a/72*6.283;R(g,c,x+Math.cos(q)*r-w/2,y+Math.sin(q)*r-w/2,w,w)}};if(kind!==1){}disc(g,x,y,14,O3);disc(g,x,y,12,evHit>0?'#ffffff':'#ffd23a');evText(g,coarse()?'•':KN('f'),x,y+6,16,O3);rg(r,evMiss>0?'#ff5a3a':'#ffffff',3)}
- if(h==='mash'&&run)for(const[k,x]of[['e',24],['f',296]]){const on=evKey===k,b=on&&!calm?Math.round(Math.abs(Math.sin(now/90))*5):0;keycap(g,k,x,150-b,on)}
+ if(h==='mash'&&run){const b=calm?0:Math.round(Math.abs(Math.sin(now/90))*5);keycap(g,'e',296,150-b,true)}
  /* the team bar */
  {const W=180,x=70,y=kind===5?158:6,w=Math.round(W*f);if(kind!==5){R(g,O3,x-3,y,W+6,14);R(g,'#fff3cf',x-1,y+2,W+2,10);R(g,'#5a3a30',x,y+3,W,8);R(g,f>=1?'#ffd23a':'#6db23c',x,y+3,w,8);R(g,'#ffffff66',x,y+4,w,2);for(const q of[1/3,2/3])R(g,O3,x+W*q,y+3,2,8)}}
  evFx=evFx.filter(a=>now-a[1]<700);for(const[s,a]of evFx.slice(-1))evText(g,s,160,(kind===5?60:kind===1?84:88)-(now-a)/60,17,/Too/.test(s)?'#ff9a80':'#ffe26a');
@@ -259,7 +259,7 @@ function evScene(g,now){const X=S.R,e=X.ev,[kind,t0,sc,caught]=e,t=t0-EVIN,L=evT
  if(over){const c=Math.round(EVMAX*f)+(f>=1?10:0),st=f>=.95?3:f>=.6?2:f>=.25?1:0;[[118,16],[160,20],[202,16]].forEach(([x,r],i)=>jStar(g,x,52,r,i<st?1:0));evText(g,'+'+c+' coins',160,92,22,'#ffe26a')}}
 let evGuest=0;
 function evDraw(now,dt){const box=$('evp'),on=evOn();evHit-=dt;evMiss-=dt;dizzy-=dt;if(!on){if(!box.hidden){box.hidden=true;evBuf=0;$('world').focus({preventScroll:true})}return}
- const e=S.R.ev,k=S.cs+'.'+e[0];if(evK!==k||box.hidden){evK=k;evKey='e';evBuf=0;evDone=-1;evFx=[];closeGame();closeLarder();keys.clear();box.hidden=false;const T=EVT[e[0]];$('evt').textContent=T[0];$('evh').textContent=KT(coarse()?T[1].replace('Press E and F in turn','Tap the picture').replace('Press F','Tap the picture'):T[1]);chime('order');beep([523,659,784],.12)}
+ const e=S.R.ev,k=S.cs+'.'+e[0];if(evK!==k||box.hidden){evK=k;evKey='e';evBuf=0;evDone=-1;evFx=[];closeGame();closeLarder();keys.clear();box.hidden=false;const T=EVT[e[0]];$('evt').textContent=T[0];$('evh').textContent=KT(coarse()?T[1].replace('Press E','Tap the picture'):T[1].replace('Press E','Press E or click the picture'));chime('order');beep([523,659,784],.12)}
  if(performance.now()-evSent>220)evFlush();const t=e[1]-EVIN;$('evs').textContent=t<0?'Get ready!':t<EVLEN?Math.ceil(EVLEN-t)+'s':e[0]===3?'Tomorrow the jars earn '+Math.round(6*evFrac())*3+' more coins!':'Well done, everyone!';evScene($('evc').getContext('2d'),now)}
 
 /* ph: l lobby, c countdown, p playing, b break between courses, e end */

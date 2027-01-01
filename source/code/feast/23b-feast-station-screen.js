@@ -54,4 +54,4 @@ function jPaint(X,g,K,{txt,pic,box,F},now){if(X.p!==1)return;const last=X.tm>=JL
  if(!last)for(let i=0;i<3;i++)num(i,px+7+i*14,55.4,i===jPin&&o?5.6:4.4,!!jSl(X,i));jTap=px;if(o)num(jPin,16,17.5,8.4)}
 let jTap=0;
 /* a tap on a number, a window or a box opens that bento too */
-$('acv').addEventListener('pointerdown',e=>{if(mode!=='play'||!S||!FEA()||zC()!==2||S.Z.p!==1||G)return;const q=$('acv').getBoundingClientRect(),x=(e.clientX-q.left)/q.width*640,y=(e.clientY-q.top)/q.height*360;let i=y>47&&y<64&&x>jTap&&x<jTap+42?Math.floor((x-jTap)/14):-1;if(i<0&&y>72&&y<150){const o=S.Z.jo.find(o=>Math.abs(JWN[o[0]]-x)<30);if(o)i=o[9]}if(i<0&&y>212&&y<274)i=JBX.findIndex(b=>Math.abs(b-x)<27);if(i>=0&&i<3)jOpenB(i)});
+$('acv').addEventListener('pointerdown',e=>{if(mode!=='play'||!S||!FEA()||zC()!==2||S.Z.p!==1||G)return;const q=$('acv').getBoundingClientRect(),x=(e.clientX-q.left)/q.width*640,y=(e.clientY-q.top)/q.height*360;let i=y>47&&y<64&&x>jTap&&x<jTap+42?Math.floor((x-jTap)/14):-1;if(i<0&&y>72&&y<150){const o=S.Z.jo.find(o=>Math.abs(JWN[o[0]]-x)<30);if(o)i=o[9]}if(i<0&&y>212&&y<274)i=JBX.findIndex(b=>Math.abs(b-x)<27);if(i>=0&&i<3){jOpenB(i);if(y<150)e.taken=1}});

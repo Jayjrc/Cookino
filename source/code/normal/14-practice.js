@@ -6,16 +6,16 @@ function practice(){leave();foes=0;host=true;meId='solo';team=0;S=newState(1,0,7
 const got=(...L)=>L.some(x=>myH().includes(x)||inK(s=>s.i.includes(x)))||S.T[0].d>0,plate27=()=>PLATE+TH.menu[0].k;
 /* [title, what to do, the same on a phone, when it is done] */
 const LESSON=[
- ['Walk around','Use W A S D or the arrow keys. Hold Shift to run faster.','Move the round stick on the left.',()=>tut.walk>70],
- ['Follow the glow','A table wants kimchi fried rice. The yellow glow shows your next step. Go to the fridge and press E, then take the kimchi with E.','A table wants kimchi fried rice. The yellow glow shows your next step. Go to the fridge, tap Grab, then tap the kimchi.',()=>got('K','k','2')],
- ['Chop it','Put the kimchi on a board with E, then press F to start. Press F each time the knife is over the line.','Put the kimchi on a board with Grab, then tap Cook to start. Tap when the knife is over the line.',()=>got('k','2')],
- ['Cook it','Take the kimchi with E and put it in a pan with E. Then press F to fry it.','Take the kimchi with Grab and put it in a pan. Then tap Cook to fry it.',()=>got('2')&&!inK((s,ty)=>ty==='N'&&s.i==='k')],
- ['Put it on a plate','It is ready! Take the rice with E and put it on a plate with E.','It is ready! Take the rice with Grab and put it on a plate.',()=>inK((s,ty)=>s.i[0]===PLATE&&s.i.includes('2'))||S.T[0].d>0],
- ['Get an egg from the farm','Fresh food is outside. Follow the glow to the chickens and press F.','Fresh food is outside. Follow the glow to the chickens and tap Cook.',()=>got('E','3')],
- ['Fry the egg','Put the egg in a pan with E, then press F.','Put the egg in a pan with Grab, then tap Cook.',()=>got('3')&&!inK((s,ty)=>ty==='N'&&s.i==='E')],
- ['Fill the plate','Bring the egg to the same plate with E. The green bar at the top shows what is done.','Bring the egg to the same plate with Grab. The green bar at the top shows what is done.',()=>myH()===plate27()||inK(s=>s.i===plate27())||S.T[0].d>0],
- ['Serve it','Take the plate with E and bring it to Serve. Press E there.','Take the plate with Grab and bring it to Serve. Tap Grab there.',()=>S.T[0].d>0],
- ['One more thing: a drink','Some tables want a drink too. Press F at Drinks to make it, then bring it to Serve with E.','Some tables want a drink too. Tap Cook at Drinks to make it, then bring it to Serve.',()=>!S.T[0].dk.length]];
+ ['Walk around','Click where you want to go, or use W A S D. Hold Shift to run faster.','Tap where you want to go. Tap twice to run.',()=>tut.walk>70],
+ ['Follow the glow','A table wants kimchi fried rice. The yellow glow shows your next step. Click the fridge, or walk there and press E. Then pick the kimchi.','A table wants kimchi fried rice. The yellow glow shows your next step. Tap the fridge, then tap the kimchi.',()=>got('K','k','2')],
+ ['Chop it','Put the kimchi on a board: click it or press E. Do that again to start. Then swipe down along the line.','Tap a board to put the kimchi there. Tap it again to start. Then swipe down along the line.',()=>got('k','2')],
+ ['Cook it','Take the kimchi with E and put it in a pan with E. Press E again to fry it.','Tap the kimchi to take it, then tap a pan. Tap the pan again to fry it.',()=>got('2')&&!inK((s,ty)=>ty==='N'&&s.i==='k')],
+ ['Put it on a plate','It is ready! Take the rice with E and put it on a plate with E.','It is ready! Tap the pan to take the rice, then tap the plating table.',()=>inK((s,ty)=>s.i[0]===PLATE&&s.i.includes('2'))||S.T[0].d>0],
+ ['Get an egg from the farm','Fresh food is outside. Follow the glow to the chickens and press E.','Fresh food is outside. Follow the glow and tap the chickens.',()=>got('E','3')],
+ ['Fry the egg','Put the egg in a pan with E, then press E again.','Tap a pan to put the egg in. Tap it again to fry it.',()=>got('3')&&!inK((s,ty)=>ty==='N'&&s.i==='E')],
+ ['Fill the plate','Bring the egg to the same plate with E. The green bar at the top shows what is done.','Take the egg and tap the same plate. The green bar at the top shows what is done.',()=>myH()===plate27()||inK(s=>s.i===plate27())||S.T[0].d>0],
+ ['Serve it','Take the plate with E and bring it to Serve. Press E there.','Tap the plate to take it, then tap Serve.',()=>S.T[0].d>0],
+ ['One more thing: a drink','Some tables want a drink too. Press E at Drinks to make it, then bring it to Serve with E.','Some tables want a drink too. Tap Drinks to make it, then tap Serve.',()=>!S.T[0].dk.length]];
 function lesson(dt,now){
  if(!tut||!S?.pr)return;const b=$('coachbox'),T=S.T[0];if(me.m)tut.walk+=dt*78;const L=LESSON[tut.i];
  if(L&&now-tut.t>800&&L[3]()){tut.i++;tut.t=now;sfx('correct',.5);if(tut.i===LESSON.length-1)T.dk=[{n:0,t:170,m:170}]}

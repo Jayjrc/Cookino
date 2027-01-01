@@ -1,17 +1,18 @@
 /* ───────── session ───────── */
 const saved=(()=>{try{return JSON.parse(localStorage.getItem('cookino')||'{}')||{}}catch{return{}}})();
 /* ───────── hotkeys the player can change. The game itself always works with the normal keys (NORMAL); KEYS holds the player's own key for each ───────── */
-const NORMAL=[['w','Walk up'],['a','Walk left'],['s','Walk down'],['d','Walk right'],['e','Grab and serve'],['f','Chop, cook, drinks'],['shift','Dash'],['r','Throw'],['q','Switch or stop'],['h','Ask for help'],['c','Recipes'],['t','All tables / big'],['1','Table 1'],['2','Table 2'],['3','Table 3']];
+const NORMAL=[['w','Walk up'],['a','Walk left'],['s','Walk down'],['d','Walk right'],['e','Grab, cook, serve'],['shift','Dash'],['r','Throw'],['q','Switch or stop'],['h','Ask for help'],['c','Recipes'],['t','All tables / big'],['1','Table 1'],['2','Table 2'],['3','Table 3']];
 const CODES={Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',BracketLeft:'[',BracketRight:']',Minus:'-',Equal:'=',Backquote:'`',Backslash:'\\'},okKey=k=>k===' '||k==='shift'||/^[a-z0-9]$/.test(k)||Object.values(CODES).includes(k);
 const KEYS=Object.fromEntries(NORMAL.map(([k])=>[k,k]));let ownKeys=false;
+/* E, F and Space are one and the same key */Object.defineProperty(KEYS,'f',{get:()=>KEYS.e});
 const keysNew=()=>{ownKeys=NORMAL.some(([k])=>KEYS[k]!==k)};
 {const m=saved.ks;if(m&&typeof m==='object'){const t=NORMAL.map(([k])=>typeof m[k]==='string'&&okKey(m[k])?m[k]:k);if(new Set(t).size===t.length)NORMAL.forEach(([k],i)=>{KEYS[k]=t[i]})}keysNew()}
 const label1=k=>k===' '?'Space':k==='shift'?'Shift':k.toUpperCase(),KN=k=>label1(KEYS[k.toLowerCase()]??k);
 /* a sentence that names keys, with the player's own keys in it */
-const KT=t=>!ownKeys||typeof t!=='string'||t.length<2?t:t.replace(/(^|[^\w'’])(W A S D|WASD|[EFRCTQH]|Shift)(?![\w'’])/g,(m,a,k)=>a+(/^W/.test(k)?['w','a','s','d'].map(KN).join(' '):KN(k))).replace(/(ress )([123])\b/g,(m,a,k)=>a+KN(k));
+const KT=t=>!ownKeys||typeof t!=='string'||t.length<2?t:t.replace(/(^|[^\w'’])(W A S D|WASD|[ERCTQH]|Shift)(?![\w'’])/g,(m,a,k)=>a+(/^W/.test(k)?['w','a','s','d'].map(KN).join(' '):KN(k))).replace(/(ress )([123])\b/g,(m,a,k)=>a+KN(k));
 /* from the key on the keyboard to the game's normal key. A normal key that was moved away does nothing */
 const realKey=e=>{const k=e.key.toLowerCase(),c=e.code||'';return CODES[c]||(/^Digit\d$/.test(c)?c[5]:/^[a-z]$/.test(k)||!/^Key[A-Z]$/.test(c)?k:c.slice(3).toLowerCase())};
-const keyOf=e=>{const k=realKey(e);for(const c in KEYS)if(KEYS[c]===k)return c;return k in KEYS?'':k};
+const keyOf=e=>{const k=realKey(e);for(const c in KEYS)if(KEYS[c]===k)return c;if(k==='f'||k===' '||k==='k')return'e';return k in KEYS?'':k};
 
 let look=int(saved.k,0,11),sound=saved.s!==0,musOn=saved.m!==0,mode1=int(saved.d,0,2),tw1=saved.w===undefined?saved.r===undefined:saved.w===1,pick1=[0,1,2].map(i=>int(arr(saved.c,3)[i]??-1,-1,2)),S=null,mode='home',room=null,root=null,code='',host=false,meId='solo';
 /* the dish this chef is making: 0 to 2, easiest first. mates see it, but it never changes the kitchen */

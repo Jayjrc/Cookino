@@ -36,7 +36,7 @@ $('name').onchange=save;
 const make=n=>{if(teach)return withPractice(()=>make(n));const c=tidy($('own').value);if($('own').value.trim()&&!CODE.test(c)){say('Your room code needs 3 to 10 letters or numbers.',1);return}enter(c||newCode(),true,n)};$('mk').onclick=()=>make(2);
 const tryJoin=()=>{const c=readCode($('join').value);$('join').value=c;CODE.test(c)?withPractice(()=>enter(c)):say('Room codes have 3 to 10 letters or numbers.',1)};
 $('go').onclick=tryJoin;$('join').onkeydown=e=>{if(e.key==='Enter')tryJoin()};
-$('leave').onclick=()=>leave();$('quit').onclick=()=>leave();$('world').addEventListener('pointerdown',clickWorld);$('exit').onclick=()=>leave();
+$('leave').onclick=()=>leave();$('quit').onclick=()=>leave();$('world').addEventListener('pointerdown',e=>clickWorld(e));$('exit').onclick=()=>leave();
 /* copy that works in every browser, and a code box that takes a number, a link or a whole message */
 const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{}const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:0;top:0;opacity:0;user-select:text;-webkit-user-select:text';document.body.append(a);a.focus();a.select();a.setSelectionRange(0,999);let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok},
  copyBtn=(b,t,was)=>async()=>{b.textContent=await copyText(t())?'Copied!':t();setTimeout(()=>b.textContent=was,1800)},
@@ -68,7 +68,7 @@ function musBtn(){for(const i of['mus1','mus2'])$(i).textContent=!musOn?'Music o
 for(const i of['mus1','mus2'])$(i).onclick=()=>{const t=$(i).textContent;if(/^(Start|Music: try)/.test(t)){musOn=true;musBad=false}else if(!(performance.now()-woke<600))musOn=!musOn;if(musOn&&!volM){volM=80;vols()}musBtn();save();song()};
 
 const guiBtn=()=>{const p=mode==='play'&&!!S,on=guide||p&&!!S.pr;$('gui').disabled=p&&!!S.pr;$('gui').textContent=on?'Glow on':'Glow off';$('gui').title='On: the next thing to use glows, and the top bar says what to do. Off: only the steps of your dish.';$('gui').setAttribute('aria-pressed',on)};guiBtn();$('gui').onclick=()=>{guide=!guide;guiBtn();save();$('world').focus({preventScroll:true})};
-$('evc').onpointerdown=e=>{e.preventDefault();evPress(evOn()&&evHow()==='mash'?'any':'f')};
+$('evc').onpointerdown=e=>{e.preventDefault();evPress('e')};
 $('mvx').onclick=()=>{mvOn=false;mvA=-1;$('world').focus({preventScroll:true})};
 $('aset').onclick=()=>$('vol2').click();$('aexit').onclick=()=>leave();$('recb').onclick=()=>{turnPage();$('world').focus({preventScroll:true})};
 
@@ -94,11 +94,11 @@ $('name').addEventListener('input',menuBits);$('gm1').addEventListener('click',(
 scr(0);setTimeout(()=>{if($('join').value)scr(2)});
 
 /* go by the key's place on the board, so Caps Lock and other alphabets still work; accented Latin layouts keep their letters */
-const bind={e:grab,' ':grab,f:chop,k:chop,shift:rush,q:toggle,h:askHelp,r:toss,c:turnPage,escape:()=>{book=-1},1:()=>pickTable(0),2:()=>pickTable(1),3:()=>pickTable(2)};
+const bind={e:use,shift:rush,q:toggle,h:askHelp,r:toss,c:turnPage,escape:()=>{book=-1},1:()=>pickTable(0),2:()=>pickTable(1),3:()=>pickTable(2)};
 /* ───────── the settings box: sound, help on the screen and hotkeys ───────── */
 let waitKey='',keyMsg='';
 const stat=[];for(const box of document.querySelectorAll('#show,.keys')){const w=document.createTreeWalker(box,4);while(w.nextNode())stat.push([w.currentNode,w.currentNode.nodeValue])}
-function relabel(){for(const[n,t]of stat){const k=n.parentNode?.tagName==='KBD';n.nodeValue=k?(t==='WASD'?['w','a','s','d'].map(KN).join(ownKeys?' ':''):/^Arrows$/.test(t)?t:KN(t)):KT(t)}$('recb').textContent='Recipes ('+KN('c')+')';$('gb').textContent=KN('e');topKey=pickKey=recKey=callKey='';lobKey='';if($('coachbox').dataset.k)$('coachbox').dataset.k='-';keyRows()}
+function relabel(){for(const[n,t]of stat){const k=n.parentNode?.tagName==='KBD';n.nodeValue=k?(t==='WASD'?['w','a','s','d'].map(KN).join(ownKeys?' ':''):/^Arrows$/.test(t)?t:KN(t)):KT(t)}$('recb').textContent='Recipes ('+KN('c')+')';topKey=pickKey=recKey=callKey='';lobKey='';if($('coachbox').dataset.k)$('coachbox').dataset.k='-';keyRows()}
 function keyRows(){$('klist').replaceChildren(...NORMAL.filter(([k])=>k!=='t').map(([k,t])=>{const d=el('div','kr'),b=el('button','plain',waitKey===k?'Press a key…':'');if(waitKey!==k)b.textContent=label1(KEYS[k]);b.setAttribute('aria-label',t+': '+label1(KEYS[k])+'. Change');if(waitKey===k)b.className='plain wait';b.dataset.k=k;b.onclick=()=>{waitKey=waitKey===k?'':k;keyMsg='';keyRows();$('klist').querySelector('[data-k="'+k+'"]').focus({preventScroll:true})};const s=el('span');s.textContent=t;d.append(s,b);return d}));$('kmsg').textContent=keyMsg||'Click a key, then press the new one. The arrow keys always walk too.';$('kreset').disabled=!ownKeys}
 function setKey(k,n){const other=NORMAL.find(([c])=>c!==k&&KEYS[c]===n);if(other){KEYS[other[0]]=KEYS[k];keyMsg=label1(n)+' was used for “'+other[1]+'”, so that is now '+label1(KEYS[k])+'.'}else keyMsg='Saved.';KEYS[k]=n;keysNew();waitKey='';setAt=performance.now();save();relabel();$('klist').querySelector('[data-k="'+k+'"]').focus({preventScroll:true})}
 const setBits=()=>{const p=mode==='play'&&!!S;$('sglow').lastChild.textContent=guide||p&&S.pr?'On':'Off';$('sglow').setAttribute('aria-pressed',guide||p&&!!S.pr);$('sglow').disabled=p&&!!S.pr;$('stabs').lastChild.textContent=allT?'On':'Off';$('stabs').setAttribute('aria-pressed',allT)};
@@ -111,8 +111,8 @@ addEventListener('keyup',e=>{if(!$('vol').hidden&&e.key===' '&&e.target.closest?
 relabel();
 addEventListener('keydown',e=>{if(mode!=='play'||e.ctrlKey||e.metaKey||(e.target.type==='range'&&/^(Arrow|Home|End|Page|Tab)/.test(e.key)))return;wake();const k=keyOf(e);if(LD&&(k==='q'||k==='escape')){e.preventDefault();closeLarder();return}if(LD&&k==='tab')return;if(LD){e.preventDefault();if(!e.repeat||k!=='e'&&k!=='f'&&k!=='enter'&&k!==' ')shelfKey(k);return}if(G&&!(e.target.tagName==='BUTTON'&&(k===' '||k==='enter'))){if(k!=='tab')e.preventDefault();if(!e.repeat)gameKey(k);return}if(/^(arrow|[wasdefkqrch123 ]$|shift)/.test(k))e.preventDefault();if(!e.repeat&&ADV()&&aBeat()){const d={arrowup:'^',w:'^',arrowdown:'v',s:'v',arrowleft:'<',a:'<',arrowright:'>',d:'>'}[k];if(d)aCombo(d)}if(!e.repeat){if(k==='t'){if(!ADV()&&!FEA()&&!nMode())showAll()}else bind[k]?.()}keys.add(k)});
 addEventListener('pointerdown',skip);addEventListener('keydown',e=>{if(!e.repeat)skip()});
-addEventListener('keyup',e=>{const k=keyOf(e);keys.delete(k);if('ef k'.includes(k))release()});addEventListener('blur',()=>{keys.clear();release()});
+addEventListener('keyup',e=>{const k=keyOf(e);keys.delete(k);if(k==='e'){release();useUp()}});addEventListener('blur',()=>{keys.clear();useH=null;release()});
 {const s=$('stick'),n=$('nub');let id=null;const set=(x,y)=>{stick.x=x;stick.y=y;n.style.transform=`translate(${x*38}px,${y*38}px)`};
  s.onpointerdown=e=>{id=e.pointerId;s.setPointerCapture(id);s.onpointermove(e)};s.onpointermove=e=>{if(e.pointerId!==id)return;const r=s.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/46,y=(e.clientY-r.top-r.height/2)/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}l<.25?set(0,0):set(x,y)};s.onpointerup=s.onpointercancel=()=>{id=null;set(0,0)};
- $('bg').onpointerdown=grab;$('bw').onpointerdown=chop;$('bd').onpointerdown=rush;$('bt').onpointerdown=toss}
+ $('bg').onpointerdown=use;$('bg').onpointerup=useUp;$('bd').onpointerdown=rush;$('bt').onpointerdown=toss}
 

@@ -74,7 +74,7 @@ const DIFF=[
 const MODES=[['Free choice','You pick what to cook. Tables take any of the three dishes.','Cook any of the three dishes. Every table is happy with any of them.'],
  ['Normal','Each table asks for a dish. Too slow, and they leave and you lose points.','Each table asks for a certain dish by name. The faster you serve it, the more you earn. Too slow, and they leave and you lose points.'],
  ['Stations','Pick prep, cook or serve, and pass food along. Teamwork earns extra.','Pick a station: prep, cook or serve. Pass food over the counters and finish each dish together. More chefs on a dish means a bigger teamwork bonus.'],
- ['Normal','The regular game. Grow and cook fresh food, earn coins and buy upgrades between courses.','The fridge and the pantry are always full: walk up, press E, and pick the food you need. Fresh food is on the farm outside the door. Walk up and press F. Each one has its own quick game: pull up carrots, pick ripe tomatoes, go fishing, or milk the cow.'],
+ ['Normal','The regular game. Grow and cook fresh food, earn coins and buy upgrades between courses.','The fridge and the pantry are always full: walk up, press E, and pick the food you need. Fresh food is on the farm outside the door. Walk up and press E. Each one has its own quick game: pull up carrots, pick ripe tomatoes, go fishing, or milk the cow.'],
  ['Restaurant','New! One team, no rivals. Keep your restaurant open for three days.','You all cook on the same team. Keep your restaurant open for three days.'],
  ['Adventure','Three days, one team. Gather, get ready, then cook for the big day.','Three days, one team, up to 3 chefs. Day 1 you gather food, Day 2 you get everything ready, Day 3 you cook for the big day.'],
  ['Feast','One long meal, one team. Cook and serve at the same time.','One team, up to 3 chefs, 7 minutes. Guests sit all around you and keep eating: cook what the bubbles show and serve it right away.']];
@@ -106,7 +106,8 @@ const duoJob=st=>{const ty=at(st%MW,Math.floor(st/MW)),both=ty==='O',i=S.T[S.P[m
 const duoAt=(i,both=G.both)=>2.2+i*(both?1.7-.4*lv(S).spd:1.05-.35*lv(S).spd),duoN=both=>both?3+(S.df>1?1:0):6+S.df*2,duoMine=i=>G.both||i%2===(G.kind==='grip'?1:0),duoWin=()=>.09+G.L.win*.8;
 function duoReset(){G.T=0;G.own=Array(G.n).fill(0);G.pal='';G.seenT=-1;G.end=0;G.bot=null}
 const palName=()=>{const q=mates(S.P[meId].t).find(q=>G.kind==='grip'?q.p.tj===G.st:q.p.hd===G.st);return q?short(q):'your teammate'};
-const how=()=>G.m?.how?G.m.how[coarse()?1:0]:G.t!=='duo'?(coarse()?HOWT:HOW)[G.t]:(G.tr?'Out of time! Go again. ':'')+(G.both?(coarse()?'Tap':'Press F')+' at the same moment as '+palName():'Take turns with '+palName()+'. '+(coarse()?'Tap':'Press F')+' on the yellow ones');
+const how=()=>{const t=how0();return !t||coarse()||/or press E|click/i.test(t)?t:t.replace(/(^|[.!:] )Press E\b/,'$1Click or press E').replace(/([,:] )press E\b/,'$1click or press E').replace(/Hold E\b/,'Hold the mouse or E')};
+const how0=()=>G.m?.how?G.m.how[coarse()?1:0]:G.t!=='duo'?(coarse()?HOWT:HOW)[G.t]:(G.tr?'Out of time! Go again. ':'')+(G.both?(coarse()?'Tap':'Press E')+' at the same moment as '+palName():'Take turns with '+palName()+'. '+(coarse()?'Tap':'Press E')+' on the yellow ones');
 /* a hit is a digit from 1 to 9 for how close it was, and x is a miss */
 function duoPress(){let b=-1,e=9;for(let i=0;i<G.n;i++)if(duoMine(i)&&!G.own[i]){const d=Math.abs(duoAt(i)-G.T);if(d<e){e=d;b=i}}if(b<0||e>.5)return;const w=duoWin();if(e<=w){G.own[b]=Math.max(1,Math.round(close(e/w)*9));G.hit=.18;beep([G.both?440:560],.05)}else{G.own[b]='x';G.slip=.25;beep([140])}publish(true)}
 function duoStep(L,dt){
