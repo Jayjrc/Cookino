@@ -54,7 +54,7 @@ function drawGather(g,q){
 /* the picture of the job in hand. q: the colours of the food */
 /* the biggest size at which this food still fits on the board */
 const cutZ={};function bigCut(k){const id=TH.id+k;if(!cutZ[id]){let z=2.9;for(;z>1.9;z=Math.round((z-.2)*10)/10){const c=hdFood(k,z,1),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let l=1e3,r=0,u=1e3,b=0;for(let y=0;y<c.height;y+=2)for(let x=0;x<c.width;x+=2)if(d[(y*c.width+x)*4+3]>200){l=Math.min(l,x);r=Math.max(r,x);u=Math.min(u,y);b=Math.max(b,y)}if(b-u<=96&&r-l<=216)break}cutZ[id]=Math.max(1.9,z)}return hdFood(k,cutZ[id],1)}
-function drawJob(g,q){if(G.t!=='farm'&&gc.width!==320){gc.width=320;gc.height=176}if(G.over&&lastServe())return dishDone(g);if(G.t==='farm')return farmDraw(g);drawJob1(g,q);jobFx(g)}
+function drawJob(g,q){if(G.t!=='farm'&&gc.width!==320){gc.width=320;gc.height=176}if(G.over&&lastServe())return dishDone(g);if(G.t==='farm')return farmDraw(g);if(FINE&&!G.gk)FHAND.skin(g,()=>drawJob1(g,q));else drawJob1(g,q);jobFx(g)}
 function drawJob1(g,q){
  const L=G.L,O='#2e1422',T=G.T,now=performance.now();g.imageSmoothingEnabled=false;if(G.gk&&G.gk!=='milk')return drawGather(g,q);table3(g);if(MG[G.t])return mgDraw(g,q);
  const inP=/^(flip|stir)$/.test(G.t)?G.t==='stir'?3:2:0,food=(k,x,y,z)=>{const c=hdFood(k,z,inP);midStamp(g,c,x,y);return c},foods=(x,y,z,gap,hop=()=>0)=>G.t==='flip'&&G.kind==='pan'&&rawPic(G.item,'N',(G.i+G.v)/(G.n+.4),1.25)?midStamp(g,rawPic(G.item,'N',(G.i+G.v)/(G.n+.4),1.25),x,y-hop(0)):G.t==='flip'&&G.item.length>2?[...G.item].forEach((k,i)=>food(k,x+[-36,32,-6,36][i%4],y-4+[-14,-12,17,18][i%4]-hop(i),.74)):G.t==='flip'&&G.item.length>1?[...G.item].forEach((k,i)=>food(k,x+(i?34:-34),y-hop(i),.9)):[...G.item].forEach((k,i,a)=>food(k,x+(i-(a.length-1)/2)*gap,y-hop(i),z)),shadow=(x,y,a,b)=>{g.globalAlpha=.28;disc(g,x,y,a,'#1a0a14',b/a);g.globalAlpha=1};
@@ -63,7 +63,7 @@ function drawJob1(g,q){
   const c=bigCut(G.item),n=G.n+1,x0=160-c.width/2,y0=100-c.height/2,w=c.width,sp=5;shadow(160,148,86,8);
   for(let i=0;i<n;i++){const a=Math.round(i*w/n),b=Math.round((i+1)*w/n),off=(Math.min(i,G.i)-G.i/2)*sp;g.drawImage(c,a,0,b-a,c.height,x0+a+off,y0,b-a,c.height)}
   if(!G.over){const t=x0+(G.i+1)/n*w+G.i/2*sp,z=L.win*w;g.globalAlpha=.3;R(g,'#8aff5a',t-z,28,z*2,128);g.globalAlpha=1;R(g,'#8ae054',t-z,28,2,128);R(g,'#8ae054',t+z-2,28,2,128);for(let i=0;i<16;i++)R(g,'#ffffff',t-1,30+i*8,3,5)}
-  const kx=x0+G.x*w+G.i/2*sp,down=G.lock>0&&G.i&&G.slip<=0;stamp(g,hdTool('knife',30,150,p=>{p(rr(8,2,14,52,6),['#7a4428','#40200e','#b07850'],6);p(curve(7,54,23,54,24,54,24,100,24,132,15,146,6,128,6,54),STEEL,7)}),kx-15,down?14:-32);
+  const kx=x0+G.x*w+G.i/2*sp,down=G.lock>0&&G.i&&G.slip<=0;stamp(g,hdTool('knife',30,150,p=>{p(rr(8,2,14,52,6),['#7a4428','#40200e','#b07850'],6);p(curve(7,54,23,54,24,54,24,100,24,132,15,146,6,128,6,54),STEEL,7)}),kx-15,down?14:-32);mitt(g,kx-10,(down?14:-32)+4,'y',1);
   if(G.slip>0)R(g,'#ff5a40',kx-2,20,5,130);ticks(g,G.n,G.i)}
  if(G.t==='beat'){const u=G.i/G.n,s=G.key==='f'?-1:1,j=G.hit>0?1:0;
   if(G.skin==='shake')drawFinish(g,q,T,shadow);else if(G.skin==='fire'){stamp(g,bigPan(),50,56);const h=1-u;for(const[c,k,w]of[['#d8341f',1,1],['#ff8a2a',.74,.8],['#ffe05a',.42,.55]])for(let i=0;i<13;i++){const x=132+(i-6)*11*w,f=h*k*(66+20*Math.sin(T*11+i*1.9)+(i%3)*10);for(let y=0;y<f;y+=2)R(g,c,x-(1-y/f)*9,126-y,(1-y/f)*18,2)}if(j)for(let i=0;i<26;i++)R(g,i%3?'#ffffff':'#bfe8ff',(s>0?60:150)+(i*13)%70,30+(i*23)%80,5,4);if(u>.4)steam(g,132,70,5,T)}
@@ -80,7 +80,7 @@ function drawJob1(g,q){
  if(G.t==='stir'){if(G.skin==='pot'){const k=Math.round(clamp((G.a+Math.PI/2)/(Math.PI*2*Math.max(1,G.n)),0,1)*5)/5;q=[0,1,2].map(i=>mixC(['#cfe2ea','#94b4c4','#f8ffff'][i],q[i],.12+.88*k))}const cx=160,cy=88;shadow(160,156,100,12);stamp(g,bigPot(),50,12);disc(g,cx,cy,78,q[1],.73);disc(g,cx,cy-1,75,q[0],.72);for(let i=0;i<34;i++){const a=i*2.4+G.a*.8,r=12+(i*17)%58;R(g,i%3?q[2]:q[1],cx+Math.cos(a)*r,cy+Math.sin(a)*r*.72,7,2)}
   for(let i=0;i<9;i++){const a=(T*1.4+i*.31)%1;disc(g,cx-54+(i*37)%108,cy-24+(i*23)%48,1+a*4,q[2])}
   if(G.kind==='pot'&&clearPot(TH.out[outOf(G.item)]))potFood(g,cx,cy,T);else [...(G.item==='~'?'':G.item)].forEach((k,i,a)=>{const w=G.a*.9+i*6.283/a.length+1;food(k,cx+Math.cos(w)*36,cy+Math.sin(w)*22,.7)});
-  const sx=cx+Math.cos(G.a)*46,sy=cy+Math.sin(G.a)*32;stamp(g,hdTool('spoon',110,110,p=>{p(tube([18,92,104,6],5),WOOD,6);p(ov(18,92,16,12,-.7),WOOD,9)}),sx-18,sy-92);steam(g,160,46,5,T);
+  const sx=cx+Math.cos(G.a)*46,sy=cy+Math.sin(G.a)*32;stamp(g,hdTool('spoon',110,110,p=>{p(tube([18,92,104,6],5),WOOD,6);p(ov(18,92,16,12,-.7),WOOD,9)}),sx-18,sy-92);mitt(g,sx+46,sy-96,'y',1);steam(g,160,46,5,T);
   if(!G.over){const d=nextDir(),P=[[160,24],[256,88],[160,150],[64,88]][d],b=Math.round(Math.abs(Math.sin(now/140))*4);g.globalAlpha=.45;disc(g,P[0],P[1],25,'#fff3a0');g.globalAlpha=1;keycap(g,'',P[0],P[1]-b,1);g.fillStyle='#3a1c0b';for(let i=0;i<9;i++){const w=1+i*2,o=i-5;d===0?g.fillRect(P[0]-i,P[1]-4-b+o,w,1):d===2?g.fillRect(P[0]-i,P[1]-4-b-o,w,1):d===1?g.fillRect(P[0]-o,P[1]-4-b-i,1,w):g.fillRect(P[0]+o,P[1]-4-b-i,1,w)}}
   R(g,O,8,14,24,148);R(g,'#fff3cf',10,16,20,144);R(g,'#5a3a30',12,18,16,140);const h=Math.round(140*clamp(G.turn/(G.n*Math.PI*2),0,1));R(g,'#6db23c',12,158-h,16,h);R(g,'#a8e07a',13,158-h,4,h)}
  if(G.t==='flip'){const w=L.win*1.1,up=G.jump>0?Math.sin(G.jump/.35*Math.PI)*46:0;shadow(150,152,110,12);stamp(g,bigPan(),62,52);if(!up)for(let i=0;i<14;i++){const a=(T*3+i*.37)%1;R(g,'#ffe08a',92+(i*31)%106,88+(i*17)%44-a*8,3,3)}
@@ -257,7 +257,7 @@ function sushiDraw(g,shadow,now){const m=G.m;stamp(g,hdTool('sboard',312,60,p=>{
  /* finished pieces wait at the back of the board */
  for(let i=0;i<m.done.length;i++){const x=58+i*62;shadow(x,150,26,4);rice(x,139,1,.5,0);fish(x+m.done[i]*7,129,.5)}
  const top=m.mode==='top',u=clamp(m.pr/4,0,1),x=160+(m.sq>0&&!top?m.sd*-2*m.sq:0),y=84;shadow(160,110,60,7);rice(x,y,u,1,m.sq);
- if(!top&&!G.over){const E=m.sq>0&&m.sd<0?m.sq:0,F=m.sq>0&&m.sd>0?m.sq:0;mitt(g,46+E*30,62,'y');mitt(g,228-F*30,62,'y',1);const b=Math.round(Math.abs(Math.sin(now/130))*4);for(const[k,a]of[['e',30],['f',290]]){const on=m.key===k;if(on){g.globalAlpha=.4;disc(g,a,40-b,25,'#fff3a0');g.globalAlpha=1}keycap(g,k,a,40-b,on)}for(let i=0;i<4;i++){R(g,'#2e1422',128+i*17,24,14,8);R(g,i<m.pr?'#7ed04a':'#6a4a3c',130+i*17,26,10,4)}}
+ if(!top&&!G.over){const E=m.sq>0&&m.sd<0?m.sq:0,F=m.sq>0&&m.sd>0?m.sq:0;mitt(g,46+E*30,62,'y');mitt(g,228-F*30,62,'y',1);const b=Math.round(Math.abs(Math.sin(now/130))*4);keycap(g,'e',290,40-b,true);for(let i=0;i<4;i++){R(g,'#2e1422',128+i*17,24,14,8);R(g,i<m.pr?'#7ed04a':'#6a4a3c',130+i*17,26,10,4)}}
  if(top&&!G.over){const dr=m.drop>=0,X=160+(dr?m.x0:wrapX())*96,Y=26+(dr?m.drop*m.drop*36:0);g.globalAlpha=.6;for(let j=0;j<4;j++)R(g,'#ffffff',159,42+j*7,2,4);g.globalAlpha=1;fish(dr?X+(160+m.x0*24-X)*m.drop:X,Y,1)}
  if(G.slip>0)for(let i=0;i<6;i++)R(g,'#ffffff',118+i*16,70+(i*11)%30,6,3);ticks(g,G.n,m.pc,163)}
 /* the farm by hand is in 10a */
