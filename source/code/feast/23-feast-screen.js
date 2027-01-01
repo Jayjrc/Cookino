@@ -52,7 +52,8 @@ function zSigns(X,g,now){const Z=S.Z;ZTB.forEach((x,t)=>{if(!zOpen(t)||Z.p!==1)r
 /* everything that moves. who: the chefs, [{x, y, h, d, m, lk, me}] */
 function zScene(g,now,who){const Z=S.Z,C=zC();FART.env(g,8,X=>{const L=[],A=(y,f)=>L.push([y,f]);
   if(C===2)jTrain(X,g,now);
-  for(const o of zPlace.occ)A(o.y===200?196:o.y===346?330:o.y,()=>g.drawImage(o.c,o.x,o.t,o.c.width/2,o.c.height/2));
+  /* the Korean vents hang from the ceiling: nobody bumps into them, and they turn see-through over a chef */
+  for(const o of zPlace.occ)if(C===1&&o.y===172)A(880,()=>{for(const x of ZTB){g.save();g.beginPath();g.rect(x-26,0,52,200);g.clip();if(who.some(q=>Math.abs(q.x-x)<34&&q.y<216))g.globalAlpha=.4;g.drawImage(o.c,o.x,o.t,o.c.width/2,o.c.height/2);g.restore()}});else A(o.y===200?196:o.y===346?330:o.y,()=>g.drawImage(o.c,o.x,o.t,o.c.width/2,o.c.height/2));
   if(C===1){zFoodOn(X,g,A,now);zGuests(A,g,now)}else if(C===0)kDraw(X,g,A,now,who);else jDraw(X,g,A,now,who);zPlaces(X,g,A);
   for(const o of who){const{x,y,d,m}=o;A(y,()=>{if(o.me)for(let a=0;a<6.283;a+=.09)R(g,'#ffd23a',x+Math.cos(a)*13-.5,y+Math.sin(a)*4-.5,1.5,1.5);const f=Math.floor(now/110)%2;X.HX.ch(o.lk,x,y-(m&&f?1:0),o.h||Z.p===2&&Math.floor(now/400+x)%2?'~':'',d,1,m?f?1:2:0);if(o.h)zHeld(X,g,o.h,x,y-(m&&f?1:0),now)})}
   L.sort((a,b)=>a[0]-b[0]);for(const q of L)q[1]();
