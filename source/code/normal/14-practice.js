@@ -6,9 +6,9 @@ function practice(){leave();foes=0;host=true;meId='solo';team=0;S=newState(1,0,7
 const got=(...L)=>L.some(x=>myH().includes(x)||inK(s=>s.i.includes(x)))||S.T[0].d>0,plate27=()=>PLATE+TH.menu[0].k;
 /* [title, what to do, the same on a phone, when it is done] */
 const LESSON=[
- ['Walk around','Click where you want to go, or use W A S D. Hold Shift to run faster.','Tap where you want to go. Tap twice to run.',()=>tut.walk>70],
- ['Follow the glow','A table wants kimchi fried rice. The yellow glow shows your next step. Click the fridge, or walk there and press E. Then pick the kimchi.','A table wants kimchi fried rice. The yellow glow shows your next step. Tap the fridge, then tap the kimchi.',()=>got('K','k','2')],
- ['Chop it','Put the kimchi on a board: click it or press E. Do that again to start. Then swipe down along the line.','Tap a board to put the kimchi there. Tap it again to start. Then swipe down along the line.',()=>got('k','2')],
+ ['Walk around','Use W A S D or the arrow keys. Hold Shift to run faster.','Tap where you want to go. Tap twice to run.',()=>tut.walk>70],
+ ['Follow the glow','A table wants kimchi fried rice. The yellow glow shows your next step. Walk to the fridge and press E. Then pick the kimchi.','A table wants kimchi fried rice. The yellow glow shows your next step. Tap the fridge, then tap the kimchi.',()=>got('K','k','2')],
+ ['Chop it','Put the kimchi on a board with E. Press E again to start. Then swipe down along the line.','Tap a board to put the kimchi there. Tap it again to start. Then swipe down along the line.',()=>got('k','2')],
  ['Cook it','Take the kimchi with E and put it in a pan with E. Press E again to fry it.','Tap the kimchi to take it, then tap a pan. Tap the pan again to fry it.',()=>got('2')&&!inK((s,ty)=>ty==='N'&&s.i==='k')],
  ['Put it on a plate','It is ready! Take the rice with E and put it on a plate with E.','It is ready! Tap the pan to take the rice, then tap the plating table.',()=>inK((s,ty)=>s.i[0]===PLATE&&s.i.includes('2'))||S.T[0].d>0],
  ['Get an egg from the farm','Fresh food is outside. Follow the glow to the chickens and press E.','Fresh food is outside. Follow the glow and tap the chickens.',()=>got('E','3')],

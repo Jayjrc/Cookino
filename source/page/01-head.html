@@ -3,16 +3,17 @@
 <title>Cookino</title>
 <meta name="description" content="A free online cooking game in cozy pixel art. Chop, cook and serve Filipino, Korean and Japanese dishes with friends or NPCs, in 1v1, 2v2 or 3v3.">
 <meta property="og:title" content="Cookino"><meta property="og:description" content="A free online cooking game in cozy pixel art. Chop, cook and serve Filipino, Korean and Japanese dishes with friends or NPCs, in 1v1, 2v2 or 3v3."><meta property="og:type" content="website"><meta property="og:image" content="https://jayjrc.github.io/Cookino/images/cover.png">
-<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="icon" type="image/png" href="images/icon.png"><link rel="apple-touch-icon" href="images/icon.png"><link rel="manifest" href="images/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cookino"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#2a1a10">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(self===top&&!/[?&]g(&|$)/.test(location.search)){
 document.write('</head><body style="margin:0;height:100%;overflow:hidden;background:#2a1a10"><style>html{height:100%}#gf{position:fixed;left:50%;top:50%;border:0;transform-origin:0 0;background:#2a1a10}</style><iframe id="gf" title="Cookino" allow="autoplay; clipboard-write; fullscreen; microphone; gamepad" src="'+location.pathname.replace(/"/g,'')+'?g'+location.hash.replace(/[^#\w-]/g,'')+'"></iframe><plaintext id="rest" style="display:none">');
 (()=>{const f=document.getElementById('gf'),touch=matchMedia('(pointer:coarse)').matches;
 const fit=()=>{let W=innerWidth,H=innerHeight;/* a phone or tablet held upright: the picture lies on its side, so it is still horizontal */const turn=touch&&H>W;if(turn)[W,H]=[H,W];
-const w=Math.min(W,H*(touch?1.8:2.2)),h=Math.min(H,W/1.6),k=Math.max(1,1300/w,720/h),a=Math.round(w*k),b=Math.round(h*k),z=1/k;f.style.width=a+'px';f.style.height=b+'px';
+const w=Math.min(W,H*2.2),h=Math.min(H,W/1.6),k=Math.max(1,1300/w,720/h),a=Math.round(w*k),b=Math.round(h*k),z=1/k;f.style.width=a+'px';f.style.height=b+'px';
 f.style.transform=(turn?'rotate(90deg) ':'')+(k>1?'scale('+z+') ':'')+'translate(-50%,-50%)'};
 const go=()=>{try{f.contentWindow.focus()}catch(e){}};
-fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));f.onload=go;addEventListener('focus',go);addEventListener('pointerdown',go);addEventListener('keydown',go);
+fit();addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,120));addEventListener('orientationchange',()=>setTimeout(fit,250));f.onload=go;addEventListener('focus',go);addEventListener('pointerdown',go);addEventListener('keydown',go);
 addEventListener('hashchange',()=>{f.src=location.pathname+'?g'+location.hash});
 addEventListener('DOMContentLoaded',()=>document.getElementById('rest')?.remove())})()}</script>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Fredoka:wght@400..700&display=swap" rel="stylesheet">

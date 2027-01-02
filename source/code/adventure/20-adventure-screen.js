@@ -13,11 +13,12 @@ const aWalls=()=>{const C=aM().C;switch(aK0()){
 const aBox=()=>{const C=aM().C;switch(aK0()){case'gather':return[8,102,472,212];case'wild':return C===1?[10,Math.min(250,aTide(S.A)+8),470,264]:[12,132,432,264];case'sur':return[10,168,470,264];case'prep':return[10,162,470,264];case'cook':return[10,150,470,266]}return[0,0,480,270]};
 const aOpenAt=(x,y)=>{const b=aBox();if(aBig())return aFarmOpen(x,y);if(x<b[0]||x>b[2]||y<b[1]||y>b[3])return false;return!aWalls().some(r=>x>r[0]-8&&x<r[2]+8&&y>r[1]-1&&y<r[3]+3)};
 const aHome=()=>{const r=aRole(meId),k=aK0();return[...({gather:aM().C===2?[[494,286],[494,264],[478,300]]:[0,24,-24].map(d=>[aFm().cart[0]+d,aFm().cart[1]+30]),wild:aM().C===1?[[200,240],[250,240],[300,240]]:[[190,206],[150,230],[240,230]],sur:[[230,214],[180,250],[280,250]],prep:[[230,204],[200,208],[264,206]],cook:[[240,196],[212,198],[268,198]]}[k]||[[240,200],[200,200],[280,200]])[r%3]]};
-function aMove(dt){goStep();const X=S.A,h=aHand();me.m=0;if(X.p!==1||G||aBeat()||/cart|party/.test(aK0())||!S.P[meId])return;
- const k=(...a)=>a.some(q=>keys.has(q));let x=(k('d','arrowright')?1:0)-(k('a','arrowleft')?1:0)+stick.x,y=(k('s','arrowdown')?1:0)-(k('w','arrowup')?1:0)+stick.y;const l=Math.hypot(x,y);dashCd-=dt;dash-=dt;
+const aSpeed=()=>{const X=S.A,h=aHand(),two=h==='l0'&&peers().some(o=>!o.me&&S.P[o.id]?.h==='l0');return(dash>0?210:(aBig()?122:98)*(X.u[0]===2?1.28:1)*(X.u[2]===0&&aK0()==='cook'&&h?1.35:1)*(h==='l0'&&!two?.5:1))};
+function aMove(dt){const walked=goStep(dt);const X=S.A,h=aHand();me.m=0;if(X.p!==1||G||aBeat()||/cart|party/.test(aK0())||!S.P[meId])return;
+ let[x,y]=keyWay();x+=stick.x;y+=stick.y;const l=Math.hypot(x,y);dashCd-=dt;dash-=dt;
  if(aK0()==='wild'&&!aOpenAt(me.x,me.y)&&aM().C===1)me.y+=70*dt;
- if(l<=.2)return;if(l>1){x/=l;y/=l}me.m=1;me.d=Math.abs(x)>Math.abs(y)*1.05?x<0?1:2:y<0?3:0;
- const two=h==='l0'&&peers().some(o=>!o.me&&S.P[o.id]?.h==='l0'),v=(dash>0?210:(aBig()?122:98)*(X.u[0]===2?1.28:1)*(X.u[2]===0&&aK0()==='cook'&&h?1.35:1)*(h==='l0'&&!two?.5:1))*dt,n=Math.max(1,Math.ceil(v/2)),stuck=!aOpenAt(me.x,me.y);
+ if(l<=.2){if(walked)me.m=1;return}if(l>1){x/=l;y/=l}me.m=1;me.d=Math.abs(x)>Math.abs(y)*1.05?x<0?1:2:y<0?3:0;
+ const v=aSpeed()*dt,n=Math.max(1,Math.ceil(v/2)),stuck=!aOpenAt(me.x,me.y);
  for(let i=0;i<n;i++){const sx=x*v/n,sy=y*v/n;if(stuck){me.x=clamp(me.x+sx,8,aBig()?952:472);me.y=clamp(me.y+sy,100,aBig()?530:266);continue}
   if(aOpenAt(me.x+sx,me.y))me.x+=sx;else if(Math.abs(y)<.3)for(const o of[-5,5,-10,10])if(aOpenAt(me.x+sx,me.y+o)){me.y+=Math.sign(o)*v/n*.8;break}
   if(aOpenAt(me.x,me.y+sy))me.y+=sy;else if(Math.abs(x)<.3)for(const o of[-5,5,-10,10,16,-16])if(aOpenAt(me.x+o,me.y+sy)){me.x+=Math.sign(o)*v/n*.8;break}}}
@@ -285,7 +286,7 @@ const aUnwanted=()=>{const h=aHand();return aK0()==='cook'&&S.A.p===1&&/^[rpcd]\
 let aCtK='';
 function aCtl(){const k=aK0(),X=S.A,on=X.p===1&&!G&&!coarse(),q=aUnwanted(),b=on&&aBeat()?1:0,key=[on,b,b?aC?.k+(aC?.j??''):'',q].join();if(key===aCtK)return;aCtK=key;const e=$('actl');e.hidden=!on||/cart|party/.test(k);if(e.hidden)return;
  const it=(ks,t,hot)=>{const s=el('span',hot?'hot':'');for(const x of ks)s.append(el('kbd','',x));s.append(t);return s};
- e.replaceChildren(...(b?aC?.team?tCtl().map(q=>it(...q)):{net:1,radish:1,sew:1,hammer:1}[aC?.k]?[it(['↑','←','↓','→'],'or W A S D: follow the keys'),it(['E'],'on the green ring')]:aC?.k==='coals'?[it(['←','→'],'Choose a part'),it(['E'],'Rake the coals')]:aC?.k==='carry'?[it(['↑'],'Jump'),it(['↓'],'Duck')]:aC?.k==='knife'?[it(['↑','↓'],'Pull when the ball is in the green')]:[it(['←','→'],'Run and catch')]:[it(['Click'],'Walk there and use it'),it(['W','A','S','D'],'Walk'),it(['E'],'Take, put, do the job'),it(['Q'],'Put it down',q),it(['R'],'Throw to a friend'),it(['Shift'],'Dash')]))}
+ e.replaceChildren(...(b?aC?.team?tCtl().map(q=>it(...q)):{net:1,radish:1,sew:1,hammer:1}[aC?.k]?[it(['↑','←','↓','→'],'or W A S D: follow the keys'),it(['E'],'on the green ring')]:aC?.k==='coals'?[it(['←','→'],'Choose a part'),it(['E'],'Rake the coals')]:aC?.k==='carry'?[it(['↑'],'Jump'),it(['↓'],'Duck')]:aC?.k==='knife'?[it(['↑','↓'],'Pull when the ball is in the green')]:[it(['←','→'],'Run and catch')]:[...(mouseW?[it(['Click'],'Walk there and use it')]:[]),it(['W','A','S','D'],'Walk'),it(['E'],'Take, put, do the job'),it(['Q'],'Put it down',q),it(['R'],'Throw to a friend'),it(['Shift'],'Dash')]))}
 /* ───────── NPC teammates in Adventure. The host's game runs them. They use the same places and the same rules as a player ───────── */
 let aBJ=null,aGrid=null,aGK='';
 const ACELL=()=>aBig()?10:8;

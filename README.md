@@ -23,12 +23,12 @@ Nothing to install and no account. It runs in the browser.
 
 | Key | What it does |
 | --- | --- |
-| Click or tap | Walk there and use it |
 | W A S D or arrows | Walk |
+| Tap (phone) | Walk there and use it |
 | E, F or Space | Everything: take, chop, cook, serve |
 | Shift | Dash |
 
-The game shows the other keys when you need them. You can change keys in Settings. The mini games work with a mouse, a finger or the keys.
+The game shows the other keys when you need them. You can change keys and turn on walking with the mouse in Settings. The mini games work with a mouse, a finger or the keys.
 
 ## Play with friends
 

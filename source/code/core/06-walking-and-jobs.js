@@ -1,17 +1,21 @@
 /* ───────── playing ───────── */
-/* how far a chef slides sideways to get round a corner. Further on the farm, where the paths are between beds */const slip=()=>GM===3&&me.x>160?[-3,3,-6,6,-9,9]:[-6,6];const keys=new Set(),stick={x:0,y:0};let dash=0,dashCd=0,note='',noteT=0,target=-1;
+/* how far a chef slides sideways to get round a corner. Further on the farm, where the paths are between beds */const slip=()=>GM===3&&me.x>160?[-3,3,-6,6,-9,9]:[-6,6];const keys=new Set(),stick={x:0,y:0};
+/* the keys that are really down, by their place on the keyboard. So a key that is let go is always let go, also with Shift, Alt or another language */
+const HELD=new Map,MOVK=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'],keysBack=()=>{keys.clear();for(const k of HELD.values())if(MOVK.includes(k))keys.add(k)};
+/* which way the keys point. Two opposite keys: the newest one counts, so a quick turn never stops the chef */
+const keyWay=()=>{let x=0,y=0;for(const k of keys)if(k==='d'||k==='arrowright')x=1;else if(k==='a'||k==='arrowleft')x=-1;else if(k==='s'||k==='arrowdown')y=1;else if(k==='w'||k==='arrowup')y=-1;return[x,y]};
+let dash=0,dashCd=0,note='',noteT=0,target=-1;
 const tileAt=(x,y)=>at(Math.floor(x/16),Math.floor(y/16)),inDoor=()=>[[-5,-4],[5,-4],[-5,3],[5,3]].some(([a,b])=>tileAt(me.x+a,me.y+b)==='|');
 const solid=(x,y)=>{if(GM===3&&x>160)return farmSolid(x,y);const c=tileAt(x,y);return c==='|'?!!S.P[meId]?.h&&!inDoor():c!=='.'};
 /* the middle of the nearest open floor tile, for anyone standing where a counter has just moved */
 const openNear=(x,y)=>{let b=null,d=1e9;for(let j=0;j<MH;j++)for(let i=0;i<MW;i++)if(at(i,j)==='.'&&sideOf(i*16+8)===sideOf(x)){const e=Math.hypot(i*16+8-x,j*16+8-y);if(e<d){d=e;b=[i*16+8,j*16+8]}}return b||[x,y]};
 const free=(x,y)=>!solid(x-5,y-4)&&!solid(x+5,y-4)&&!solid(x-5,y+3)&&!solid(x+5,y+3);
 function move(dt){
- useTick();goStep();if(evOn()||dizzy>0&&REST()){me.m=0;return} if(LD){if(Math.hypot(stick.x,stick.y)<.3){me.m=0;me.w=LD.st;return}closeLarder()}
+ useTick();const walked=goStep(dt);if(evOn()||dizzy>0&&REST()){me.m=0;return} if(LD){if(Math.hypot(stick.x,stick.y)<.3){me.m=0;me.w=LD.st;return}closeLarder()}
  if(G){me.m=0;me.w=G.st;return}
- if((SPLIT()||GM===4)&&!free(me.x,me.y)&&!inDoor())[me.x,me.y]=openNear(me.x,me.y);
- const k=(...a)=>a.some(q=>keys.has(q));
- let x=(k('d','arrowright')?1:0)-(k('a','arrowleft')?1:0)+stick.x,y=(k('s','arrowdown')?1:0)-(k('w','arrowup')?1:0)+stick.y;
- const l=Math.hypot(x,y);me.m=l>.2?1:0;dashCd-=dt;dash-=dt;
+ if(!walked&&!free(me.x,me.y)&&!inDoor()){if(SPLIT()||GM===4)[me.x,me.y]=openNear(me.x,me.y);else{let b=null,d=1e9;for(let j=-26;j<27;j+=2)for(let i=-26;i<27;i+=2)if(i*i+j*j<d&&free(me.x+i,me.y+j)){d=i*i+j*j;b=[i,j]}if(b){me.x+=b[0];me.y+=b[1]}}}
+ let[x,y]=keyWay();x+=stick.x;y+=stick.y;
+ const l=Math.hypot(x,y);me.m=l>.2||walked?1:0;dashCd-=dt;dash-=dt;
  if(me.m){if(l>1){x/=l;y/=l}me.w=-1;
   if(Math.abs(x)>Math.abs(y)*1.05)me.d=x<0?1:2;else if(Math.abs(y)>Math.abs(x)*1.05)me.d=y<0?3:0;
   const hit=rNear(me.x,me.y);if(hit&&performance.now()>bumpT){bumpT=performance.now()+2500;flash('Excuse me, coming through!')}

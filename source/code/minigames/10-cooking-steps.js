@@ -346,7 +346,7 @@ function nextJob(){
 const gChef=()=>{if(FEA())return me.x/640;if(ADV())return me.x/(aBig()?960:480);const m=parseFloat($('hud').style.getPropertyValue('--mid'));return KPX&&m?(KPX+(m-KPX)*me.x/(KW/2))/innerWidth:.3};
 function jobRoom(){const b=$('game'),c=$('tip');if(!G||b.hidden)return;b.classList.toggle('kb',!coarse());if(!coarse()){b.style.top=b.style.width=b.style.left='';if(b.gg!==G.list){b.gg=G.list;b.classList.toggle('lf',gChef()>=.5)}return}b.style.top=b.style.width='';const q=c.hidden?null:c.getBoundingClientRect(),H=innerHeight;if(!q||!q.height||q.bottom>H*.4)return;const a=b.getBoundingClientRect(),z=a.width/b.offsetWidth||1,low=q.bottom+6;if(a.top>=low)return;const sd=$('side').getBoundingClientRect(),w=Math.min(b.offsetWidth,sd.width&&sd.left>innerWidth*.6?(2*sd.left-innerWidth)/z-8:9999,((H-low-10)/z-(b.offsetHeight-$('gcv').offsetHeight))*1.82+36);if(w<330)return;b.style.width=Math.floor(w)+'px';b.style.top=Math.round((low+H-4)/2)+'px'}
 setInterval(jobRoom,250);
-function closeGame(){hiss('');if(!G)return;G=null;me.w=-1;$('game').hidden=true;$('touch').style.visibility='';keys.clear()}
+function closeGame(){hiss('');if(!G)return;G=null;me.w=-1;$('game').hidden=true;$('touch').style.visibility='';keysBack()}
 const close=d=>clamp(1.35-d*.7,0,1); /* d: distance from the target, 1 at the edge of the window */
 function endGame(q){if(G.over)return;G.over=lastServe()?DONET:.5;G.q=q=clamp(q,0,1)*(G.alone?.6:1);$('gh').textContent=(q>.9?'Perfect!':q>.65?'Nice work!':q>.35?'Good enough':'A bit messy')+' '+Math.round(q*100)+'%';sfx(q>.65?'correct':'ui_back',.4)}
 /* k: which of the two keys, e or f */

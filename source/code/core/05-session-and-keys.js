@@ -12,6 +12,7 @@ const label1=k=>k===' '?'Space':k==='shift'?'Shift':k.toUpperCase(),KN=k=>label1
 const KT=t=>!ownKeys||typeof t!=='string'||t.length<2?t:t.replace(/(^|[^\w'’])(W A S D|WASD|[ERCTQH]|Shift)(?![\w'’])/g,(m,a,k)=>a+(/^W/.test(k)?['w','a','s','d'].map(KN).join(' '):KN(k))).replace(/(ress )([123])\b/g,(m,a,k)=>a+KN(k));
 /* from the key on the keyboard to the game's normal key. A normal key that was moved away does nothing */
 const realKey=e=>{const k=e.key.toLowerCase(),c=e.code||'';return CODES[c]||(/^Digit\d$/.test(c)?c[5]:/^[a-z]$/.test(k)||!/^Key[A-Z]$/.test(c)?k:c.slice(3).toLowerCase())};
+/* walk with the mouse: a choice in Settings, off at first. A finger always walks by tapping */let mouseW=saved.mw===1;const tapWalks=e=>mouseW||e.pointerType==='touch'||e.pointerType==='pen'||coarse();
 const keyOf=e=>{const k=realKey(e);for(const c in KEYS)if(KEYS[c]===k)return c;if(k==='f'||k===' '||k==='k')return'e';return k in KEYS?'':k};
 
 let look=int(saved.k,0,11),sound=saved.s!==0,musOn=saved.m!==0,mode1=int(saved.d,0,2),tw1=saved.w===undefined?saved.r===undefined:saved.w===1,pick1=[0,1,2].map(i=>int(arr(saved.c,3)[i]??-1,-1,2)),S=null,mode='home',room=null,root=null,code='',host=false,meId='solo';
@@ -25,7 +26,7 @@ let guide=saved.gl!==0,allT=saved.at!==0;
 const after=n=>n%3+1,turnOf=[0,1,2,3].map(i=>int(arr(saved.t,4)[i]??1+Math.floor(Math.random()*3),1,3)); /* what plays next: Filipino, Korean, Japanese, menu */
 const takeTrack=i=>{const n=turnOf[i];turnOf[i]=after(n);save();return n};
 let menuTune=1;
-const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,z:sizeN,gl:guide?1:0,at:allT?1:0,ks:ownKeys?KEYS:0,w:tw1?1:0,l:teach?0:1,a:[volM,volF]}))}catch{}};
+const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,z:sizeN,gl:guide?1:0,at:allT?1:0,mw:mouseW?1:0,ks:ownKeys?KEYS:0,w:tw1?1:0,l:teach?0:1,a:[volM,volF]}))}catch{}};
 const nick=v=>(typeof v==='string'?v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,12):'')||'Chef';
 const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(STN()?role:pick),tb:S?.gm===3&&S.ph==='p'?workO:-1,nx:hint?.st??-1,hl:helpR,hp:performance.now()<helpT?1:0,tj:G&&G.need&&!G.over?G.st:-1,hd:G&&(G.t==='grip'&&G.hold||G.t==='duo'&&G.kind==='grip')?G.st:-1,dj:G&&G.t==='duo'?[G.kind==='grip'?1:0,r2(G.T),G.own.join(''),G.tr]:null,ac:pend.slice(-8)});
 function peers(){

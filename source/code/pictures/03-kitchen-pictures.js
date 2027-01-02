@@ -164,7 +164,7 @@ function openLarder(st){if(LD||G)return;const h=at(st%MW,Math.floor(st/MW));LD={
 const shelfBtns=()=>[...$('larder').querySelectorAll('.lit')];
 function shelfMark(){if(!LD)return;const B=shelfBtns();if(LD.i==null&&(S.pr||!S.df)&&S.gm===3&&glowOn()&&hint?.ing){const n=capital(nameOf(hint.ing))+',',q=B.findIndex(b=>(b.getAttribute('aria-label')||'').startsWith(n));if(q>=0)LD.i=q}LD.i=clamp(LD.i||0,0,Math.max(0,B.length-1));B.forEach((b,i)=>b.classList.toggle('at',i===LD.i))}
 function shelfKey(k){const B=shelfBtns(),a=B[LD.i||0],d=DIRS.indexOf(k)>=0?DIRS.indexOf(k):WS.indexOf(k);if(k==='e'||k==='f'||k==='enter'||k===' '){a?.click();return}if(d<0||!a)return;const r=a.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height/2;let best=-1,m=1e9;B.forEach((b,i)=>{if(b===a)return;const q=b.getBoundingClientRect(),x=q.left+q.width/2-X,y=q.top+q.height/2-Y,go=[-y,x,y,-x][d],off=Math.abs(d%2?y:x);if(go<r.height*.4||d%2&&off>r.height*.4)return;const s=go+off*2;if(s<m){m=s;best=i}});if(best>=0){LD.i=best;beep([420],.012);shelfMark()}}
-function closeLarder(){if(!LD)return;LD=null;me.w=-1;$('larder').hidden=true;publish(true);$('world').focus({preventScroll:true})}
+function closeLarder(){if(!LD)return;LD=null;me.w=-1;$('larder').hidden=true;keysBack();publish(true);$('world').focus({preventScroll:true})}
 /* the shelves, as pictures to click. list: [key, name, picture, how many, note] */
 function shelves(h,list,pickIt,less){
  const box=el('div','lsc'),c=larderPic(h),bg0=new Image;bg0.src=shelfBg[h]??=c.toDataURL();bg0.alt='';bg0.className='lbg';box.append(bg0);const per=list.length>9?4:3;

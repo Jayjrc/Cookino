@@ -221,11 +221,14 @@ function finale(now){
   const bw=cx.measureText(full).width+z*1.4,bh=z*1.9,bx=cxm*h2-bw/2,by=(fy-58)*h2-bh,b=3*px;cx.fillStyle='#2a1210';cx.fillRect(bx-b,by-b,bw+b*2,bh+b*2);cx.fillRect(cxm*h2-9*px,by+bh,18*px,11*px);cx.fillStyle=n===3||n===5?'#ffe27a':'#fffaf0';cx.fillRect(bx,by,bw,bh);cx.fillRect(cxm*h2-6*px,by+bh-1,12*px,8*px);cx.fillStyle='#43230f';cx.fillText(t,cxm*h2,by+bh/2+z*.05);cx.textBaseline='alphabetic'}
  if(T<over-.2&&T>.8)put(coarse()?'Tap to skip':'Click to skip',w/2,h-6,15,'#e8d8c0')}
 let evSeen='',ft=performance.now(),lastTick=0,TRAIL=[];
-function frame(now){
- if(mode==='play'&&FEA()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=6;TH=THEMES[S.th];game(dt);hiss(G?.t==='farm'&&FHAND.LOOK[G.look]?.hs||'');TH=THEMES[S.th];requestAnimationFrame(frame);zFrame(now,dt);return}
- if(mode==='play'&&ADV()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=5;TH=THEMES[G?.th??S.th];game(dt);hiss(G?.skin==='pot'?'boil_loop':G?.skin==='pan'||G?.t==='flip'&&G.th!=null&&!G.gk?'sizzle_loop':G?.skin==='whisk'?'whisk':'');const T0=TH;TH=THEMES[S.th];aFrame(now,dt);TH=THEMES[G?.th??S.th];requestAnimationFrame(frame);return}
- {const on=mode==='home'||mode==='lobby';if($('homecv').hidden===on){$('homecv').hidden=!on;document.body.classList.toggle('hm',on)}if(on){ft=now;HOME(now);requestAnimationFrame(frame);return}}
- if(mode==='end'&&S&&endAt){ft=now;TH=THEMES[S.th];CS=S.cs;GM=0;finale(now);requestAnimationFrame(frame);return}
+/* the clock of the game. One mistake in a picture or a mini game must never freeze everything: the next frame always comes, and a broken mini game closes */
+let frameBad=0;
+function frame(now){try{frame0(now);frameBad=0}catch(e){if(++frameBad<3)setTimeout(()=>{throw e});if(frameBad===20&&G){try{closeGame()}catch{}}}requestAnimationFrame(frame)}
+function frame0(now){
+ if(mode==='play'&&FEA()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=6;TH=THEMES[S.th];game(dt);hiss(G?.t==='farm'&&FHAND.LOOK[G.look]?.hs||'');TH=THEMES[S.th];zFrame(now,dt);return}
+ if(mode==='play'&&ADV()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=5;TH=THEMES[G?.th??S.th];game(dt);hiss(G?.skin==='pot'?'boil_loop':G?.skin==='pan'||G?.t==='flip'&&G.th!=null&&!G.gk?'sizzle_loop':G?.skin==='whisk'?'whisk':'');const T0=TH;TH=THEMES[S.th];aFrame(now,dt);TH=THEMES[G?.th??S.th];return}
+ {const on=mode==='home'||mode==='lobby';if($('homecv').hidden===on){$('homecv').hidden=!on;document.body.classList.toggle('hm',on)}if(on){ft=now;HOME(now);return}}
+ if(mode==='end'&&S&&endAt){ft=now;TH=THEMES[S.th];CS=S.cs;GM=0;finale(now);return}
  const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;const play=mode==='play'&&S,ti=S&&mode==='end'?Math.floor(S.th/8):Math.floor(now/7000)%TOUR.length;CS=play?S.cs:0;GM=play?S.gm:0;TH=THEMES[play?S.th:TOUR[ti].i];layout();
  const view=play?(S.P[meId]?.t??0):0;let list=TOUR[ti].list;
  if(play){if(evWas===4&&S.ev?.[0]!==4&&S.ph==='p'&&S.P[meId]&&SPLIT()){closeGame();swapSide(me);pickKey=recKey=topKey='';auto=true;sfx('whoosh');flash(sideOf(me.x)?'You are cooking now. Call out the orders!':'You are prepping now. Call out what is coming!')}evWas=S.ev?.[0]??0;if(S.ph!=='e'&&S.P[meId])move(dt);else target=-1;urgent();if(STN()){const c=S.ph==='p'&&S.P[meId]&&!G?crew():null;if(c){if(c.r){pick=TH.menu.indexOf(c.r);jobN=c.n??-1}else if(c.st<0||!S.P[meId].h)jobN=-1}hint=guideOn()&&!G?duty()||c:null}else hint=guideOn()&&!G?duty()||guideNow():null;if(!guideOn())helpR=-1;game(dt);hiss(G?.kind==='pot'?'boil_loop':G?.kind==='pan'?'sizzle_loop':G?.skin==='whisk'?'whisk':'');{const q=S.ph==='p'?Math.ceil(S.t):0;if(q!==lastTick&&q>0&&q<=5)sfx('timer_tick',.35);lastTick=q}const ps=peers();list=chefs(view,ps,dt);
@@ -250,7 +253,7 @@ function frame(now){
  if(0){cx.textBaseline='middle';for(const[x,y,t,q]of FST()&&S.md>2?[[7.4,NEWK()?5.1:2.7,'COOK',1],[4.9,6.95,'SERVE',2],[at(12,7)==='.'?11.55:15,7.3,'FARM',0]]:[[4.9,6.95,'KITCHEN',1],[at(12,7)==='.'?11.55:15,7.3,'FARM',0]]){const on=FST()&&role===q;cx.globalAlpha=on?.95:.6;text(t,(ox+OX+x*16)*hi,(oy+OY+y*16)*hi,clamp(hi*6/d,12,24),on?'#ffe26a':'#fff3cf')}cx.globalAlpha=1;cx.textBaseline='alphabetic'}
  if(play&&TH.wow)seats.forEach((q,i)=>{const a=now-q.since;if(q.st==='eat'&&a>150&&a<2900){const[x,y]=seatAt(i);text(TH.wow[q.word],Math.max(52*d,x*hi),(y-46)*hi,16,'#fff3cf')}});
  for(let i=pops.length;i--;){const p=pops[i],q=(now-p.a)/2600;if(q>1||!play){pops.splice(i,1);continue}cx.globalAlpha=clamp((1-q)*4,0,1);text(p.t,(ox+OX+62)*hi,(oy+OY+(p.big?84:87)-Math.min(q*8,1)*10)*hi+(p.y||0)*19*d,p.big?30:16,p.c);cx.globalAlpha=1}
- if(play){keyBubble(now,d);hud()}requestAnimationFrame(frame)}
+ if(play){keyBubble(now,d);hud()}}
 
 /* one clear picture for each station */
 const stationPic={};

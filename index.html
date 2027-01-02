@@ -3,16 +3,17 @@
 <title>Cookino</title>
 <meta name="description" content="A free online cooking game in cozy pixel art. Chop, cook and serve Filipino, Korean and Japanese dishes with friends or NPCs, in 1v1, 2v2 or 3v3.">
 <meta property="og:title" content="Cookino"><meta property="og:description" content="A free online cooking game in cozy pixel art. Chop, cook and serve Filipino, Korean and Japanese dishes with friends or NPCs, in 1v1, 2v2 or 3v3."><meta property="og:type" content="website"><meta property="og:image" content="https://jayjrc.github.io/Cookino/images/cover.png">
-<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="icon" type="image/png" href="images/icon.png"><link rel="apple-touch-icon" href="images/icon.png"><link rel="manifest" href="images/app.webmanifest">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cookino"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#2a1a10">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>if(self===top&&!/[?&]g(&|$)/.test(location.search)){
 document.write('</head><body style="margin:0;height:100%;overflow:hidden;background:#2a1a10"><style>html{height:100%}#gf{position:fixed;left:50%;top:50%;border:0;transform-origin:0 0;background:#2a1a10}</style><iframe id="gf" title="Cookino" allow="autoplay; clipboard-write; fullscreen; microphone; gamepad" src="'+location.pathname.replace(/"/g,'')+'?g'+location.hash.replace(/[^#\w-]/g,'')+'"></iframe><plaintext id="rest" style="display:none">');
 (()=>{const f=document.getElementById('gf'),touch=matchMedia('(pointer:coarse)').matches;
 const fit=()=>{let W=innerWidth,H=innerHeight;/* a phone or tablet held upright: the picture lies on its side, so it is still horizontal */const turn=touch&&H>W;if(turn)[W,H]=[H,W];
-const w=Math.min(W,H*(touch?1.8:2.2)),h=Math.min(H,W/1.6),k=Math.max(1,1300/w,720/h),a=Math.round(w*k),b=Math.round(h*k),z=1/k;f.style.width=a+'px';f.style.height=b+'px';
+const w=Math.min(W,H*2.2),h=Math.min(H,W/1.6),k=Math.max(1,1300/w,720/h),a=Math.round(w*k),b=Math.round(h*k),z=1/k;f.style.width=a+'px';f.style.height=b+'px';
 f.style.transform=(turn?'rotate(90deg) ':'')+(k>1?'scale('+z+') ':'')+'translate(-50%,-50%)'};
 const go=()=>{try{f.contentWindow.focus()}catch(e){}};
-fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,250));f.onload=go;addEventListener('focus',go);addEventListener('pointerdown',go);addEventListener('keydown',go);
+fit();addEventListener('resize',fit);document.addEventListener('fullscreenchange',()=>setTimeout(fit,120));addEventListener('orientationchange',()=>setTimeout(fit,250));f.onload=go;addEventListener('focus',go);addEventListener('pointerdown',go);addEventListener('keydown',go);
 addEventListener('hashchange',()=>{f.src=location.pathname+'?g'+location.hash});
 addEventListener('DOMContentLoaded',()=>document.getElementById('rest')?.remove())})()}</script>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=Fredoka:wght@400..700&display=swap" rel="stylesheet">
@@ -156,7 +157,7 @@ input{-webkit-user-select:text!important;user-select:text!important}#code{-webki
     <div class="gms" id="gm1" role="group" aria-label="Game mode"></div><p class="note" id="gmd"></p>
     <div class="two1"><button class="big1" id="pAlone"><b>Play alone</b><small>Just you, or with NPCs</small></button>
     <button class="big1 blue" id="pOnline"><b>Play online</b><small>Make a room or join a friend</small></button></div>
-    <div class="row hrow"><button class="plain me1 g" id="mychef"></button><button class="plain g sq" id="mus1">Music on</button><button class="plain g sq" id="vol1" aria-expanded="false">Settings</button></div>
+    <div class="row hrow"><button class="plain me1 g" id="mychef"></button><button class="plain g sq" id="mus1">Music on</button><button class="plain g sq" id="vol1" aria-expanded="false">Settings</button><button class="plain g sq" id="fs1">Full screen</button></div>
    </div>
    <div class="sc" id="sc1" hidden>
     <div class="hd"><button class="plain back" aria-label="Back">‹ Back</button><h2>Play alone</h2></div>
@@ -221,15 +222,16 @@ input{-webkit-user-select:text!important;user-select:text!important}#code{-webki
  <div class="snd"><label for="vm">Music</label><input type="range" id="vm" min="0" max="100" step="5"><output id="vmo"></output><button class="plain sq" id="mus2">Music on</button>
  <label for="vf">Effects</label><input type="range" id="vf" min="0" max="100" step="5"><output id="vfo"></output><button class="plain sq" id="mute">Effects on</button></div>
  <p class="sh">Help on the screen</p>
- <div class="hlp"><button class="plain teach" id="sglow"><span><b>Glow</b><small>Shows the next thing to do</small></span><i>Off</i></button><button class="plain teach" id="stabs"><span><b>All tables at the top</b><small>Off: only your dish, big</small></span><i>On</i></button></div>
+ <div class="hlp"><button class="plain teach" id="sglow"><span><b>Glow</b><small>Shows the next thing to do</small></span><i>Off</i></button><button class="plain teach" id="stabs"><span><b>All tables at the top</b><small>Off: only your dish, big</small></span><i>On</i></button><button class="plain teach" id="smouse"><span><b>Walk with the mouse</b><small>Click where the chef should go</small></span><i>Off</i></button><button class="plain teach" id="fs2"><span><b>Full screen</b><small>Hides the bars of the browser</small></span><i>Off</i></button></div>
  <div id="kbox"><p class="sh">Hotkeys</p><div id="klist"></div><p class="note" id="kmsg" role="status"></p><button class="plain sq" id="kreset">Back to the normal keys</button></div>
  <button id="vdone">Done</button>
 </section>
+<section id="fsh" role="dialog" aria-label="Full screen" hidden><b>Full screen on an iPhone</b><ol><li>Tap the Share button of your browser</li><li>Choose <b>Add to Home Screen</b></li><li>Open Cookino from your Home Screen</li></ol><button id="fshx">OK</button></section>
 <style>
 #vol{position:fixed;z-index:20;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;display:grid;gap:10px;padding:18px 20px;background:var(--paper);border:5px solid var(--dark);border-radius:8px;box-shadow:0 0 0 100vmax #0007,0 8px 0 #0004}
 #vol h2{font-size:28px;line-height:1.1}#vol .sh{font-size:18px;font-weight:700;margin-top:2px;border-bottom:3px solid #43230f33}#vol .snd{display:grid;grid-template-columns:auto 1fr 3ch auto;gap:6px 12px;align-items:center;font-weight:600}#vol output{text-align:right;font-weight:400}#vol .sq{white-space:nowrap}#vol input{width:100%;height:32px;margin:0;padding:0;border:0;background:none;accent-color:var(--red);cursor:pointer}
-#vol .hlp{display:grid;grid-template-columns:1fr 1fr;gap:10px}#vol .teach{min-height:0;padding:5px 10px}#vol .teach b{font-size:17px}#kbox{display:grid;gap:8px}#klist{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 18px}#klist .kr{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;font-size:15.5px;font-weight:600;line-height:1.1}#klist button{min-width:52px;min-height:36px;padding:2px 8px;font-size:17px;font-weight:700}#klist .wait{background:#ffd84f;font-size:14px;min-width:96px}#kreset{justify-self:start}#kreset:disabled{opacity:.5}
-@media(max-width:620px){#vol .hlp{grid-template-columns:1fr}#klist{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-flow:row}#vol .snd{gap:4px 8px}}@media(hover:none) and (pointer:coarse){#kbox{display:none}}
+#vol .hlp{display:grid;grid-template-columns:1fr 1fr;gap:10px}#vol .teach{min-height:0;padding:5px 10px}#vol .teach b{font-size:17px}body.hm #sc0 .hrow #fs1{grid-column:1/-1}#fs1[hidden],#fs2[hidden]{display:none}#fsh{position:fixed;z-index:30;left:50%;top:50%;transform:translate(-50%,-50%);width:min(460px,calc(100vw - 24px));display:grid;gap:12px;padding:20px;background:var(--paper);border:5px solid var(--dark);border-radius:8px;box-shadow:0 0 0 100vmax #0007;font-size:20px;line-height:1.35}#fsh[hidden]{display:none}#fsh ol{margin:0;padding-left:1.3em}#kbox{display:grid;gap:8px}#klist{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 18px}#klist .kr{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;font-size:15.5px;font-weight:600;line-height:1.1}#klist button{min-width:52px;min-height:36px;padding:2px 8px;font-size:17px;font-weight:700}#klist .wait{background:#ffd84f;font-size:14px;min-width:96px}#kreset{justify-self:start}#kreset:disabled{opacity:.5}
+@media(max-width:620px){#vol .hlp{grid-template-columns:1fr}#klist{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-flow:row}#vol .snd{gap:4px 8px}}@media(hover:none) and (pointer:coarse){#kbox,#vol #smouse{display:none}}
 </style>
 
 <style>
@@ -427,7 +429,7 @@ li em{font-style:normal;color:#fff;font-size:11px;font-weight:700;border-radius:
  <div id="sos" role="alert" hidden></div>
  <div class="panel" id="book" aria-label="Recipe" hidden></div>
  <div class="panel" id="coachbox" role="status" hidden></div>
- <div id="bot"><div class="keys"><kbd>Click</kbd>walk there and use it <kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab, cook, serve <kbd>R</kbd>throw <kbd>C</kbd>recipes <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>pick a table <kbd>Q</kbd>switch or stop <kbd>H</kbd>ask for help <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipes (C)</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="vol2" aria-expanded="false">Settings</button><button class="plain sq rst" hidden>Restart</button><button class="plain sq" id="nhelp" hidden>Ask for help (H)</button><button class="plain sq" id="exit">Leave</button></div><button class="plain" id="nmenu" aria-expanded="false">Menu</button></div>
+ <div id="bot"><div class="keys"><kbd>WASD</kbd>or <kbd>Arrows</kbd>move <kbd>E</kbd>grab, cook, serve <kbd>R</kbd>throw <kbd>C</kbd>recipes <kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>pick a table <kbd>Q</kbd>switch or stop <kbd>H</kbd>ask for help <kbd>Shift</kbd>dash</div><div class="row"><button class="plain sq" id="recb">Recipes (C)</button><button class="plain sq" id="gui">Guide on</button><button class="plain sq" id="vol2" aria-expanded="false">Settings</button><button class="plain sq rst" hidden>Restart</button><button class="plain sq" id="nhelp" hidden>Ask for help (H)</button><button class="plain sq" id="exit">Leave</button></div><button class="plain" id="nmenu" aria-expanded="false">Menu</button></div>
  <div class="panel" id="rp" hidden></div><div class="panel" id="evp" hidden><div class="rhd"><h1 id="evt"></h1><small id="evs"></small></div><p id="evh"></p><canvas id="evc" width="320" height="176"></canvas></div><div class="panel" id="mvbar" hidden><b id="mvt"></b><button class="plain" id="mvx">Never mind</button></div>
  <div id="big"></div>
  <div id="stn" hidden></div>
@@ -436,7 +438,7 @@ li em{font-style:normal;color:#fff;font-size:11px;font-weight:700;border-radius:
   <div id="actl" hidden></div><div id="ago" hidden></div><div id="aov" class="panel" hidden></div></div>
  <div class="panel" id="larder" role="dialog" aria-label="Choose food" hidden></div>
  <div class="panel" id="pantry" role="dialog" aria-label="Stock the pantry" hidden></div>
- <div class="panel" id="splash" hidden><h1 id="sname"></h1><p id="splace"></p><div id="smenu"></div><div id="fup" hidden></div><p id="show"><b id="smode"></b> Harder dishes take more work and score more. Switch your <span id="swap">dish</span> with <kbd>Q</kbd>. <kbd>E</kbd>or a click does everything: grab, chop, cook, serve.<br><b>Points:</b> the dish, plus up to half again for good cooking, plus extra for quick service and streaks. Drinks are small extras.<span id="teamtip" hidden><br><b>Together:</b> dishes two chefs make build a combo. A party of two tables pays a big bonus if both dishes arrive close together. <kbd>H</kbd> asks for help.<span id="hardtip"> Some jobs need two chefs, pressing E on the beat, and watch out for surprises.</span></span></p></div>
+ <div class="panel" id="splash" hidden><h1 id="sname"></h1><p id="splace"></p><div id="smenu"></div><div id="fup" hidden></div><p id="show"><b id="smode"></b> Harder dishes take more work and score more. Switch your <span id="swap">dish</span> with <kbd>Q</kbd>. <kbd>E</kbd>does everything: grab, chop, cook, serve.<br><b>Points:</b> the dish, plus up to half again for good cooking, plus extra for quick service and streaks. Drinks are small extras.<span id="teamtip" hidden><br><b>Together:</b> dishes two chefs make build a combo. A party of two tables pays a big bonus if both dishes arrive close together. <kbd>H</kbd> asks for help.<span id="hardtip"> Some jobs need two chefs, pressing E on the beat, and watch out for surprises.</span></span></p></div>
  <div id="side"><div id="orders" aria-label="Tables waiting"></div><div id="pick" role="group" aria-label="Dish to make"></div><div class="panel" id="recipe" aria-label="Recipe"></div></div>
  <div class="panel" id="game" role="dialog" aria-labelledby="gt" hidden><h1 id="gt"></h1><p id="gh" aria-live="polite"></p><canvas id="gcv" aria-hidden="true"></canvas><div class="row"><button class="g" id="gb">E</button><button class="g" id="ga"></button><button class="plain" id="gx">Stop</button></div></div>
 </div>
@@ -1168,7 +1170,7 @@ function openLarder(st){if(LD||G)return;const h=at(st%MW,Math.floor(st/MW));LD={
 const shelfBtns=()=>[...$('larder').querySelectorAll('.lit')];
 function shelfMark(){if(!LD)return;const B=shelfBtns();if(LD.i==null&&(S.pr||!S.df)&&S.gm===3&&glowOn()&&hint?.ing){const n=capital(nameOf(hint.ing))+',',q=B.findIndex(b=>(b.getAttribute('aria-label')||'').startsWith(n));if(q>=0)LD.i=q}LD.i=clamp(LD.i||0,0,Math.max(0,B.length-1));B.forEach((b,i)=>b.classList.toggle('at',i===LD.i))}
 function shelfKey(k){const B=shelfBtns(),a=B[LD.i||0],d=DIRS.indexOf(k)>=0?DIRS.indexOf(k):WS.indexOf(k);if(k==='e'||k==='f'||k==='enter'||k===' '){a?.click();return}if(d<0||!a)return;const r=a.getBoundingClientRect(),X=r.left+r.width/2,Y=r.top+r.height/2;let best=-1,m=1e9;B.forEach((b,i)=>{if(b===a)return;const q=b.getBoundingClientRect(),x=q.left+q.width/2-X,y=q.top+q.height/2-Y,go=[-y,x,y,-x][d],off=Math.abs(d%2?y:x);if(go<r.height*.4||d%2&&off>r.height*.4)return;const s=go+off*2;if(s<m){m=s;best=i}});if(best>=0){LD.i=best;beep([420],.012);shelfMark()}}
-function closeLarder(){if(!LD)return;LD=null;me.w=-1;$('larder').hidden=true;publish(true);$('world').focus({preventScroll:true})}
+function closeLarder(){if(!LD)return;LD=null;me.w=-1;$('larder').hidden=true;keysBack();publish(true);$('world').focus({preventScroll:true})}
 /* the shelves, as pictures to click. list: [key, name, picture, how many, note] */
 function shelves(h,list,pickIt,less){
  const box=el('div','lsc'),c=larderPic(h),bg0=new Image;bg0.src=shelfBg[h]??=c.toDataURL();bg0.alt='';bg0.className='lbg';box.append(bg0);const per=list.length>9?4:3;
@@ -1678,6 +1680,7 @@ const label1=k=>k===' '?'Space':k==='shift'?'Shift':k.toUpperCase(),KN=k=>label1
 const KT=t=>!ownKeys||typeof t!=='string'||t.length<2?t:t.replace(/(^|[^\w'’])(W A S D|WASD|[ERCTQH]|Shift)(?![\w'’])/g,(m,a,k)=>a+(/^W/.test(k)?['w','a','s','d'].map(KN).join(' '):KN(k))).replace(/(ress )([123])\b/g,(m,a,k)=>a+KN(k));
 /* from the key on the keyboard to the game's normal key. A normal key that was moved away does nothing */
 const realKey=e=>{const k=e.key.toLowerCase(),c=e.code||'';return CODES[c]||(/^Digit\d$/.test(c)?c[5]:/^[a-z]$/.test(k)||!/^Key[A-Z]$/.test(c)?k:c.slice(3).toLowerCase())};
+/* walk with the mouse: a choice in Settings, off at first. A finger always walks by tapping */let mouseW=saved.mw===1;const tapWalks=e=>mouseW||e.pointerType==='touch'||e.pointerType==='pen'||coarse();
 const keyOf=e=>{const k=realKey(e);for(const c in KEYS)if(KEYS[c]===k)return c;if(k==='f'||k===' '||k==='k')return'e';return k in KEYS?'':k};
 
 let look=int(saved.k,0,11),sound=saved.s!==0,musOn=saved.m!==0,mode1=int(saved.d,0,2),tw1=saved.w===undefined?saved.r===undefined:saved.w===1,pick1=[0,1,2].map(i=>int(arr(saved.c,3)[i]??-1,-1,2)),S=null,mode='home',room=null,root=null,code='',host=false,meId='solo';
@@ -1691,7 +1694,7 @@ let guide=saved.gl!==0,allT=saved.at!==0;
 const after=n=>n%3+1,turnOf=[0,1,2,3].map(i=>int(arr(saved.t,4)[i]??1+Math.floor(Math.random()*3),1,3)); /* what plays next: Filipino, Korean, Japanese, menu */
 const takeTrack=i=>{const n=turnOf[i];turnOf[i]=after(n);save();return n};
 let menuTune=1;
-const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,z:sizeN,gl:guide?1:0,at:allT?1:0,ks:ownKeys?KEYS:0,w:tw1?1:0,l:teach?0:1,a:[volM,volF]}))}catch{}};
+const save=()=>{try{localStorage.setItem('cookino',JSON.stringify({n:$('name').value,k:look,s:sound?1:0,m:musOn?1:0,g:guide?1:0,d:mode1,o:game1,c:pick1,r:turn%600,v:used,t:turnOf,z:sizeN,gl:guide?1:0,at:allT?1:0,mw:mouseW?1:0,ks:ownKeys?KEYS:0,w:tw1?1:0,l:teach?0:1,a:[volM,volF]}))}catch{}};
 const nick=v=>(typeof v==='string'?v.replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e]/g,'').trim().slice(0,12):'')||'Chef';
 const mine=()=>({v:1,n:nick($('name').value||CHEF[look]),k:look,tm:team,tt:teamT,j:joinT,x:r2(me.x),y:r2(me.y),d:me.d,m:me.m,w:me.w,dp:(STN()?role:pick),tb:S?.gm===3&&S.ph==='p'?workO:-1,nx:hint?.st??-1,hl:helpR,hp:performance.now()<helpT?1:0,tj:G&&G.need&&!G.over?G.st:-1,hd:G&&(G.t==='grip'&&G.hold||G.t==='duo'&&G.kind==='grip')?G.st:-1,dj:G&&G.t==='duo'?[G.kind==='grip'?1:0,r2(G.T),G.own.join(''),G.tr]:null,ac:pend.slice(-8)});
 function peers(){
@@ -1762,19 +1765,23 @@ const CODE=/^[A-Z0-9]{3,10}$/,tidy=v=>String(v).toUpperCase().replace(/[^A-Z0-9]
 const newCode=()=>String(Math.floor(10000+Math.random()*90000));
 
 /* ───────── playing ───────── */
-/* how far a chef slides sideways to get round a corner. Further on the farm, where the paths are between beds */const slip=()=>GM===3&&me.x>160?[-3,3,-6,6,-9,9]:[-6,6];const keys=new Set(),stick={x:0,y:0};let dash=0,dashCd=0,note='',noteT=0,target=-1;
+/* how far a chef slides sideways to get round a corner. Further on the farm, where the paths are between beds */const slip=()=>GM===3&&me.x>160?[-3,3,-6,6,-9,9]:[-6,6];const keys=new Set(),stick={x:0,y:0};
+/* the keys that are really down, by their place on the keyboard. So a key that is let go is always let go, also with Shift, Alt or another language */
+const HELD=new Map,MOVK=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'],keysBack=()=>{keys.clear();for(const k of HELD.values())if(MOVK.includes(k))keys.add(k)};
+/* which way the keys point. Two opposite keys: the newest one counts, so a quick turn never stops the chef */
+const keyWay=()=>{let x=0,y=0;for(const k of keys)if(k==='d'||k==='arrowright')x=1;else if(k==='a'||k==='arrowleft')x=-1;else if(k==='s'||k==='arrowdown')y=1;else if(k==='w'||k==='arrowup')y=-1;return[x,y]};
+let dash=0,dashCd=0,note='',noteT=0,target=-1;
 const tileAt=(x,y)=>at(Math.floor(x/16),Math.floor(y/16)),inDoor=()=>[[-5,-4],[5,-4],[-5,3],[5,3]].some(([a,b])=>tileAt(me.x+a,me.y+b)==='|');
 const solid=(x,y)=>{if(GM===3&&x>160)return farmSolid(x,y);const c=tileAt(x,y);return c==='|'?!!S.P[meId]?.h&&!inDoor():c!=='.'};
 /* the middle of the nearest open floor tile, for anyone standing where a counter has just moved */
 const openNear=(x,y)=>{let b=null,d=1e9;for(let j=0;j<MH;j++)for(let i=0;i<MW;i++)if(at(i,j)==='.'&&sideOf(i*16+8)===sideOf(x)){const e=Math.hypot(i*16+8-x,j*16+8-y);if(e<d){d=e;b=[i*16+8,j*16+8]}}return b||[x,y]};
 const free=(x,y)=>!solid(x-5,y-4)&&!solid(x+5,y-4)&&!solid(x-5,y+3)&&!solid(x+5,y+3);
 function move(dt){
- useTick();goStep();if(evOn()||dizzy>0&&REST()){me.m=0;return} if(LD){if(Math.hypot(stick.x,stick.y)<.3){me.m=0;me.w=LD.st;return}closeLarder()}
+ useTick();const walked=goStep(dt);if(evOn()||dizzy>0&&REST()){me.m=0;return} if(LD){if(Math.hypot(stick.x,stick.y)<.3){me.m=0;me.w=LD.st;return}closeLarder()}
  if(G){me.m=0;me.w=G.st;return}
- if((SPLIT()||GM===4)&&!free(me.x,me.y)&&!inDoor())[me.x,me.y]=openNear(me.x,me.y);
- const k=(...a)=>a.some(q=>keys.has(q));
- let x=(k('d','arrowright')?1:0)-(k('a','arrowleft')?1:0)+stick.x,y=(k('s','arrowdown')?1:0)-(k('w','arrowup')?1:0)+stick.y;
- const l=Math.hypot(x,y);me.m=l>.2?1:0;dashCd-=dt;dash-=dt;
+ if(!walked&&!free(me.x,me.y)&&!inDoor()){if(SPLIT()||GM===4)[me.x,me.y]=openNear(me.x,me.y);else{let b=null,d=1e9;for(let j=-26;j<27;j+=2)for(let i=-26;i<27;i+=2)if(i*i+j*j<d&&free(me.x+i,me.y+j)){d=i*i+j*j;b=[i,j]}if(b){me.x+=b[0];me.y+=b[1]}}}
+ let[x,y]=keyWay();x+=stick.x;y+=stick.y;
+ const l=Math.hypot(x,y);me.m=l>.2||walked?1:0;dashCd-=dt;dash-=dt;
  if(me.m){if(l>1){x/=l;y/=l}me.w=-1;
   if(Math.abs(x)>Math.abs(y)*1.05)me.d=x<0?1:2;else if(Math.abs(y)>Math.abs(x)*1.05)me.d=y<0?3:0;
   const hit=rNear(me.x,me.y);if(hit&&performance.now()>bumpT){bumpT=performance.now()+2500;flash('Excuse me, coming through!')}
@@ -2989,7 +2996,7 @@ function nextJob(){
 const gChef=()=>{if(FEA())return me.x/640;if(ADV())return me.x/(aBig()?960:480);const m=parseFloat($('hud').style.getPropertyValue('--mid'));return KPX&&m?(KPX+(m-KPX)*me.x/(KW/2))/innerWidth:.3};
 function jobRoom(){const b=$('game'),c=$('tip');if(!G||b.hidden)return;b.classList.toggle('kb',!coarse());if(!coarse()){b.style.top=b.style.width=b.style.left='';if(b.gg!==G.list){b.gg=G.list;b.classList.toggle('lf',gChef()>=.5)}return}b.style.top=b.style.width='';const q=c.hidden?null:c.getBoundingClientRect(),H=innerHeight;if(!q||!q.height||q.bottom>H*.4)return;const a=b.getBoundingClientRect(),z=a.width/b.offsetWidth||1,low=q.bottom+6;if(a.top>=low)return;const sd=$('side').getBoundingClientRect(),w=Math.min(b.offsetWidth,sd.width&&sd.left>innerWidth*.6?(2*sd.left-innerWidth)/z-8:9999,((H-low-10)/z-(b.offsetHeight-$('gcv').offsetHeight))*1.82+36);if(w<330)return;b.style.width=Math.floor(w)+'px';b.style.top=Math.round((low+H-4)/2)+'px'}
 setInterval(jobRoom,250);
-function closeGame(){hiss('');if(!G)return;G=null;me.w=-1;$('game').hidden=true;$('touch').style.visibility='';keys.clear()}
+function closeGame(){hiss('');if(!G)return;G=null;me.w=-1;$('game').hidden=true;$('touch').style.visibility='';keysBack()}
 const close=d=>clamp(1.35-d*.7,0,1); /* d: distance from the target, 1 at the edge of the window */
 function endGame(q){if(G.over)return;G.over=lastServe()?DONET:.5;G.q=q=clamp(q,0,1)*(G.alone?.6:1);$('gh').textContent=(q>.9?'Perfect!':q>.65?'Nice work!':q>.35?'Good enough':'A bit messy')+' '+Math.round(q*100)+'%';sfx(q>.65?'correct':'ui_back',.4)}
 /* k: which of the two keys, e or f */
@@ -4191,11 +4198,14 @@ function finale(now){
   const bw=cx.measureText(full).width+z*1.4,bh=z*1.9,bx=cxm*h2-bw/2,by=(fy-58)*h2-bh,b=3*px;cx.fillStyle='#2a1210';cx.fillRect(bx-b,by-b,bw+b*2,bh+b*2);cx.fillRect(cxm*h2-9*px,by+bh,18*px,11*px);cx.fillStyle=n===3||n===5?'#ffe27a':'#fffaf0';cx.fillRect(bx,by,bw,bh);cx.fillRect(cxm*h2-6*px,by+bh-1,12*px,8*px);cx.fillStyle='#43230f';cx.fillText(t,cxm*h2,by+bh/2+z*.05);cx.textBaseline='alphabetic'}
  if(T<over-.2&&T>.8)put(coarse()?'Tap to skip':'Click to skip',w/2,h-6,15,'#e8d8c0')}
 let evSeen='',ft=performance.now(),lastTick=0,TRAIL=[];
-function frame(now){
- if(mode==='play'&&FEA()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=6;TH=THEMES[S.th];game(dt);hiss(G?.t==='farm'&&FHAND.LOOK[G.look]?.hs||'');TH=THEMES[S.th];requestAnimationFrame(frame);zFrame(now,dt);return}
- if(mode==='play'&&ADV()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=5;TH=THEMES[G?.th??S.th];game(dt);hiss(G?.skin==='pot'?'boil_loop':G?.skin==='pan'||G?.t==='flip'&&G.th!=null&&!G.gk?'sizzle_loop':G?.skin==='whisk'?'whisk':'');const T0=TH;TH=THEMES[S.th];aFrame(now,dt);TH=THEMES[G?.th??S.th];requestAnimationFrame(frame);return}
- {const on=mode==='home'||mode==='lobby';if($('homecv').hidden===on){$('homecv').hidden=!on;document.body.classList.toggle('hm',on)}if(on){ft=now;HOME(now);requestAnimationFrame(frame);return}}
- if(mode==='end'&&S&&endAt){ft=now;TH=THEMES[S.th];CS=S.cs;GM=0;finale(now);requestAnimationFrame(frame);return}
+/* the clock of the game. One mistake in a picture or a mini game must never freeze everything: the next frame always comes, and a broken mini game closes */
+let frameBad=0;
+function frame(now){try{frame0(now);frameBad=0}catch(e){if(++frameBad<3)setTimeout(()=>{throw e});if(frameBad===20&&G){try{closeGame()}catch{}}}requestAnimationFrame(frame)}
+function frame0(now){
+ if(mode==='play'&&FEA()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=6;TH=THEMES[S.th];game(dt);hiss(G?.t==='farm'&&FHAND.LOOK[G.look]?.hs||'');TH=THEMES[S.th];zFrame(now,dt);return}
+ if(mode==='play'&&ADV()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=5;TH=THEMES[G?.th??S.th];game(dt);hiss(G?.skin==='pot'?'boil_loop':G?.skin==='pan'||G?.t==='flip'&&G.th!=null&&!G.gk?'sizzle_loop':G?.skin==='whisk'?'whisk':'');const T0=TH;TH=THEMES[S.th];aFrame(now,dt);TH=THEMES[G?.th??S.th];return}
+ {const on=mode==='home'||mode==='lobby';if($('homecv').hidden===on){$('homecv').hidden=!on;document.body.classList.toggle('hm',on)}if(on){ft=now;HOME(now);return}}
+ if(mode==='end'&&S&&endAt){ft=now;TH=THEMES[S.th];CS=S.cs;GM=0;finale(now);return}
  const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;const play=mode==='play'&&S,ti=S&&mode==='end'?Math.floor(S.th/8):Math.floor(now/7000)%TOUR.length;CS=play?S.cs:0;GM=play?S.gm:0;TH=THEMES[play?S.th:TOUR[ti].i];layout();
  const view=play?(S.P[meId]?.t??0):0;let list=TOUR[ti].list;
  if(play){if(evWas===4&&S.ev?.[0]!==4&&S.ph==='p'&&S.P[meId]&&SPLIT()){closeGame();swapSide(me);pickKey=recKey=topKey='';auto=true;sfx('whoosh');flash(sideOf(me.x)?'You are cooking now. Call out the orders!':'You are prepping now. Call out what is coming!')}evWas=S.ev?.[0]??0;if(S.ph!=='e'&&S.P[meId])move(dt);else target=-1;urgent();if(STN()){const c=S.ph==='p'&&S.P[meId]&&!G?crew():null;if(c){if(c.r){pick=TH.menu.indexOf(c.r);jobN=c.n??-1}else if(c.st<0||!S.P[meId].h)jobN=-1}hint=guideOn()&&!G?duty()||c:null}else hint=guideOn()&&!G?duty()||guideNow():null;if(!guideOn())helpR=-1;game(dt);hiss(G?.kind==='pot'?'boil_loop':G?.kind==='pan'?'sizzle_loop':G?.skin==='whisk'?'whisk':'');{const q=S.ph==='p'?Math.ceil(S.t):0;if(q!==lastTick&&q>0&&q<=5)sfx('timer_tick',.35);lastTick=q}const ps=peers();list=chefs(view,ps,dt);
@@ -4220,7 +4230,7 @@ function frame(now){
  if(0){cx.textBaseline='middle';for(const[x,y,t,q]of FST()&&S.md>2?[[7.4,NEWK()?5.1:2.7,'COOK',1],[4.9,6.95,'SERVE',2],[at(12,7)==='.'?11.55:15,7.3,'FARM',0]]:[[4.9,6.95,'KITCHEN',1],[at(12,7)==='.'?11.55:15,7.3,'FARM',0]]){const on=FST()&&role===q;cx.globalAlpha=on?.95:.6;text(t,(ox+OX+x*16)*hi,(oy+OY+y*16)*hi,clamp(hi*6/d,12,24),on?'#ffe26a':'#fff3cf')}cx.globalAlpha=1;cx.textBaseline='alphabetic'}
  if(play&&TH.wow)seats.forEach((q,i)=>{const a=now-q.since;if(q.st==='eat'&&a>150&&a<2900){const[x,y]=seatAt(i);text(TH.wow[q.word],Math.max(52*d,x*hi),(y-46)*hi,16,'#fff3cf')}});
  for(let i=pops.length;i--;){const p=pops[i],q=(now-p.a)/2600;if(q>1||!play){pops.splice(i,1);continue}cx.globalAlpha=clamp((1-q)*4,0,1);text(p.t,(ox+OX+62)*hi,(oy+OY+(p.big?84:87)-Math.min(q*8,1)*10)*hi+(p.y||0)*19*d,p.big?30:16,p.c);cx.globalAlpha=1}
- if(play){keyBubble(now,d);hud()}requestAnimationFrame(frame)}
+ if(play){keyBubble(now,d);hud()}}
 
 /* one clear picture for each station */
 const stationPic={};
@@ -4418,9 +4428,9 @@ function practice(){leave();foes=0;host=true;meId='solo';team=0;S=newState(1,0,7
 const got=(...L)=>L.some(x=>myH().includes(x)||inK(s=>s.i.includes(x)))||S.T[0].d>0,plate27=()=>PLATE+TH.menu[0].k;
 /* [title, what to do, the same on a phone, when it is done] */
 const LESSON=[
- ['Walk around','Click where you want to go, or use W A S D. Hold Shift to run faster.','Tap where you want to go. Tap twice to run.',()=>tut.walk>70],
- ['Follow the glow','A table wants kimchi fried rice. The yellow glow shows your next step. Click the fridge, or walk there and press E. Then pick the kimchi.','A table wants kimchi fried rice. The yellow glow shows your next step. Tap the fridge, then tap the kimchi.',()=>got('K','k','2')],
- ['Chop it','Put the kimchi on a board: click it or press E. Do that again to start. Then swipe down along the line.','Tap a board to put the kimchi there. Tap it again to start. Then swipe down along the line.',()=>got('k','2')],
+ ['Walk around','Use W A S D or the arrow keys. Hold Shift to run faster.','Tap where you want to go. Tap twice to run.',()=>tut.walk>70],
+ ['Follow the glow','A table wants kimchi fried rice. The yellow glow shows your next step. Walk to the fridge and press E. Then pick the kimchi.','A table wants kimchi fried rice. The yellow glow shows your next step. Tap the fridge, then tap the kimchi.',()=>got('K','k','2')],
+ ['Chop it','Put the kimchi on a board with E. Press E again to start. Then swipe down along the line.','Tap a board to put the kimchi there. Tap it again to start. Then swipe down along the line.',()=>got('k','2')],
  ['Cook it','Take the kimchi with E and put it in a pan with E. Press E again to fry it.','Tap the kimchi to take it, then tap a pan. Tap the pan again to fry it.',()=>got('2')&&!inK((s,ty)=>ty==='N'&&s.i==='k')],
  ['Put it on a plate','It is ready! Take the rice with E and put it on a plate with E.','It is ready! Tap the pan to take the rice, then tap the plating table.',()=>inK((s,ty)=>s.i[0]===PLATE&&s.i.includes('2'))||S.T[0].d>0],
  ['Get an egg from the farm','Fresh food is outside. Follow the glow to the chickens and press E.','Fresh food is outside. Follow the glow and tap the chickens.',()=>got('E','3')],
@@ -4862,21 +4872,37 @@ const stat=[];for(const box of document.querySelectorAll('#show,.keys')){const w
 function relabel(){for(const[n,t]of stat){const k=n.parentNode?.tagName==='KBD';n.nodeValue=k?(t==='WASD'?['w','a','s','d'].map(KN).join(ownKeys?' ':''):/^Arrows$/.test(t)?t:KN(t)):KT(t)}$('recb').textContent='Recipes ('+KN('c')+')';topKey=pickKey=recKey=callKey='';lobKey='';if($('coachbox').dataset.k)$('coachbox').dataset.k='-';keyRows()}
 function keyRows(){$('klist').replaceChildren(...NORMAL.filter(([k])=>k!=='t').map(([k,t])=>{const d=el('div','kr'),b=el('button','plain',waitKey===k?'Press a key…':'');if(waitKey!==k)b.textContent=label1(KEYS[k]);b.setAttribute('aria-label',t+': '+label1(KEYS[k])+'. Change');if(waitKey===k)b.className='plain wait';b.dataset.k=k;b.onclick=()=>{waitKey=waitKey===k?'':k;keyMsg='';keyRows();$('klist').querySelector('[data-k="'+k+'"]').focus({preventScroll:true})};const s=el('span');s.textContent=t;d.append(s,b);return d}));$('kmsg').textContent=keyMsg||'Click a key, then press the new one. The arrow keys always walk too.';$('kreset').disabled=!ownKeys}
 function setKey(k,n){const other=NORMAL.find(([c])=>c!==k&&KEYS[c]===n);if(other){KEYS[other[0]]=KEYS[k];keyMsg=label1(n)+' was used for “'+other[1]+'”, so that is now '+label1(KEYS[k])+'.'}else keyMsg='Saved.';KEYS[k]=n;keysNew();waitKey='';setAt=performance.now();save();relabel();$('klist').querySelector('[data-k="'+k+'"]').focus({preventScroll:true})}
-const setBits=()=>{const p=mode==='play'&&!!S;$('sglow').lastChild.textContent=guide||p&&S.pr?'On':'Off';$('sglow').setAttribute('aria-pressed',guide||p&&!!S.pr);$('sglow').disabled=p&&!!S.pr;$('stabs').lastChild.textContent=allT?'On':'Off';$('stabs').setAttribute('aria-pressed',allT)};
-$('sglow').onclick=()=>{$('gui').click();setBits()};$('stabs').onclick=()=>{allT=!allT;topKey='';save();setBits()};
+const setBits=()=>{const p=mode==='play'&&!!S;$('sglow').lastChild.textContent=guide||p&&S.pr?'On':'Off';$('sglow').setAttribute('aria-pressed',guide||p&&!!S.pr);$('sglow').disabled=p&&!!S.pr;$('stabs').lastChild.textContent=allT?'On':'Off';$('stabs').setAttribute('aria-pressed',allT);$('smouse').lastChild.textContent=mouseW?'On':'Off';$('smouse').setAttribute('aria-pressed',mouseW)};
+$('sglow').onclick=()=>{$('gui').click();setBits()};$('smouse').onclick=()=>{mouseW=!mouseW;goStop();save();setBits()};$('stabs').onclick=()=>{allT=!allT;topKey='';save();setBits()};
 $('kreset').onclick=()=>{for(const[k]of NORMAL)KEYS[k]=k;keysNew();waitKey='';keyMsg='All keys are back to normal.';save();relabel()};
 /* while the box is open the keyboard belongs to it, not to the kitchen */
 addEventListener('keydown',e=>{if($('vol').hidden)return;if(waitKey){e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;const k=realKey(e);if(k==='escape'){waitKey='';keyMsg='';keyRows();return}if(e.ctrlKey||e.metaKey||e.altKey||!okKey(k)){keyMsg='That key can’t be used. Try a letter, a number, Space or Shift.';keyRows();$('klist').querySelector('.wait')?.focus({preventScroll:true});return}setKey(waitKey,k);return}if(e.key==='Escape'){e.preventDefault();volume(false)}else if(mode!=='play'&&e.target.tagName==='INPUT'&&e.target.type!=='range')return;e.stopImmediatePropagation()},true);
 /* the key that was just chosen must not also click the button that has the focus */
 addEventListener('keyup',e=>{if(!$('vol').hidden&&e.key===' '&&e.target.closest?.('#klist')&&performance.now()-setAt<900)e.preventDefault()},true);let setAt=0;
 relabel();
-addEventListener('keydown',e=>{if(mode!=='play'||e.ctrlKey||e.metaKey||(e.target.type==='range'&&/^(Arrow|Home|End|Page|Tab)/.test(e.key)))return;wake();const k=keyOf(e);if(LD&&(k==='q'||k==='escape')){e.preventDefault();closeLarder();return}if(LD&&k==='tab')return;if(LD){e.preventDefault();if(!e.repeat||k!=='e'&&k!=='f'&&k!=='enter'&&k!==' ')shelfKey(k);return}if(G&&!(e.target.tagName==='BUTTON'&&(k===' '||k==='enter'))){if(k!=='tab')e.preventDefault();if(G.t==='farm')keys.add(k);if(!e.repeat)gameKey(k);return}if(/^(arrow|[wasdefkqrch123 ]$|shift)/.test(k))e.preventDefault();if(!e.repeat&&ADV()&&aBeat()){const d={arrowup:'^',w:'^',arrowdown:'v',s:'v',arrowleft:'<',a:'<',arrowright:'>',d:'>'}[k];if(d)aCombo(d)}if(!e.repeat){if(k==='t'){if(!ADV()&&!FEA()&&!nMode())showAll()}else bind[k]?.()}keys.add(k)});
+addEventListener('keydown',e=>{if(mode!=='play'||e.ctrlKey||e.metaKey||(e.target.type==='range'&&/^(Arrow|Home|End|Page|Tab)/.test(e.key)))return;wake();const k=keyOf(e);HELD.set(e.code||e.key,k);if(LD&&(k==='q'||k==='escape')){e.preventDefault();closeLarder();return}if(LD&&k==='tab')return;if(LD){e.preventDefault();if(!e.repeat||k!=='e'&&k!=='f'&&k!=='enter'&&k!==' ')shelfKey(k);return}if(G&&!(e.target.tagName==='BUTTON'&&(k===' '||k==='enter'))){if(k!=='tab')e.preventDefault();if(G.t==='farm')keys.add(k);if(!e.repeat)gameKey(k);return}if(/^(arrow|[wasdefkqrch123 ]$|shift)/.test(k))e.preventDefault();if(!e.repeat&&ADV()&&aBeat()){const d={arrowup:'^',w:'^',arrowdown:'v',s:'v',arrowleft:'<',a:'<',arrowright:'>',d:'>'}[k];if(d)aCombo(d)}if(!e.repeat){if(k==='t'){if(!ADV()&&!FEA()&&!nMode())showAll()}else bind[k]?.()}keys.add(k)});
 addEventListener('pointerdown',skip);addEventListener('keydown',e=>{if(!e.repeat)skip()});
-addEventListener('keyup',e=>{const k=keyOf(e);keys.delete(k);if(k==='e'){release();useUp()}});addEventListener('blur',()=>{keys.clear();useH=null;release()});
+addEventListener('keyup',e=>{const c=e.code||e.key,k=HELD.get(c)??keyOf(e);HELD.delete(c);keys.delete(k);keys.delete(keyOf(e));
+ /* a Mac says nothing about keys that are let go while Command is down */if(/^(Meta|OS)/.test(c)||e.key==='Meta')letGo();if(k==='e'){release();useUp()}});
+/* let go of everything: another window, another tab, the menu of the right mouse button */
+const letGo=()=>{HELD.clear();keys.clear();useH=null;goStop();goBeat=null;stick.x=stick.y=0;release()};
+addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>{if(document.hidden)letGo()});addEventListener('contextmenu',e=>{if(mode==='play'&&!e.target.closest?.('input,textarea'))e.preventDefault()});
 {const s=$('stick'),n=$('nub');let id=null;const set=(x,y)=>{stick.x=x;stick.y=y;n.style.transform=`translate(${x*38}px,${y*38}px)`};
  s.onpointerdown=e=>{id=e.pointerId;s.setPointerCapture(id);s.onpointermove(e)};s.onpointermove=e=>{if(e.pointerId!==id)return;const r=s.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/46,y=(e.clientY-r.top-r.height/2)/46;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}l<.25?set(0,0):set(x,y)};s.onpointerup=s.onpointercancel=()=>{id=null;set(0,0)};
  $('bg').onpointerdown=use;$('bg').onpointerup=useUp;$('bd').onpointerdown=rush;$('bt').onpointerdown=toss}
 
+
+/* ───────── full screen ─────────
+   The whole page goes full screen, so the frame around the game can turn and fit it. A phone is also turned sideways where that is allowed.
+   An iPhone cannot do this from a button: there it works from the Home Screen, and the button tells how */
+{let D=document,W=window;try{if(parent!==window&&parent.document){D=parent.document;W=parent}}catch{}
+const el0=D.documentElement,can=!!(el0.requestFullscreen||el0.webkitRequestFullscreen),is=()=>!!(D.fullscreenElement||D.webkitFullscreenElement),
+ app=()=>W.navigator.standalone===true||!is()&&W.matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
+const show=()=>{const on=is();$('fs1').textContent=on?'Leave full screen':'Full screen';$('fs2').lastChild.textContent=on?'On':'Off';$('fs2').setAttribute('aria-pressed',on);$('fs1').hidden=$('fs2').hidden=app()||!can&&!coarse()};
+const flip=async()=>{if(!can){$('fsh').hidden=false;$('fshx').focus({preventScroll:true});return}
+ try{if(is())await(D.exitFullscreen||D.webkitExitFullscreen).call(D);else{await(el0.requestFullscreen?el0.requestFullscreen({navigationUI:'hide'}):el0.webkitRequestFullscreen());if(coarse())W.screen.orientation?.lock?.('landscape').catch(()=>{})}}catch{}show()};
+$('fs1').onclick=$('fs2').onclick=flip;$('fshx').onclick=()=>{$('fsh').hidden=true};
+for(const t of['fullscreenchange','webkitfullscreenchange'])D.addEventListener(t,show);show()}
 /* ===== Adventure scenes. SCA(n, F, A, g2, fn): n which scene, F frame 0 to 23, A what is going on in it. With fn, only fn draws, on g2 */
 const [advC,advG]=mk(960,540);advG.setTransform(2,0,0,2,0,0);
 /* ───────── guests in Adventure wear the clothes of the country (Jay, 19:14): hanbok, yukata, barong and baro't saya ───────── */
@@ -5713,11 +5739,12 @@ const aWalls=()=>{const C=aM().C;switch(aK0()){
 const aBox=()=>{const C=aM().C;switch(aK0()){case'gather':return[8,102,472,212];case'wild':return C===1?[10,Math.min(250,aTide(S.A)+8),470,264]:[12,132,432,264];case'sur':return[10,168,470,264];case'prep':return[10,162,470,264];case'cook':return[10,150,470,266]}return[0,0,480,270]};
 const aOpenAt=(x,y)=>{const b=aBox();if(aBig())return aFarmOpen(x,y);if(x<b[0]||x>b[2]||y<b[1]||y>b[3])return false;return!aWalls().some(r=>x>r[0]-8&&x<r[2]+8&&y>r[1]-1&&y<r[3]+3)};
 const aHome=()=>{const r=aRole(meId),k=aK0();return[...({gather:aM().C===2?[[494,286],[494,264],[478,300]]:[0,24,-24].map(d=>[aFm().cart[0]+d,aFm().cart[1]+30]),wild:aM().C===1?[[200,240],[250,240],[300,240]]:[[190,206],[150,230],[240,230]],sur:[[230,214],[180,250],[280,250]],prep:[[230,204],[200,208],[264,206]],cook:[[240,196],[212,198],[268,198]]}[k]||[[240,200],[200,200],[280,200]])[r%3]]};
-function aMove(dt){goStep();const X=S.A,h=aHand();me.m=0;if(X.p!==1||G||aBeat()||/cart|party/.test(aK0())||!S.P[meId])return;
- const k=(...a)=>a.some(q=>keys.has(q));let x=(k('d','arrowright')?1:0)-(k('a','arrowleft')?1:0)+stick.x,y=(k('s','arrowdown')?1:0)-(k('w','arrowup')?1:0)+stick.y;const l=Math.hypot(x,y);dashCd-=dt;dash-=dt;
+const aSpeed=()=>{const X=S.A,h=aHand(),two=h==='l0'&&peers().some(o=>!o.me&&S.P[o.id]?.h==='l0');return(dash>0?210:(aBig()?122:98)*(X.u[0]===2?1.28:1)*(X.u[2]===0&&aK0()==='cook'&&h?1.35:1)*(h==='l0'&&!two?.5:1))};
+function aMove(dt){const walked=goStep(dt);const X=S.A,h=aHand();me.m=0;if(X.p!==1||G||aBeat()||/cart|party/.test(aK0())||!S.P[meId])return;
+ let[x,y]=keyWay();x+=stick.x;y+=stick.y;const l=Math.hypot(x,y);dashCd-=dt;dash-=dt;
  if(aK0()==='wild'&&!aOpenAt(me.x,me.y)&&aM().C===1)me.y+=70*dt;
- if(l<=.2)return;if(l>1){x/=l;y/=l}me.m=1;me.d=Math.abs(x)>Math.abs(y)*1.05?x<0?1:2:y<0?3:0;
- const two=h==='l0'&&peers().some(o=>!o.me&&S.P[o.id]?.h==='l0'),v=(dash>0?210:(aBig()?122:98)*(X.u[0]===2?1.28:1)*(X.u[2]===0&&aK0()==='cook'&&h?1.35:1)*(h==='l0'&&!two?.5:1))*dt,n=Math.max(1,Math.ceil(v/2)),stuck=!aOpenAt(me.x,me.y);
+ if(l<=.2){if(walked)me.m=1;return}if(l>1){x/=l;y/=l}me.m=1;me.d=Math.abs(x)>Math.abs(y)*1.05?x<0?1:2:y<0?3:0;
+ const v=aSpeed()*dt,n=Math.max(1,Math.ceil(v/2)),stuck=!aOpenAt(me.x,me.y);
  for(let i=0;i<n;i++){const sx=x*v/n,sy=y*v/n;if(stuck){me.x=clamp(me.x+sx,8,aBig()?952:472);me.y=clamp(me.y+sy,100,aBig()?530:266);continue}
   if(aOpenAt(me.x+sx,me.y))me.x+=sx;else if(Math.abs(y)<.3)for(const o of[-5,5,-10,10])if(aOpenAt(me.x+sx,me.y+o)){me.y+=Math.sign(o)*v/n*.8;break}
   if(aOpenAt(me.x,me.y+sy))me.y+=sy;else if(Math.abs(x)<.3)for(const o of[-5,5,-10,10,16,-16])if(aOpenAt(me.x+o,me.y+sy)){me.x+=Math.sign(o)*v/n*.8;break}}}
@@ -5985,7 +6012,7 @@ const aUnwanted=()=>{const h=aHand();return aK0()==='cook'&&S.A.p===1&&/^[rpcd]\
 let aCtK='';
 function aCtl(){const k=aK0(),X=S.A,on=X.p===1&&!G&&!coarse(),q=aUnwanted(),b=on&&aBeat()?1:0,key=[on,b,b?aC?.k+(aC?.j??''):'',q].join();if(key===aCtK)return;aCtK=key;const e=$('actl');e.hidden=!on||/cart|party/.test(k);if(e.hidden)return;
  const it=(ks,t,hot)=>{const s=el('span',hot?'hot':'');for(const x of ks)s.append(el('kbd','',x));s.append(t);return s};
- e.replaceChildren(...(b?aC?.team?tCtl().map(q=>it(...q)):{net:1,radish:1,sew:1,hammer:1}[aC?.k]?[it(['↑','←','↓','→'],'or W A S D: follow the keys'),it(['E'],'on the green ring')]:aC?.k==='coals'?[it(['←','→'],'Choose a part'),it(['E'],'Rake the coals')]:aC?.k==='carry'?[it(['↑'],'Jump'),it(['↓'],'Duck')]:aC?.k==='knife'?[it(['↑','↓'],'Pull when the ball is in the green')]:[it(['←','→'],'Run and catch')]:[it(['Click'],'Walk there and use it'),it(['W','A','S','D'],'Walk'),it(['E'],'Take, put, do the job'),it(['Q'],'Put it down',q),it(['R'],'Throw to a friend'),it(['Shift'],'Dash')]))}
+ e.replaceChildren(...(b?aC?.team?tCtl().map(q=>it(...q)):{net:1,radish:1,sew:1,hammer:1}[aC?.k]?[it(['↑','←','↓','→'],'or W A S D: follow the keys'),it(['E'],'on the green ring')]:aC?.k==='coals'?[it(['←','→'],'Choose a part'),it(['E'],'Rake the coals')]:aC?.k==='carry'?[it(['↑'],'Jump'),it(['↓'],'Duck')]:aC?.k==='knife'?[it(['↑','↓'],'Pull when the ball is in the green')]:[it(['←','→'],'Run and catch')]:[...(mouseW?[it(['Click'],'Walk there and use it')]:[]),it(['W','A','S','D'],'Walk'),it(['E'],'Take, put, do the job'),it(['Q'],'Put it down',q),it(['R'],'Throw to a friend'),it(['Shift'],'Dash')]))}
 /* ───────── NPC teammates in Adventure. The host's game runs them. They use the same places and the same rules as a player ───────── */
 let aBJ=null,aGrid=null,aGK='';
 const ACELL=()=>aBig()?10:8;
@@ -6268,9 +6295,9 @@ const zHome=i=>[[[213,196],[427,196],[320,198]],[[220,130],[360,130],[320,190]],
 /* the lechon needs two. They stay close to each other: nobody can run ahead */
 const zMate=()=>{for(const o of peers())if(o.id!==meId&&S.P[o.id]?.h==='l0')return[num(o.p.x,0,960),num(o.p.y,0,540)];return null};
 const zTied=(x,y)=>{const h=aHand2(),X=S.Z;if(h==='c')return x>56&&y<209;if(h!=='l')return true;if(!X.lm)return false;const b=zMate();if(!b)return Object.keys(S.P).length<2&&y<196;const d=Math.hypot(x-b[0],y-b[1]),d0=Math.hypot(me.x-b[0],me.y-b[1]);return y<200&&(d<=108||d<d0)&&(d>=84||d>d0)};
-function zMove(dt){goStep();const X=S.Z;me.m=0;if(X.p!==1||G||!S.P[meId])return;const k=(...a)=>a.some(q=>keys.has(q));let x=(k('d','arrowright')?1:0)-(k('a','arrowleft')?1:0)+stick.x,y=(k('s','arrowdown')?1:0)-(k('w','arrowup')?1:0)+stick.y;const l=Math.hypot(x,y);dashCd-=dt;dash-=dt;
- if(!zOpenAt(me.x,me.y)){let b=1e9,t=null;for(let j=ZWK[zC()][1];j<=ZWK[zC()][3];j+=4)for(let i=ZWK[zC()][0];i<=ZWK[zC()][2];i+=4)if(zOpenAt(i,j)){const d=Math.hypot(i-me.x,j-me.y);if(d<b){b=d;t=[i,j]}}if(t)[me.x,me.y]=t}
- if(l<=.2)return;if(l>1){x/=l;y/=l}me.m=1;me.d=Math.abs(x)>Math.abs(y)*1.05?x<0?1:2:y<0?3:0;const v=(dash>0?240:118)*zWalk()*dt,n=Math.max(1,Math.ceil(v/2));
+function zMove(dt){const walked=goStep(dt);const X=S.Z;me.m=0;if(X.p!==1||G||!S.P[meId])return;let[x,y]=keyWay();x+=stick.x;y+=stick.y;const l=Math.hypot(x,y);dashCd-=dt;dash-=dt;
+ if(!walked&&!zOpenAt(me.x,me.y)){let b=1e9,t=null;for(let j=ZWK[zC()][1];j<=ZWK[zC()][3];j+=4)for(let i=ZWK[zC()][0];i<=ZWK[zC()][2];i+=4)if(zOpenAt(i,j)){const d=Math.hypot(i-me.x,j-me.y);if(d<b){b=d;t=[i,j]}}if(t)[me.x,me.y]=t}
+ if(l<=.2){if(walked)me.m=1;return}if(l>1){x/=l;y/=l}me.m=1;me.d=Math.abs(x)>Math.abs(y)*1.05?x<0?1:2:y<0?3:0;const v=(dash>0?240:118)*zWalk()*dt,n=Math.max(1,Math.ceil(v/2));
  for(let i=0;i<n;i++){const sx=x*v/n,sy=y*v/n;if(zOpenAt(me.x+sx,me.y)&&zTied(me.x+sx,me.y))me.x+=sx;else if(Math.abs(y)<.3&&!'lc'.includes(aHand2()||'-'))for(const o of[-5,5,-11,11])if(zOpenAt(me.x+sx,me.y+o)){me.y+=Math.sign(o)*v/n*.8;break}if(zOpenAt(me.x,me.y+sy)&&zTied(me.x,me.y+sy))me.y+=sy;else if(Math.abs(x)<.3&&!'lc'.includes(aHand2()||'-'))for(const o of[-5,5,-11,11,17,-17])if(zOpenAt(me.x+o,me.y+sy)){me.x+=Math.sign(o)*v/n*.8;break}}}
 /* a job: one or more short games, then what it gives. pk: what goes into the box in the packing game */
 function zJob(L,cb,pk,w){if(asBot){aBJ=[w||L.length*.8,cb];return}const list=L.map(k=>{const z=FHAND.LOOK['z'+k],c=['#e9e2d0','#cfc6b0','#ffffff'];return z?{t:'farm',look:'z'+k,title:z.title||FART.JOBN[k]||HGS[k]||'',skin:'',n:z.n,item:'~',c}:{t:'cook',look:k,title:FART.JOBN[k]||HGS[k]||'',skin:'',n:CK[k].n||1,item:'~',c}});if(/^lu0/.test(L[0]))list[0].title='Lay the filling';if(L[1]==='lu2')list[1].title='Roll it tight';
@@ -6691,7 +6718,7 @@ function zTip(){const X=S.Z,h=aHand(),H=zH(h),C=zC(),now=performance.now(),st=zS
  const w=X.sp.find(e=>e.length&&X.o.some(o=>o[1]===e[1]));if(w)return zN(w[1])+' waits on a tray. Bring it';const o=[...X.o].sort((a,b)=>a[2]-b[2]).find(o=>zNeed(o[1])>0);if(o){const D=zD(o[1]),s=D.st[0];if(s)return zN(o[1])+': start at the '+(s[0]==='table'?'grill':zS().find(q=>q.k===s[0]).w.toLowerCase())}const q=zSoon().find(e=>zAhead(e[1]));return q?'You can cook ahead: '+zN(q[1])+' comes next':X.o.length?'Everything is being made. Help your team':'Wait for the next order'}
 function zBars(){const X=S.Z,tip=coarse()?zTip().replace(/ with E\b/,''):zTip(),bk=[X.p,tip,Math.ceil(X.t)].join('|');if(bk!==zBarK){zBarK=bk;const t=$('atip');if(t.textContent!==tip)t.textContent=tip;t.style.visibility=tip?'':'hidden';if(X.p===1&&X.t<=5&&X.t>0)sfx('timer_tick',.35)}
  const ck=zC()+'|'+X.p+'|'+coarse()+(G?1:0);if(ck!==zChK){zChK=ck;$('ago').hidden=true;
-  const a=$('actl');a.hidden=X.p!==1||coarse();if(!a.hidden){const it=(ks,t)=>{const s=el('span','');for(const x of ks)s.append(el('kbd','',x));s.append(t);return s};a.replaceChildren(it(['Click'],'Walk there and use it'),it(['W','A','S','D'],'Walk'),...(zC()===2?[it(['1','2','3'],'Open a bento')]:[]),it(['E'],'Take, cook, serve'),it(['Q'],'Put away'),it(['R'],'Throw to a friend'),it(['Shift'],'Dash'))}}
+  const a=$('actl');a.hidden=X.p!==1||coarse();if(!a.hidden){const it=(ks,t)=>{const s=el('span','');for(const x of ks)s.append(el('kbd','',x));s.append(t);return s};a.replaceChildren(...(mouseW?[it(['Click'],'Walk there and use it')]:[]),it(['W','A','S','D'],'Walk'),...(zC()===2?[it(['1','2','3'],'Open a bento')]:[]),it(['E'],'Take, cook, serve'),it(['Q'],'Put away'),it(['R'],'Throw to a friend'),it(['Shift'],'Dash'))}}
  zOver()}
 function zFrame(now,dt){const X=S.Z;zLoad();const k=X.p+'.'+S.sd;if(k!==zSt){zSt=k;aToldT=0;zBarK=zOvK=zChK='';if(X.p===1){const i=Object.keys(S.P).sort((a,b)=>(a[0]==='~')-(b[0]==='~')||(a<b?-1:1)).indexOf(meId);[me.x,me.y]=zHome(Math.max(0,i));me.d=0;zPos.clear();zPops=[];zZ=-1;zStarN=-1}if(X.p===2&&G)closeGame()}
  if(!G)me.w=-1;zMove(dt);aHit=Math.max(0,aHit-dt*4);
@@ -7719,8 +7746,7 @@ return now=>{const c=cvh();if(!c)return;if(!ready[want]){load(want);if(k<0)retur
 /* ───────── a click or a tap: the chef walks there and uses it. The same with a mouse and a finger, in every mode ─────────
    GO: the walk in hand. p: points to walk through, st or id: the place to use, f: what happens there. Keys always win: the walk stops when one is pressed */
 let GO=null,goTap=0,goBeat=null;
-const MOVK=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
-const goStop=()=>{if(GO)stick.x=stick.y=0;GO=null};
+const goStop=()=>{GO=null};
 /* a small ring where you tapped */
 const goRing=(x,y)=>{const r=el('i','tapr');r.style.left=x+'px';r.style.top=y+'px';document.body.append(r);setTimeout(()=>r.remove(),420)};
 /* the shortest way over open floor. ok(x,y): can a chef stand here. hit(x,y): is this close enough, or null */
@@ -7729,20 +7755,19 @@ function goPath(ok,hit,sx,sy,W,H,c){const N=Math.ceil(W/c)+1,M=Math.ceil(H/c)+1,
  const q=[id(a,b)];from[q[0]]=-1;let best=-1,bd=1e9;for(let n=0;n<q.length;n++){const k=q[n],i=k%N,j=(k-i)/N,h=hit(i*c,j*c);if(h<=0){best=k;break}if(h<bd){bd=h;best=k}
   for(const[x,y]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const I=i+x,J=j+y;if(I<0||J<0||I>=N||J>=M)continue;const e=id(I,J);if(from[e]!==-2||!can(I,J)||x&&y&&(!can(I,j)||!can(i,J)))continue;from[e]=k;q.push(e)}}
  if(best<0)return null;const o=[];for(let k=best;k>=0;k=from[k])o.unshift([k%N*c,Math.floor(k/N)*c]);return o}
-/* every frame: push the chef to the next point, the same way a thumb stick would */
-function goStep(){if(!GO)return;if(G||LD||MOVK.some(k=>keys.has(k))||mode!=='play'||S?.ph!=='p'&&!(S?.ph==='c'||S?.ph==='b')||performance.now()-GO.t>15000)return goStop();
- const A=GO,now=performance.now();if(A.up===null&&now-A.t>380)A.pick=true;
- if(Math.hypot(me.x-A.lx,me.y-A.ly)>1.5){A.lx=me.x;A.ly=me.y;A.still=now}else if(A.p.length&&now-A.still>700)return goStop();
- if(A.re&&now-A.rt>350){A.rt=now;const p=A.re();if(p)A.p=p.slice(1)}
- while(A.p.length&&Math.hypot(A.p[0][0]-me.x,A.p[0][1]-me.y)<(A.p.length>1?A.c*.8:2.6)){const q=A.p.shift();if(!A.p.length)[me.x,me.y]=q}
- if(A.p.length){const x=A.p[0][0]-me.x,y=A.p[0][1]-me.y,l=Math.hypot(x,y)||1;stick.x=x/l;stick.y=y/l;return}
- stick.x=stick.y=0;if(A.f&&A.up===null&&!A.pick)return;GO=null;if(A.f){me.m=0;A.f(A.pick)}}
-const goTo=(p,c,f,re)=>{if(!p)return;stick.x=stick.y=0;GO={p:p.slice(p.length>1?1:0),c,f,re,rt:performance.now(),t:performance.now(),up:null,pick:false,lx:me.x,ly:me.y,still:performance.now()}};
+/* every frame: one exact step along the way, so the chef never steps past a point and back. True while he walks */
+const goSpeed=()=>FEA()?(dash>0?240:118)*zWalk():ADV()?aSpeed():dash>0?190:78*rWalk()*(fHas(0)?1.2:1);
+function goStep(dt){if(!GO)return false;const A=GO,now=performance.now();if(G||LD||evOn()||MOVK.some(k=>keys.has(k))||mode!=='play'||!'pcb'.includes(S?.ph||'-')||now-A.t>15000){goStop();return false}
+ if(A.up===null&&now-A.t>380)A.pick=true;if(A.re&&now-A.rt>350){A.rt=now;const p=A.re();if(p)A.p=p.slice(p.length>1?1:0)}
+ if(A.p.length){let r=goSpeed()*dt,x=me.x,y=me.y,dx=0,dy=0;while(r>0&&A.p.length){const[a,b]=A.p[0],l=Math.hypot(a-x,b-y);dx=a-x||dx;dy=b-y||dy;if(l>.01){dx=(a-x)/l;dy=(b-y)/l}if(l<=r){x=a;y=b;r-=l;A.p.shift()}else{x+=dx*r;y+=dy*r;r=0}}
+  if(A.ok&&!A.ok(x,y)){if(now-A.still>500)goStop();return false}A.still=now;me.x=x;me.y=y;me.w=-1;if(Math.abs(dx)>Math.abs(dy)*1.05)me.d=dx<0?1:2;else if(Math.abs(dy)>Math.abs(dx)*1.05)me.d=dy<0?3:0;return true}
+ if(A.f&&A.up===null&&!A.pick)return false;GO=null;if(A.f){me.m=0;A.f(A.pick)}return false}
+const goTo=(p,c,f,re)=>{if(!p)return;const now=performance.now();GO={p:p.slice(p.length>1?1:0),c,f,re,rt:now,t:now,up:null,pick:false,still:now,ok:FEA()?zTied:null}};
 addEventListener('pointerup',()=>{if(GO)GO.up=performance.now()});addEventListener('pointercancel',()=>{if(GO)GO.up=performance.now()});
 /* two quick taps: run */
 const goDash=()=>{const n=performance.now(),d=n-goTap<320;goTap=n;if(d)rush()};
 /* ── the kitchen and the farm of Normal ── */
-function clickWorld(e){if(mode!=='play'||!S||!S.P[meId]||G||FEA()||ADV()||e.button>0)return;if(LD)return closeLarder();if(evOn()||!'pcb'.includes(S.ph))return;
+function clickWorld(e){if(mode!=='play'||!S||!S.P[meId]||G||FEA()||ADV()||e.button>0)return;if(LD)return closeLarder();if(!tapWalks(e)||evOn()||!'pcb'.includes(S.ph))return;
  const k=(devicePixelRatio||1)/sc,X=e.clientX*k-ox-OX,Y=e.clientY*k-oy-OY;if(X<-8||Y<-40||X>MW*16+8||Y>MH*16+12)return;goRing(e.clientX,e.clientY);
  const p=S.P[meId],mate=p.h&&single(p.h)&&S.ph==='p'&&peers().find(q=>!q.me&&S.P[q.id]?.t===p.t&&!S.P[q.id].h&&Math.hypot(num(q.p.x,0,999)-X,num(q.p.y,0,999)-9-Y)<13);
  if(mate){const x=num(mate.p.x,0,999)-me.x,y=num(mate.p.y,0,999)-me.y;goStop();me.d=Math.abs(x)>Math.abs(y)?x<0?1:2:y<0?3:0;toss();return}
@@ -7754,18 +7779,19 @@ function clickWorld(e){if(mode!=='play'||!S||!S.P[meId]||G||FEA()||ADV()||e.butt
  const p2=goPath(ok,(x,y)=>see(x,y)>=0?0:8+Math.hypot(x-tx*16-8,y-ty*16-8),me.x,me.y,MW*16,MH*16,4);
  goTo(p2,4,pick=>{const d=see(me.x,me.y);if(d<0)return;me.d=d;target=st;me.w=-1;const q=S.P[meId];if(!q)return;if(moving())return mvPick();if(S.ph!=='p')return;if(at(tx,ty)==='X'&&isDone(q.h)){if(send(st)==='bin')sfx('ingredient_pop');return}!pick&&!q.h&&jobAt()?chop():grab()})}
 /* ── Feast and Adventure: places are boxes on the floor ── */
+const goSize=()=>FEA()?[640,360]:aBig()?[960,540]:[480,270];
 function goSpot(x,y,spots,path,isOpen,dist,use1){const L=spots().filter(o=>!o.alert||o.on);let b=null,v=1e9;for(const o of L){const r=o.r,d=Math.hypot(Math.max(r[0]-x,0,x-r[2]),Math.max(r[1]-34-y,0,y-r[3])),at2=o.at&&Math.hypot(o.at[0]-x,o.at[1]-12-y)<20?0:d;if(Math.min(d,at2)>7)continue;const q=Math.min(d,at2)*3+(o.on?0:60)-(o.first||0)*24+(o.low?18:0)+Math.abs((r[0]+r[2])/2-x)*.4+Math.abs((r[1]+r[3])/2-y)*.1;if(q<v){v=q;b=o}}
- if(!b)return goTo(goPath(isOpen,(a,c)=>Math.hypot(a-x,c-y)-4,me.x,me.y,ADV()&&aBig()?960:FEA()?640:480,ADV()&&aBig()?540:FEA()?360:270,8),8);
- const find=()=>spots().find(o=>o.id===b.id),go=()=>{const o=find();if(!o||dist(o.r)>19){aSay2();return}use1(o)},near=()=>{const o=find();return o&&path({x:me.x,y:me.y},o.r)};const p=near();if(!p){if(dist(b.r)<=17){goTo([[me.x,me.y]],8,go)}return}goTo(p,8,go,near)}
+ if(!b)return goTo(goPath(isOpen,(a,c)=>Math.hypot(a-x,c-y)-4,me.x,me.y,...goSize(),8),8);
+ const find=()=>spots().find(o=>o.id===b.id),go=()=>{const o=find();if(!o||dist(o.r)>19){aSay2();return}use1(o)},near=()=>{const o=find();return o&&path({x:me.x,y:me.y},o.r)};/* a new way only when the place itself moved */let was=b.r.join();const moved=()=>{const o=find();if(!o||o.r.join()===was)return null;was=o.r.join();return near()};const p=near();if(!p){if(dist(b.r)<=17)goTo([[me.x,me.y]],8,go);else goTo(goPath(isOpen,(a,c)=>Math.hypot(a-x,c-y)-4,me.x,me.y,...goSize(),8),8);return}goTo(p,8,go,moved)}
 const aSay2=()=>{};
 const goUse=o=>{if(o.dg>=0){aDigKey(o.dg,'e');return}me.w=o.id;o.go();if(!G)me.w=-1};
-$('acv').addEventListener('pointerdown',e=>{if(mode!=='play'||!S||!S.P[meId]||S.ph!=='p'||G||e.button>0||e.taken)return;const q=$('acv').getBoundingClientRect(),u=(e.clientX-q.left)/q.width,v=(e.clientY-q.top)/q.height;if(u<0||v<0||u>1||v>1)return;
+$('acv').addEventListener('pointerdown',e=>{if(mode!=='play'||!S||!S.P[meId]||S.ph!=='p'||G||e.button>0||e.taken||!tapWalks(e))return;const q=$('acv').getBoundingClientRect(),u=(e.clientX-q.left)/q.width,v=(e.clientY-q.top)/q.height;if(u<0||v<0||u>1||v>1)return;
  const mate=(r)=>{const h=aHand();if(!h)return;const x=u*(FEA()?640:480)+(ADV()&&aBig()?aCam[0]:0),y=v*(FEA()?360:270)+(ADV()&&aBig()?aCam[1]:0);return peers().find(q=>!q.me&&S.P[q.id]&&!S.P[q.id].h&&Math.hypot(num(q.p.x,0,960)-x,num(q.p.y,0,540)-16-y)<r)};
  if(FEA()){if(S.Z.p!==1)return;goRing(e.clientX,e.clientY);if(mate(15)&&!'lc'.includes(aHand()[0])){goStop();return zKey('r')}goDash();return goSpot(u*640,v*360,zSpots,zPath,zOpenAt,zDist,goUse)}
  if(!ADV()||S.A.p!==1)return;if(aBeat()){goBeat={id:e.pointerId,x:e.clientX,y:e.clientY,m:0};return}if(/cart|party/.test(aK0()))return;
  goRing(e.clientX,e.clientY);if(mate(15)&&!/^[lz]/.test(aHand())){goStop();return aKey('r')}goDash();goSpot(u*480+(aBig()?aCam[0]:0),v*270+(aBig()?aCam[1]:0),aSpots,aPath,aOpenAt,aDist,goUse)});
 /* the big moments of Adventure: drag to push or pull, tap to hit */
-addEventListener('pointermove',e=>{const b=goBeat;if(!b||e.pointerId!==b.id)return;let x=(e.clientX-b.x)/42,y=(e.clientY-b.y)/42;const l=Math.hypot(x,y);if(l<.3){stick.x=stick.y=0;return}b.m=1;if(l>1){x/=l;y/=l}stick.x=x;stick.y=y});
+addEventListener('pointermove',e=>{const b=goBeat;if(!b||e.pointerId!==b.id)return;if(!e.buttons){goBeat=null;stick.x=stick.y=0;return}let x=(e.clientX-b.x)/42,y=(e.clientY-b.y)/42;const l=Math.hypot(x,y);if(l<.3){stick.x=stick.y=0;return}b.m=1;if(l>1){x/=l;y/=l}stick.x=x;stick.y=y});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{const b=goBeat;if(!b||e.pointerId!==b.id)return;goBeat=null;stick.x=stick.y=0;if(!b.m&&t==='pointerup'&&mode==='play'&&S&&ADV()&&aBeat())aCombo('f')});
 /* ───────── mini games by hand: swipe to cut, rub to beat and squeeze, slide the spoon, hold to pour. 320 by 176 ───────── */
 function pointerPlay(){let P=null,ang=null;const XY=e=>{const r=gc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*176]},spinA=(x,y)=>Math.atan2(y-88,x-160),

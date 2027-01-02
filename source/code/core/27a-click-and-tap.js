@@ -2,8 +2,7 @@
 /* ───────── a click or a tap: the chef walks there and uses it. The same with a mouse and a finger, in every mode ─────────
    GO: the walk in hand. p: points to walk through, st or id: the place to use, f: what happens there. Keys always win: the walk stops when one is pressed */
 let GO=null,goTap=0,goBeat=null;
-const MOVK=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
-const goStop=()=>{if(GO)stick.x=stick.y=0;GO=null};
+const goStop=()=>{GO=null};
 /* a small ring where you tapped */
 const goRing=(x,y)=>{const r=el('i','tapr');r.style.left=x+'px';r.style.top=y+'px';document.body.append(r);setTimeout(()=>r.remove(),420)};
 /* the shortest way over open floor. ok(x,y): can a chef stand here. hit(x,y): is this close enough, or null */
@@ -12,20 +11,19 @@ function goPath(ok,hit,sx,sy,W,H,c){const N=Math.ceil(W/c)+1,M=Math.ceil(H/c)+1,
  const q=[id(a,b)];from[q[0]]=-1;let best=-1,bd=1e9;for(let n=0;n<q.length;n++){const k=q[n],i=k%N,j=(k-i)/N,h=hit(i*c,j*c);if(h<=0){best=k;break}if(h<bd){bd=h;best=k}
   for(const[x,y]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const I=i+x,J=j+y;if(I<0||J<0||I>=N||J>=M)continue;const e=id(I,J);if(from[e]!==-2||!can(I,J)||x&&y&&(!can(I,j)||!can(i,J)))continue;from[e]=k;q.push(e)}}
  if(best<0)return null;const o=[];for(let k=best;k>=0;k=from[k])o.unshift([k%N*c,Math.floor(k/N)*c]);return o}
-/* every frame: push the chef to the next point, the same way a thumb stick would */
-function goStep(){if(!GO)return;if(G||LD||MOVK.some(k=>keys.has(k))||mode!=='play'||S?.ph!=='p'&&!(S?.ph==='c'||S?.ph==='b')||performance.now()-GO.t>15000)return goStop();
- const A=GO,now=performance.now();if(A.up===null&&now-A.t>380)A.pick=true;
- if(Math.hypot(me.x-A.lx,me.y-A.ly)>1.5){A.lx=me.x;A.ly=me.y;A.still=now}else if(A.p.length&&now-A.still>700)return goStop();
- if(A.re&&now-A.rt>350){A.rt=now;const p=A.re();if(p)A.p=p.slice(1)}
- while(A.p.length&&Math.hypot(A.p[0][0]-me.x,A.p[0][1]-me.y)<(A.p.length>1?A.c*.8:2.6)){const q=A.p.shift();if(!A.p.length)[me.x,me.y]=q}
- if(A.p.length){const x=A.p[0][0]-me.x,y=A.p[0][1]-me.y,l=Math.hypot(x,y)||1;stick.x=x/l;stick.y=y/l;return}
- stick.x=stick.y=0;if(A.f&&A.up===null&&!A.pick)return;GO=null;if(A.f){me.m=0;A.f(A.pick)}}
-const goTo=(p,c,f,re)=>{if(!p)return;stick.x=stick.y=0;GO={p:p.slice(p.length>1?1:0),c,f,re,rt:performance.now(),t:performance.now(),up:null,pick:false,lx:me.x,ly:me.y,still:performance.now()}};
+/* every frame: one exact step along the way, so the chef never steps past a point and back. True while he walks */
+const goSpeed=()=>FEA()?(dash>0?240:118)*zWalk():ADV()?aSpeed():dash>0?190:78*rWalk()*(fHas(0)?1.2:1);
+function goStep(dt){if(!GO)return false;const A=GO,now=performance.now();if(G||LD||evOn()||MOVK.some(k=>keys.has(k))||mode!=='play'||!'pcb'.includes(S?.ph||'-')||now-A.t>15000){goStop();return false}
+ if(A.up===null&&now-A.t>380)A.pick=true;if(A.re&&now-A.rt>350){A.rt=now;const p=A.re();if(p)A.p=p.slice(p.length>1?1:0)}
+ if(A.p.length){let r=goSpeed()*dt,x=me.x,y=me.y,dx=0,dy=0;while(r>0&&A.p.length){const[a,b]=A.p[0],l=Math.hypot(a-x,b-y);dx=a-x||dx;dy=b-y||dy;if(l>.01){dx=(a-x)/l;dy=(b-y)/l}if(l<=r){x=a;y=b;r-=l;A.p.shift()}else{x+=dx*r;y+=dy*r;r=0}}
+  if(A.ok&&!A.ok(x,y)){if(now-A.still>500)goStop();return false}A.still=now;me.x=x;me.y=y;me.w=-1;if(Math.abs(dx)>Math.abs(dy)*1.05)me.d=dx<0?1:2;else if(Math.abs(dy)>Math.abs(dx)*1.05)me.d=dy<0?3:0;return true}
+ if(A.f&&A.up===null&&!A.pick)return false;GO=null;if(A.f){me.m=0;A.f(A.pick)}return false}
+const goTo=(p,c,f,re)=>{if(!p)return;const now=performance.now();GO={p:p.slice(p.length>1?1:0),c,f,re,rt:now,t:now,up:null,pick:false,still:now,ok:FEA()?zTied:null}};
 addEventListener('pointerup',()=>{if(GO)GO.up=performance.now()});addEventListener('pointercancel',()=>{if(GO)GO.up=performance.now()});
 /* two quick taps: run */
 const goDash=()=>{const n=performance.now(),d=n-goTap<320;goTap=n;if(d)rush()};
 /* ── the kitchen and the farm of Normal ── */
-function clickWorld(e){if(mode!=='play'||!S||!S.P[meId]||G||FEA()||ADV()||e.button>0)return;if(LD)return closeLarder();if(evOn()||!'pcb'.includes(S.ph))return;
+function clickWorld(e){if(mode!=='play'||!S||!S.P[meId]||G||FEA()||ADV()||e.button>0)return;if(LD)return closeLarder();if(!tapWalks(e)||evOn()||!'pcb'.includes(S.ph))return;
  const k=(devicePixelRatio||1)/sc,X=e.clientX*k-ox-OX,Y=e.clientY*k-oy-OY;if(X<-8||Y<-40||X>MW*16+8||Y>MH*16+12)return;goRing(e.clientX,e.clientY);
  const p=S.P[meId],mate=p.h&&single(p.h)&&S.ph==='p'&&peers().find(q=>!q.me&&S.P[q.id]?.t===p.t&&!S.P[q.id].h&&Math.hypot(num(q.p.x,0,999)-X,num(q.p.y,0,999)-9-Y)<13);
  if(mate){const x=num(mate.p.x,0,999)-me.x,y=num(mate.p.y,0,999)-me.y;goStop();me.d=Math.abs(x)>Math.abs(y)?x<0?1:2:y<0?3:0;toss();return}
@@ -37,18 +35,19 @@ function clickWorld(e){if(mode!=='play'||!S||!S.P[meId]||G||FEA()||ADV()||e.butt
  const p2=goPath(ok,(x,y)=>see(x,y)>=0?0:8+Math.hypot(x-tx*16-8,y-ty*16-8),me.x,me.y,MW*16,MH*16,4);
  goTo(p2,4,pick=>{const d=see(me.x,me.y);if(d<0)return;me.d=d;target=st;me.w=-1;const q=S.P[meId];if(!q)return;if(moving())return mvPick();if(S.ph!=='p')return;if(at(tx,ty)==='X'&&isDone(q.h)){if(send(st)==='bin')sfx('ingredient_pop');return}!pick&&!q.h&&jobAt()?chop():grab()})}
 /* ── Feast and Adventure: places are boxes on the floor ── */
+const goSize=()=>FEA()?[640,360]:aBig()?[960,540]:[480,270];
 function goSpot(x,y,spots,path,isOpen,dist,use1){const L=spots().filter(o=>!o.alert||o.on);let b=null,v=1e9;for(const o of L){const r=o.r,d=Math.hypot(Math.max(r[0]-x,0,x-r[2]),Math.max(r[1]-34-y,0,y-r[3])),at2=o.at&&Math.hypot(o.at[0]-x,o.at[1]-12-y)<20?0:d;if(Math.min(d,at2)>7)continue;const q=Math.min(d,at2)*3+(o.on?0:60)-(o.first||0)*24+(o.low?18:0)+Math.abs((r[0]+r[2])/2-x)*.4+Math.abs((r[1]+r[3])/2-y)*.1;if(q<v){v=q;b=o}}
- if(!b)return goTo(goPath(isOpen,(a,c)=>Math.hypot(a-x,c-y)-4,me.x,me.y,ADV()&&aBig()?960:FEA()?640:480,ADV()&&aBig()?540:FEA()?360:270,8),8);
- const find=()=>spots().find(o=>o.id===b.id),go=()=>{const o=find();if(!o||dist(o.r)>19){aSay2();return}use1(o)},near=()=>{const o=find();return o&&path({x:me.x,y:me.y},o.r)};const p=near();if(!p){if(dist(b.r)<=17){goTo([[me.x,me.y]],8,go)}return}goTo(p,8,go,near)}
+ if(!b)return goTo(goPath(isOpen,(a,c)=>Math.hypot(a-x,c-y)-4,me.x,me.y,...goSize(),8),8);
+ const find=()=>spots().find(o=>o.id===b.id),go=()=>{const o=find();if(!o||dist(o.r)>19){aSay2();return}use1(o)},near=()=>{const o=find();return o&&path({x:me.x,y:me.y},o.r)};/* a new way only when the place itself moved */let was=b.r.join();const moved=()=>{const o=find();if(!o||o.r.join()===was)return null;was=o.r.join();return near()};const p=near();if(!p){if(dist(b.r)<=17)goTo([[me.x,me.y]],8,go);else goTo(goPath(isOpen,(a,c)=>Math.hypot(a-x,c-y)-4,me.x,me.y,...goSize(),8),8);return}goTo(p,8,go,moved)}
 const aSay2=()=>{};
 const goUse=o=>{if(o.dg>=0){aDigKey(o.dg,'e');return}me.w=o.id;o.go();if(!G)me.w=-1};
-$('acv').addEventListener('pointerdown',e=>{if(mode!=='play'||!S||!S.P[meId]||S.ph!=='p'||G||e.button>0||e.taken)return;const q=$('acv').getBoundingClientRect(),u=(e.clientX-q.left)/q.width,v=(e.clientY-q.top)/q.height;if(u<0||v<0||u>1||v>1)return;
+$('acv').addEventListener('pointerdown',e=>{if(mode!=='play'||!S||!S.P[meId]||S.ph!=='p'||G||e.button>0||e.taken||!tapWalks(e))return;const q=$('acv').getBoundingClientRect(),u=(e.clientX-q.left)/q.width,v=(e.clientY-q.top)/q.height;if(u<0||v<0||u>1||v>1)return;
  const mate=(r)=>{const h=aHand();if(!h)return;const x=u*(FEA()?640:480)+(ADV()&&aBig()?aCam[0]:0),y=v*(FEA()?360:270)+(ADV()&&aBig()?aCam[1]:0);return peers().find(q=>!q.me&&S.P[q.id]&&!S.P[q.id].h&&Math.hypot(num(q.p.x,0,960)-x,num(q.p.y,0,540)-16-y)<r)};
  if(FEA()){if(S.Z.p!==1)return;goRing(e.clientX,e.clientY);if(mate(15)&&!'lc'.includes(aHand()[0])){goStop();return zKey('r')}goDash();return goSpot(u*640,v*360,zSpots,zPath,zOpenAt,zDist,goUse)}
  if(!ADV()||S.A.p!==1)return;if(aBeat()){goBeat={id:e.pointerId,x:e.clientX,y:e.clientY,m:0};return}if(/cart|party/.test(aK0()))return;
  goRing(e.clientX,e.clientY);if(mate(15)&&!/^[lz]/.test(aHand())){goStop();return aKey('r')}goDash();goSpot(u*480+(aBig()?aCam[0]:0),v*270+(aBig()?aCam[1]:0),aSpots,aPath,aOpenAt,aDist,goUse)});
 /* the big moments of Adventure: drag to push or pull, tap to hit */
-addEventListener('pointermove',e=>{const b=goBeat;if(!b||e.pointerId!==b.id)return;let x=(e.clientX-b.x)/42,y=(e.clientY-b.y)/42;const l=Math.hypot(x,y);if(l<.3){stick.x=stick.y=0;return}b.m=1;if(l>1){x/=l;y/=l}stick.x=x;stick.y=y});
+addEventListener('pointermove',e=>{const b=goBeat;if(!b||e.pointerId!==b.id)return;if(!e.buttons){goBeat=null;stick.x=stick.y=0;return}let x=(e.clientX-b.x)/42,y=(e.clientY-b.y)/42;const l=Math.hypot(x,y);if(l<.3){stick.x=stick.y=0;return}b.m=1;if(l>1){x/=l;y/=l}stick.x=x;stick.y=y});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{const b=goBeat;if(!b||e.pointerId!==b.id)return;goBeat=null;stick.x=stick.y=0;if(!b.m&&t==='pointerup'&&mode==='play'&&S&&ADV()&&aBeat())aCombo('f')});
 /* ───────── mini games by hand: swipe to cut, rub to beat and squeeze, slide the spoon, hold to pour. 320 by 176 ───────── */
 function pointerPlay(){let P=null,ang=null;const XY=e=>{const r=gc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*320,(e.clientY-r.top)/r.height*176]},spinA=(x,y)=>Math.atan2(y-88,x-160),
