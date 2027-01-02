@@ -31,7 +31,7 @@
 | `normal/` | 12 guests and finale, 13 guide and orders, 13a table cards, 14 practice, 15 stations and teamwork |
 | `adventure/` | 18 places, 19 rules, 20 screen, 21 village and upgrades |
 | `feast/` | 22 and 23 rules and screen for all, and Korea. 22a and 23a Philippines. 22b and 23b Japan. 23c start and end card. 25 pictures, 26 minigames |
-| `minigames/` | 08 farm and fishing, 09 hands-on jobs, 10 cooking steps and sound, 10a the farm by hand and the light for all mini games, 27b new food drawings |
+| `minigames/` | 08 farm and fishing, 09 hands-on jobs, 10 cooking steps and sound, 10a the farm by hand and the light for all mini games, 10b the feast by hand, 27b new food drawings |
 | `pictures/` | 03 kitchen, 04 farm, 07 food, 11 drawing and light |
 | `home/` | 24 and 27 home screen |
 

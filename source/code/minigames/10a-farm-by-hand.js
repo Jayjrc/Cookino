@@ -330,7 +330,7 @@ LOOK.quail={...LOOK.egg,mood:'noon',say:['Pull the egg out slowly, or hold E and
  T(g,36,170,296,62,p=>p(many(rr(6,12,284,34,17),ov(148,36,118,22)),['#dcac48','#8c5c18','#fbe08c'],14));crisp(g,q=>{q.save();q.beginPath();q.rect(44,183,280,26);q.ellipse(184,206,114,20,0,0,7);q.clip();for(let i=0;i<330;i++){const x=34+rnd(i,11)*284,y=184+rnd(i,13)*38,l=14+rnd(i,17)*20,a=(rnd(i,19)-.5)*.9;for(let t=0;t<l;t++)R(q,['#fbe08c','#b8842c','#e8c058','#8c5c18'][i%4],Math.round(x+Math.cos(a)*t),Math.round(y+Math.sin(a)*t),2,2)}q.restore()});},eggS:()=>S1('qegg',40,34,(p,q)=>{p(ov(20,17,16,12.5),['#f4ead0','#b8a888','#ffffff'],6);for(let i=0;i<14;i++)R(q,'#6c4c34',9+rnd(i,3)*21,8+rnd(i,7)*16,2+(i%2),2)})};
 /* how far you are: small round faces at the top */
 const ticks2=(g,n,i)=>{const w=Math.min(24,Math.floor(280/n));g.save();g.translate(10+(n*w+12)/2-160,LOOK[G.look].oy+18-166);ticks(g,n,i);g.restore()};
-const bgC={},bgS=()=>{const L=LOOK[G.look],k=G.look+TH.cu;return bgC[k]??=(()=>{MD=L.mood;const g=mkc(400,240);g.k=CU();SC='fb'+k;N=0;L.bg(g);post(g,L.mood);return g.canvas})()};
+const bgC={},moodOf=L=>L.mood||hour(),bgS=()=>{const L=LOOK[G.look],k=G.look+TH.cu+moodOf(L);return bgC[k]??=(()=>{MD=moodOf(L);const g=mkc(400,240);g.k=CU();SC='fb'+k;N=0;L.bg(g);post(g,MD);return g.canvas})()};
 /* ── the same light for every other mini game: the table of the country, the hour of the day, sleeves on the gloves, shine on the food ──
    Each picture gets its light once. A slow device that needs too long for it keeps the plain pictures */
 const LC=new WeakMap,tb={};let skinMs=0,slowN=0;const hour=()=>G.kind==='feast'||G.kind==='adv'?['gold','evening','dusk'][CU()]:['noon','gold','blue'][CS]||'noon',
@@ -362,10 +362,12 @@ const gls=g=>{TD(g,84,8,152,162,(p,q)=>{p(poly(24,62,128,62,112,154,40,154),['#e
 RD('hbea',(g,m,T)=>{const d=G.over?m.n:m.hits;haloB(g,d?d>1?5:3:0,0);if(!G.over){const y=Math.min(34,10+mv(m)*16);for(let i=0;i<5;i++)put(g,S2('hpc'+(d?1:0),22,18,p=>p(d?rr(3,3,15,12,3):ov(11,9,8,6),d?['#5cb848','#2c6c24','#a8e888']:['#8c2c24','#4c1410','#c86858'],3)),134+i*13,y+(i%2)*6);glove(g,206,y,Math.PI,1.3,.06)}});
 RD('hice',(g,m,T,k)=>{haloB(g,5,k>.35?1:0);for(let i=0;i<16;i++)R(g,i%3?'#ffffff':'#c0dcec',130+rnd(i)*60,30+((rnd(i,4)+T*1.6)%1)*40,4,3);if(!G.over){const x=160+m.sd*14*m.sw;at0(g,S2('shv2',96,40,p=>{p(rr(4,14,88,20,5),ST,5);p(rr(20,2,54,18,6),['#d8f0fc','#7cb0d0','#ffffff'],6)}),x-48,-6);glove(g,x+34,8,Math.PI,1.3,.05)}});
 RD('htop',(g,m,T)=>{const d=G.over?m.n:m.hits;haloB(g,5,1);const U=()=>S2('ubs',46,44,p=>{const X=58,Y=28;p(ov(23,18,20,16),['#8c4cc4','#54248c','#c890f0'],9);p(ov(23,30,20,7),['#8c4cc4','#54248c','#c890f0'],3,0)}),F=()=>S2('fln',50,32,p=>{p(poly(4,12,38,4,44,20,10,28),['#f8d048','#b88818','#fff4b0'],4);p(poly(4,12,38,4,40,9,6,17),['#a85420','#6c3010','#d88848'],1)});if(d>0)put(g,U(),142,38);if(d>1)put(g,F(),188,42);if(!G.over){const y=10+mv(m)*14,x=d?188:142;put(g,d?F():U(),x,y);glove(g,x+32,y-2,Math.PI,1.3,.06)}})};
-return{LOOK,skin,tableS,redraw,start(m){const L=LOOK[G.look];m.bx2=m.by2=undefined;L.start?.(m)},
+return{LOOK,skin,tableS,redraw,
+ /* for 10b */kit:{S1,put,at0,glove,arw,gaugeB,alert1,dashH,sh,fly,ARK,ok,choose1,frame1,ticks2,land,table,board,T,rnd,scatter,lit,knife,steamP,CU,OL,ST,WD,LF,IRN,BR2,WDS,KM,BAM,spark},
+ start(m){const L=LOOK[G.look];m.bx2=m.by2=undefined;L.start?.(m)},
  step(m,dt){LOOK[G.look].step?.(m,dt)},press(m){LOOK[G.look].press?.(m)},dir(m,d){LOOK[G.look].dir?.(m,d)},
  hand(m,x,y,t){const L=LOOK[G.look];m.ms=1;m.dn=t==='down'||t==='move';L.hand?.(m,x*1.25,y*1.25+L.oy,t)},
- draw(g,m){const L=LOOK[G.look],b=bgS();MD=L.mood;W=400;H=240;g.save();g.translate(0,-L.oy);g.drawImage(b,0,0);L.draw(g,m,G.T);if(m.out)pops(g,G.look==='pull'?200:210,120,clamp((G.T-m.ot)*1.6,0,.99));g.restore()}}})();
+ draw(g,m){const L=LOOK[G.look],b=bgS();MD=moodOf(L);W=400;H=240;TT=G.T;g.save();g.translate(0,-L.oy);g.drawImage(b,0,0);L.draw(g,m,G.T);if(m.out)pops(g,G.look==='pull'?200:210,120,clamp((G.T-m.ot)*1.6,0,.99));g.restore()}}})();
 /* ── the rules they share ── */
 const HARV={carrot:'pull',radish:'pull',garlic:'pull',onion:'pull',scallion:'pull','sweet potato':'dig',ube:'dig',tomato:'pick',cucumber:'snip',eggplant:'snip',orange:'snip',strawberry:'peek','edible flowers':'bloom',cabbage:'cut',lettuce:'cut',banana:'banana','coconut milk':'coco','green mango':'pole',mango:'pole',nuts:'rain',edamame:'strip',rice:'rice',egg:'egg','quail eggs':'quail',milk:'milk'},
  HTITLE={pull:'Pull up the ',dig:'Dig up the ',pick:'Pick the ',snip:'Cut off the ',peek:'Find the ',bloom:'Pick the ',cut:'Cut the ',banana:'Cut down the ',coco:'Get the ',pole:'Reach for the ',rain:'Catch the ',strip:'Strip the ',rice:'Cut the ',egg:'Take the ',quail:'Take the '};

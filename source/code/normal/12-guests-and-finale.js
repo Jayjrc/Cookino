@@ -222,7 +222,7 @@ function finale(now){
  if(T<over-.2&&T>.8)put(coarse()?'Tap to skip':'Click to skip',w/2,h-6,15,'#e8d8c0')}
 let evSeen='',ft=performance.now(),lastTick=0,TRAIL=[];
 function frame(now){
- if(mode==='play'&&FEA()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=6;TH=THEMES[S.th];game(dt);hiss('');TH=THEMES[S.th];requestAnimationFrame(frame);zFrame(now,dt);return}
+ if(mode==='play'&&FEA()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=6;TH=THEMES[S.th];game(dt);hiss(G?.t==='farm'&&FHAND.LOOK[G.look]?.hs||'');TH=THEMES[S.th];requestAnimationFrame(frame);zFrame(now,dt);return}
  if(mode==='play'&&ADV()){const dt=Math.min(.05,Math.max(0,(now-ft)/1000));ft=now;CS=0;GM=5;TH=THEMES[G?.th??S.th];game(dt);hiss(G?.skin==='pot'?'boil_loop':G?.skin==='pan'||G?.t==='flip'&&G.th!=null&&!G.gk?'sizzle_loop':G?.skin==='whisk'?'whisk':'');const T0=TH;TH=THEMES[S.th];aFrame(now,dt);TH=THEMES[G?.th??S.th];requestAnimationFrame(frame);return}
  {const on=mode==='home'||mode==='lobby';if($('homecv').hidden===on){$('homecv').hidden=!on;document.body.classList.toggle('hm',on)}if(on){ft=now;HOME(now);requestAnimationFrame(frame);return}}
  if(mode==='end'&&S&&endAt){ft=now;TH=THEMES[S.th];CS=S.cs;GM=0;finale(now);requestAnimationFrame(frame);return}
